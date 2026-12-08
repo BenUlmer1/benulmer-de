@@ -40,6 +40,7 @@ const p = Astro.props;
       <a href="/kontakt/" class="btn btn--accent">Projekt anfragen <span class="arrow" aria-hidden="true">→</span></a>
       <a href="#leistungsumfang" class="btn btn--ghost">Leistungsumfang</a>
     </div>
+    {Astro.slots.has('visual') && <Fragment slot="visual"><slot name="visual" /></Fragment>}
   </PageHero>
 
   <section class="section--tight" style="padding-top:0">
@@ -56,7 +57,7 @@ const p = Astro.props;
         <ul class="crosses">{p.problems.map((x) => <li set:html={x} />)}</ul>
       </div>
       <div class="ps__col ps__col--sol" data-reveal>
-        <p class="eyebrow">Ergebnis</p>
+        <p class="eyebrow">Das Ziel</p>
         <h2>{p.solutionTitle}</h2>
         <ul class="checks">{p.solutions.map((x) => <li set:html={x} />)}</ul>
       </div>

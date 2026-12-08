@@ -1,6 +1,7 @@
 ---
 import { site, services } from '../data/site';
 const year = new Date().getFullYear();
+import { gewerke } from '../data/gewerke';
 ---
 <footer class="ftr dark">
   <div class="wrap">
@@ -22,6 +23,12 @@ const year = new Date().getFullYear();
         <ul>
           {services.map((s) => <li><a href={(s as any).href ?? `/leistungen/${s.slug}/`}>{s.title}</a></li>)}
           <li><a href="/webdesign-stuttgart/">Webdesign Stuttgart</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Webdesign für Gewerke">
+        <p class="ftr__h">Gewerke</p>
+        <ul>
+          {gewerke.map((g) => <li><a href={`/webdesign-handwerker/${g.slug}/`}>{g.name}</a></li>)}
         </ul>
       </nav>
       <nav aria-label="Unternehmen">
@@ -62,7 +69,8 @@ const year = new Date().getFullYear();
   .ftr__big { font-size: var(--step-4); line-height: 1.05; letter-spacing: -0.04em; font-weight: 620; max-width: 18ch; }
   .ftr__big em { color: var(--accent); }
   .ftr__grid { display: grid; gap: 2.5rem; padding-block: 3.5rem; grid-template-columns: 1fr; }
-  @media (min-width: 800px) { .ftr__grid { grid-template-columns: 1.6fr 1fr 1fr 1.2fr; } }
+  @media (min-width: 600px) and (max-width: 999px) { .ftr__grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1000px) { .ftr__grid { grid-template-columns: 1.5fr 1fr 1fr 1fr 1.2fr; } }
   .ftr__about { display: grid; gap: 0.75rem; max-width: 36ch; }
   .ftr__h { font-size: var(--step--1); text-transform: uppercase; letter-spacing: 0.08em; color: #8f8c83; margin-bottom: 1rem; }
   .ftr ul { list-style: none; padding: 0; display: grid; gap: 0.55rem; }

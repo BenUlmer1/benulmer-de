@@ -1,5 +1,6 @@
 ---
 import Service from '../../layouts/Service.astro';
+import SiteMock from '../../components/graphics/SiteMock.astro';
 ---
 <Service
   seoTitle="Verkaufspsychologische Website erstellen lassen – für Handwerk & KMU"
@@ -9,7 +10,7 @@ import Service from '../../layouts/Service.astro';
   eyebrow="Kernleistung"
   h1="Eine Website, die <em>verkauft</em>, während Sie arbeiten."
   lead="Verkaufspsychologische Websites für Handwerksbetriebe und Mittelständler: Jede Seite hat ein Ziel, jeder Text einen Zweck und jeder Besucher einen klaren nächsten Schritt."
-  tldr="Eine verkaufspsychologische Website führt Besucher gezielt zur Anfrage. Ben Ulmer entwickelt sie in 4–8 Wochen zum Festpreis – inklusive Kundenanalyse, Texten, Design, Entwicklung, SEO, GEO (KI-Sichtbarkeit) und Tracking."
+  tldr="Eine verkaufspsychologische Website führt Besucher gezielt zur Anfrage. Ben Ulmer setzt sie in wenigen Wochen zum Festpreis um – inklusive Kundenanalyse, Texten, Design, Entwicklung, SEO, GEO (KI-Sichtbarkeit) und Tracking."
   serviceName="Verkaufspsychologische Website"
   serviceType="Webdesign"
   problemTitle="Ihre Website ist da. Aber sie arbeitet nicht."
@@ -35,7 +36,7 @@ import Service from '../../layouts/Service.astro';
     { t: 'Conversion-Copywriting', d: 'Ich schreibe alle Texte selbst: klar, konkret, in der Sprache Ihrer Kunden. Mit bewährten Prinzipien wie sozialer Bewährtheit, Risikoumkehr und Klarheit vor Kreativität.' },
     { t: 'Design mit Führung', d: 'Visuelle Hierarchie, die den Blick lenkt. Hochwertig, eigenständig und mobil zuerst gedacht, denn dort kommen die meisten Besucher her.' },
     { t: 'Technik, SEO & GEO', d: 'Blitzschnelle Ladezeiten, strukturierte Daten, saubere Seitenstruktur und Inhalte, die Google und KI-Assistenten wie ChatGPT verstehen und empfehlen können.' },
-    { t: 'Tracking & Optimierung', d: 'DSGVO-konformes Tracking ab Tag eins. In den ersten 90 Tagen analysieren wir die Daten und verbessern gezielt die Stellen, die Anfragen kosten.' },
+    { t: 'Tracking & Optimierung', d: 'DSGVO-konformes Tracking ab Tag eins. Nach dem Livegang analysieren wir die Daten und verbessern gezielt die Stellen, die Anfragen kosten.' },
   ]}
   includes={[
     'Strategie-Workshop (Kick-off)',
@@ -49,13 +50,15 @@ import Service from '../../layouts/Service.astro';
     'Mehrstufiges Anfrageformular',
     'DSGVO-konformes Tracking',
     'Einrichtung Google-Unternehmensprofil',
-    '90 Tage Optimierungsphase',
+    'Optimierungsphase nach dem Livegang',
   ]}
   faqs={[
     { q: 'Was macht eine Website „verkaufspsychologisch“?', a: 'Sie ist nach dem Entscheidungsprozess Ihrer Kunden aufgebaut. Jede Seite beantwortet die Fragen, die sich ein Interessent in genau diesem Moment stellt: Bin ich hier richtig? Kann der das? Kann ich dem vertrauen? Was passiert, wenn ich anfrage? Dazu kommen bewährte Prinzipien wie Klarheit, soziale Bewährtheit, Risikoumkehr und ein eindeutiger nächster Schritt.' },
     { q: 'Muss ich die Texte selbst schreiben?', a: 'Nein. Die Texte schreibe ich selbst, auf Basis eines Interviews mit Ihnen und Gesprächen mit Ihren Kunden. Sie prüfen und geben frei. Das spart Ihnen viel Zeit und ist der größte Hebel für mehr Anfragen.' },
     { q: 'Mit welchem System wird die Website gebaut?', a: 'Standardmäßig als moderne, statisch ausgelieferte Website (z. B. mit Astro). Das ist extrem schnell, sicher und wartungsarm. Wenn Sie Inhalte regelmäßig selbst pflegen möchten, binde ich ein einfaches Redaktionssystem an. WordPress ist auf Wunsch ebenfalls möglich.' },
-    { q: 'Was passiert nach dem Launch?', a: 'In den ersten 90 Tagen beobachten wir die Zahlen gemeinsam und optimieren gezielt. Danach können Sie die Website selbst weiterführen oder eine monatliche Betreuung mit Wartung, Inhalten und laufender Optimierung buchen.' },
+    { q: 'Was passiert nach dem Launch?', a: 'In den ersten Monaten beobachten wir die Zahlen gemeinsam und optimieren gezielt. Danach können Sie die Website selbst weiterführen oder eine monatliche Betreuung mit Wartung, Inhalten und laufender Optimierung buchen.' },
     { q: 'Kann ich meine bestehende Domain behalten?', a: 'Ja. Domain, E-Mail-Postfächer und bestehende Google-Rankings bleiben erhalten. Bei einem Relaunch richte ich Weiterleitungen ein, damit keine Sichtbarkeit verloren geht.' },
   ]}
-/>
+>
+  <SiteMock slot="visual" trade="Ihr Unternehmen" items={['Leistungen', 'Referenzen', 'Über uns', 'Ratgeber']} />
+</Service>

@@ -9,6 +9,8 @@ export default defineConfig({
     sitemap({
       filter: (page) => !page.includes('/danke/'),
       i18n: undefined,
+      lastmod: new Date(),
+      changefreq: 'monthly',
     }),
   ],
 });

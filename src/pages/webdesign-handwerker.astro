@@ -1,5 +1,8 @@
 ---
 import Service from '../layouts/Service.astro';
+import SiteMock from '../components/graphics/SiteMock.astro';
+import TradeIcon from '../components/graphics/TradeIcon.astro';
+import { gewerke } from '../data/gewerke';
 ---
 <Service
   seoTitle="Webdesign für Handwerker – Websites, die Aufträge & Bewerber bringen"
@@ -49,17 +52,18 @@ import Service from '../layouts/Service.astro';
     'Projekt-Galerie / Referenzen',
     'DSGVO-konformes Tracking',
     'Einweisung & Übergabe',
-    '90 Tage Optimierungsphase',
+    'Optimierungsphase nach dem Livegang',
   ]}
   faqs={[
     { q: 'Was kostet eine Website für einen Handwerksbetrieb?', a: 'Das hängt vom Umfang ab, etwa von der Anzahl der Leistungsseiten, einem Recruiting-Bereich oder einer lokalen SEO-Strategie. Sie erhalten nach dem Erstgespräch ein verbindliches Festpreisangebot. Eine allgemeine Einordnung der Marktpreise finden Sie im Ratgeber <a href="/ratgeber/was-kostet-eine-website-fuer-handwerker/">Was kostet eine Website für Handwerker?</a>' },
     { q: 'Ich habe genug Aufträge. Warum brauche ich eine bessere Website?', a: 'Weil es nicht um mehr, sondern um bessere Aufträge geht. Eine gute Website zieht gezielt die Projekte an, die Ihnen Marge bringen, filtert unpassende Anfragen heraus und hilft beim größten Engpass im Handwerk: Fachkräfte finden.' },
-    { q: 'Wie viel Arbeit habe ich mit dem Projekt?', a: 'Rechnen Sie mit etwa 4 bis 6 Stunden über das gesamte Projekt: ein Kick-off-Workshop, ein bis zwei Feedbackrunden und die Freigabe. Texte, Struktur und Technik übernehme ich. Fotos aus dem Betrieb organisieren wir gemeinsam, auf Wunsch mit einem Fotografen.' },
+    { q: 'Wie viel Arbeit habe ich mit dem Projekt?', a: 'Rechnen Sie nur mit wenigen Stunden über das gesamte Projekt: ein Kick-off-Workshop, ein bis zwei Feedbackrunden und die Freigabe. Texte, Struktur und Technik übernehme ich. Fotos aus dem Betrieb organisieren wir gemeinsam, auf Wunsch mit einem Fotografen.' },
     { q: 'Arbeiten Sie nur mit Betrieben in Stuttgart?', a: 'Nein. Der Sitz ist in der Region Stuttgart, wo Termine vor Ort möglich sind. Projekte mit Handwerksbetrieben in ganz Deutschland laufen problemlos per Videocall.' },
     { q: 'Hilft die Website auch bei der Mitarbeitersuche?', a: 'Ja, das ist einer der stärksten Hebel. Eine Recruiting-Seite mit echten Einblicken, klaren Vorteilen und einer Bewerbung in 2 Minuten per Handy senkt die Hürde erheblich. Kombiniert mit Meta Ads erreichen Sie auch Fachkräfte, die gerade nicht aktiv suchen.' },
   ]}
   cta={{ title: 'Lassen Sie uns über Ihren Betrieb sprechen.', text: 'Im kostenlosen Erstgespräch schauen wir, wo Ihre Website heute Aufträge und Bewerber verliert und was der größte Hebel ist.' }}
 >
+  <SiteMock slot="visual" trade="Ihr Handwerksbetrieb" items={['Wärmepumpe', 'Badsanierung', 'Heizungstausch', 'Kundendienst']} />
   <section class="section">
     <div class="wrap">
       <div class="head" data-reveal>
@@ -71,15 +75,33 @@ import Service from '../layouts/Service.astro';
         <table>
           <thead><tr><th>Gewerk</th><th>Typische Kundenfrage</th><th>Was die Website liefern muss</th></tr></thead>
           <tbody>
-            <tr><td>SHK & Heizung</td><td>„Lohnt sich eine Wärmepumpe in meinem Haus?“</td><td>Förder-Infos, Ablauf, Eignungs-Check, Kostenrahmen</td></tr>
-            <tr><td>Elektro</td><td>„Wer installiert mir PV und Wallbox zuverlässig?“</td><td>Referenzen, Zertifizierungen, schnelle Terminanfrage</td></tr>
-            <tr><td>Dach & Zimmerei</td><td>„Was kostet eine Dachsanierung?“</td><td>Preisrahmen, Vorher-nachher, Garantie, Förderung</td></tr>
-            <tr><td>Bau & Sanierung</td><td>„Kann ich dem mein Haus anvertrauen?“</td><td>Projektablauf, Festpreis-Logik, Bewertungen</td></tr>
-            <tr><td>Schreinerei</td><td>„Ist Maßanfertigung bezahlbar?“</td><td>Galerie, Material-Infos, Beispielpreise</td></tr>
-            <tr><td>Maler & Stuckateur</td><td>„Wie schnell könnt ihr anfangen?“</td><td>Verfügbarkeit, Ablauf, Foto-Upload im Formular</td></tr>
+            <tr><td><a href="/webdesign-handwerker/shk/">SHK & Heizung</a></td><td>„Lohnt sich eine Wärmepumpe in meinem Haus?“</td><td>Förder-Infos, Ablauf, Eignungs-Check, Kostenrahmen</td></tr>
+            <tr><td><a href="/webdesign-handwerker/elektriker/">Elektro</a></td><td>„Wer installiert mir PV und Wallbox zuverlässig?“</td><td>Referenzen, Zertifizierungen, schnelle Terminanfrage</td></tr>
+            <tr><td><a href="/webdesign-handwerker/dachdecker/">Dach & Zimmerei</a></td><td>„Was kostet eine Dachsanierung?“</td><td>Ablauf, Vorher-nachher, Gewährleistung, Förderung</td></tr>
+            <tr><td><a href="/webdesign-handwerker/bau/">Bau & Sanierung</a></td><td>„Kann ich dem mein Haus anvertrauen?“</td><td>Projektablauf, Festpreis-Logik, Bewertungen</td></tr>
+            <tr><td><a href="/webdesign-handwerker/schreiner/">Schreinerei</a></td><td>„Ist Maßanfertigung bezahlbar?“</td><td>Galerie, Material-Infos, Beispielpreise</td></tr>
+            <tr><td><a href="/webdesign-handwerker/maler/">Maler & Stuckateur</a></td><td>„Wie schnell könnt ihr anfangen?“</td><td>Verfügbarkeit, Ablauf, Foto-Upload im Formular</td></tr>
           </tbody>
         </table>
+      </div>
+      <div class="gl" data-reveal>
+        {gewerke.map((g) => (
+          <a class="gl__c" href={`/webdesign-handwerker/${g.slug}/`}>
+            <TradeIcon icon={g.icon} size={44} />
+            <span><b>Webdesign für {g.name}</b><small>{g.leistungen.slice(0, 3).join(' · ')}</small></span>
+            <span class="gl__a" aria-hidden="true">→</span>
+          </a>
+        ))}
       </div>
     </div>
   </section>
 </Service>
+
+<style>
+  .gl { margin-top: 2rem; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+  .gl__c { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); text-decoration: none; transition: border-color .2s, transform .2s; }
+  .gl__c:hover { border-color: var(--ink); transform: translateY(-2px); }
+  .gl__c b { display: block; font-weight: 620; }
+  .gl__c small { display: block; color: var(--muted); font-size: var(--step--1); }
+  .gl__a { margin-left: auto; color: var(--accent); font-weight: 600; }
+</style>

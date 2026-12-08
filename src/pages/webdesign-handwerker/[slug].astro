@@ -1,0 +1,98 @@
+---
+import Service from '../../layouts/Service.astro';
+import TradeIcon from '../../components/graphics/TradeIcon.astro';
+import SiteMock from '../../components/graphics/SiteMock.astro';
+import { gewerke, type Gewerk } from '../../data/gewerke';
+
+export function getStaticPaths() {
+  return gewerke.map((g) => ({ params: { slug: g.slug }, props: { g } }));
+}
+const { g } = Astro.props as { g: Gewerk };
+const path = `/webdesign-handwerker/${g.slug}/`;
+const others = gewerke.filter((x) => x.slug !== g.slug);
+---
+<Service
+  seoTitle={g.seoTitle}
+  description={g.description}
+  path={path}
+  crumbs={[{ name: 'Webdesign für Handwerker', path: '/webdesign-handwerker/' }, { name: g.name, path }]}
+  eyebrow={`Webdesign für ${g.name}`}
+  h1={g.h1}
+  lead={g.lead}
+  tldr={g.tldr}
+  serviceName={`Webdesign für ${g.name}`}
+  serviceType={`Website-Erstellung für ${g.name}`}
+  problemTitle="Kommt Ihnen das bekannt vor?"
+  problems={g.problems}
+  solutionTitle="Eine Website, die für Ihren Betrieb mitarbeitet."
+  solutions={g.solutions}
+  blocksTitle={`Was eine Website für ${g.name} <em class='s'>können muss</em>.`}
+  blocks={g.blocks}
+  includes={[
+    'Kick-off-Workshop in Ihrem Betrieb oder online',
+    `Eigene Seiten für Ihre wichtigsten Leistungen`,
+    'Alle Texte, verständlich und in Ihrer Sprache',
+    'Mehrstufiges Anfrageformular mit Foto-Upload',
+    'Projekt-Galerie und Referenzen',
+    'Recruiting-Seite für Fachkräfte und Azubis',
+    'Lokales SEO und Google-Unternehmensprofil',
+    'GEO: Optimierung für ChatGPT & KI-Suchen',
+    'DSGVO-konformes Tracking ohne Cookie-Banner',
+    'Optimierungsphase nach dem Livegang',
+  ]}
+  faqs={g.faqs}
+  cta={{ title: `Lassen Sie uns über Ihren Betrieb sprechen.`, text: 'Im kostenlosen Erstgespräch schauen wir, wo Ihre Website heute Aufträge und Bewerber verliert und was der größte Hebel ist. Ehrlich und ohne Verkaufsdruck.' }}
+>
+  <SiteMock slot="visual" trade={g.label} items={g.leistungen.slice(0, 4)} />
+  <section class="section">
+    <div class="wrap gw">
+      <div class="stack" data-reveal>
+        <p class="eyebrow">Was Ihre Kunden fragen</p>
+        <h2>Antworten auf die Fragen, die vor dem Anruf gestellt werden.</h2>
+        <p class="lead">Bevor jemand anruft, fragt er Google oder ChatGPT. Ihre Website sollte genau diese Fragen besser beantworten als andere Seiten. Das erhöht die Chance, gefunden, in KI-Antworten genannt und angefragt zu werden.</p>
+      </div>
+      <div class="gw__ic" data-reveal aria-hidden="true"><TradeIcon icon={g.icon} size={150} /></div>
+    </div>
+    <div class="wrap">
+      <div class="table-wrap gw__t" data-reveal>
+        <table>
+          <thead><tr><th>Typische Kundenfrage</th><th>Was Ihre Website darauf liefern sollte</th></tr></thead>
+          <tbody>{g.questions.map((x) => <tr><td>„{x.q}“</td><td>{x.need}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <div class="gw__l" data-reveal>
+        <p class="eyebrow">Leistungen mit eigener Seite</p>
+        <div class="gw__pills">{g.leistungen.map((l) => <span class="pill">{l}</span>)}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap">
+      <p class="eyebrow" style="margin-bottom:1.25rem">Weitere Gewerke</p>
+      <div class="gw__o">
+        {others.map((o) => (
+          <a class="gw__card" href={`/webdesign-handwerker/${o.slug}/`}>
+            <TradeIcon icon={o.icon} size={40} />
+            <span>Webdesign für {o.name}</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Service>
+
+<style>
+  .gw { display: grid; gap: 3rem; align-items: center; margin-bottom: 3rem; }
+  @media (min-width: 950px) { .gw { grid-template-columns: 1.1fr 1fr; gap: 5rem; } }
+  .gw__ic { display: grid; place-items: center; aspect-ratio: 16 / 10; border-radius: calc(var(--radius) * 1.4); background: radial-gradient(circle at 60% 40%, var(--accent-soft), transparent 60%), var(--white); border: 1px solid var(--line); }
+  .gw__t td:first-child { font-weight: 560; }
+  .gw__l { margin-top: 2.5rem; display: grid; gap: 1rem; }
+  .gw__pills { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .gw__pills .pill { font-size: var(--step-0); padding: 0.6rem 1.1rem; }
+  .gw__o { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  .gw__card { display: flex; align-items: center; gap: 0.9rem; padding: 1rem 1.2rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); text-decoration: none; font-weight: 560; transition: border-color .2s, transform .2s; }
+  .gw__card:hover { border-color: var(--ink); transform: translateY(-2px); }
+  .gw__card .arrow { margin-left: auto; color: var(--accent); }
+</style>
