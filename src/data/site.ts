@@ -40,7 +40,7 @@ export const site = {
   ] as string[],
 
   founded: '2020', // TODO
-  lastUpdated: '2026-12-08' // Überarbeitung Gewerke + Grafiken,
+  lastUpdated: '2026-12-08',
 
   // Besucher-Statistik (Plausible, ohne Cookies). Leer lassen = kein Tracking.
   // Nach Anlegen der Seite bei plausible.io hier 'benulmer.de' eintragen.
