@@ -1,0 +1,74 @@
+---
+import { site, services } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="ftr dark">
+  <div class="wrap">
+    <div class="ftr__cta">
+      <p class="eyebrow">Nächster Schritt</p>
+      <p class="ftr__big">Ihre Website sollte Ihr <em class="s">bester Verkäufer</em> sein. Lassen Sie uns darüber sprechen.</p>
+      <div class="btn-row">
+        <a href="/kontakt/" class="btn btn--accent">Kostenloses Erstgespräch <span class="arrow" aria-hidden="true">→</span></a>
+        <a href={`mailto:${site.email}`} class="btn btn--ghost">{site.email}</a>
+      </div>
+    </div>
+    <div class="ftr__grid">
+      <div class="ftr__about">
+        <p><strong>{site.brand}</strong></p>
+        <p class="muted">Verkaufspsychologische Websites, Kundenportale und Lead-Kampagnen für Handwerk und Mittelstand. Aus der Region Stuttgart, für Unternehmen in ganz Deutschland.</p>
+      </div>
+      <nav aria-label="Leistungen">
+        <p class="ftr__h">Leistungen</p>
+        <ul>
+          {services.map((s) => <li><a href={(s as any).href ?? `/leistungen/${s.slug}/`}>{s.title}</a></li>)}
+          <li><a href="/webdesign-stuttgart/">Webdesign Stuttgart</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Unternehmen">
+        <p class="ftr__h">Unternehmen</p>
+        <ul>
+          <li><a href="/methode/">Methode</a></li>
+          <li><a href="/referenzen/">Referenzen</a></li>
+          <li><a href="/ueber-mich/">Über mich</a></li>
+          <li><a href="/ratgeber/">Ratgeber</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+        </ul>
+      </nav>
+      <div>
+        <p class="ftr__h">Kontakt</p>
+        <address>
+          {site.brand}<br />
+          {site.address.street}<br />
+          {site.address.zip} {site.address.city}<br />
+          <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phoneDisplay}</a><br />
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </address>
+      </div>
+    </div>
+    <div class="ftr__bottom">
+      <p>© {year} {site.brand}</p>
+      <ul>
+        <li><a href="/impressum/">Impressum</a></li>
+        <li><a href="/datenschutz/">Datenschutz</a></li>
+        <li><a href="/llms.txt">llms.txt</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .ftr { padding-block: var(--section) 2rem; }
+  .ftr__cta { display: grid; gap: 1.75rem; padding-bottom: var(--section); border-bottom: 1px solid var(--line-dark); }
+  .ftr__big { font-size: var(--step-4); line-height: 1.05; letter-spacing: -0.04em; font-weight: 620; max-width: 18ch; }
+  .ftr__big em { color: var(--accent); }
+  .ftr__grid { display: grid; gap: 2.5rem; padding-block: 3.5rem; grid-template-columns: 1fr; }
+  @media (min-width: 800px) { .ftr__grid { grid-template-columns: 1.6fr 1fr 1fr 1.2fr; } }
+  .ftr__about { display: grid; gap: 0.75rem; max-width: 36ch; }
+  .ftr__h { font-size: var(--step--1); text-transform: uppercase; letter-spacing: 0.08em; color: #8f8c83; margin-bottom: 1rem; }
+  .ftr ul { list-style: none; padding: 0; display: grid; gap: 0.55rem; }
+  .ftr a { text-decoration: none; color: #d9d6cd; }
+  .ftr a:hover { color: var(--accent); }
+  .ftr address { font-style: normal; color: #d9d6cd; line-height: 1.9; }
+  .ftr__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-top: 1.75rem; border-top: 1px solid var(--line-dark); font-size: var(--step--1); color: #8f8c83; }
+  .ftr__bottom ul { display: flex; gap: 1.5rem; }
+</style>

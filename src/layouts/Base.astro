@@ -1,0 +1,109 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+import { baseGraph, breadcrumbs as bc } from '../data/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  crumbs?: { name: string; path: string }[];
+  schema?: object[];
+  noindex?: boolean;
+  ogType?: 'website' | 'article';
+  pageType?: string;
+}
+const { title, description, crumbs = [], schema = [], noindex = false, ogType = 'website', pageType = 'WebPage' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const fullTitle = Astro.url.pathname === '/' ? title : `${title} | ${site.brandShort}`;
+
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    ...baseGraph(),
+    {
+      '@type': pageType,
+      '@id': `${canonical}#webpage`,
+      url: canonical,
+      name: fullTitle,
+      description,
+      inLanguage: 'de-DE',
+      isPartOf: { '@id': `${site.url}/#website` },
+      about: { '@id': `${site.url}/#business` },
+      dateModified: site.lastUpdated,
+      ...(crumbs.length ? { breadcrumb: { '@id': `${canonical}#breadcrumb` } } : {}),
+    },
+    ...(crumbs.length ? [{ ...bc(crumbs), '@id': `${canonical}#breadcrumb` }] : []),
+    ...schema,
+  ],
+};
+---
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
+  <meta name="author" content={site.person} />
+  <meta name="theme-color" content="#121211" />
+
+  <link rel="preload" href="/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="alternate" type="text/plain" title="LLM-Zusammenfassung" href="/llms.txt" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content={ogType} />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:site_name" content={site.brand} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={`${site.url}/og/default.png`} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Lokales Signal -->
+  <meta name="geo.region" content="DE-BW" />
+  <meta name="geo.placename" content={site.address.city} />
+
+  <script type="application/ld+json" set:html={JSON.stringify(graph)} />
+  <script is:inline>document.documentElement.classList.add('js')</script>
+  {site.plausibleDomain && (
+    <>
+      <script is:inline defer data-domain={site.plausibleDomain} src="https://plausible.io/js/script.outbound-links.tagged-events.js"></script>
+      <script is:inline>window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
+    </>
+  )}
+</head>
+<body>
+  <a class="skip" href="#main">Zum Inhalt springen</a>
+  <Header />
+  <main id="main">
+    <slot />
+  </main>
+  <Footer />
+  <script>
+    // Herkunft des Besuchers merken (nur für diese Sitzung), damit jede Anfrage zeigt,
+    // über welche Quelle und Einstiegsseite sie kam. Kein Cookie, nichts verlässt den Browser,
+    // bis der Besucher das Formular selbst absendet.
+    import { rememberSource } from '../scripts/source';
+    rememberSource();
+  </script>
+  <script>
+    // Sanftes Einblenden beim Scrollen (progressive enhancement, ohne Bibliothek)
+    const els = document.querySelectorAll('[data-reveal]');
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }),
+      { rootMargin: '0px 0px -8% 0px' }
+    );
+    els.forEach((el) => io.observe(el));
+  </script>
+</body>
+</html>

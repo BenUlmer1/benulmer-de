@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+// TODO Ben: Dies ist eine VORLAGE passend zum technischen Aufbau dieser Website.
+// Bitte mit einem Generator (z. B. eRecht24, Datenschutz-Generator.de) oder einer Fachperson final prüfen.
+---
+<Base title="Datenschutzerklärung" description="Datenschutzerklärung von Ben Ulmer Webdesign & Consulting." crumbs={[{ name: 'Datenschutz', path: '/datenschutz/' }]}>
+  <section class="section">
+    <div class="wrap--narrow prose">
+      <h1 style="font-size:var(--step-4)">Datenschutzerklärung</h1>
+      <h2>1. Verantwortlicher</h2>
+      <p>{site.person}, {site.brand}, {site.address.street}, {site.address.zip} {site.address.city}, E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+      <h2>2. Grundsätze</h2>
+      <p>Diese Website ist bewusst datensparsam aufgebaut: Es werden keine Cookies für Tracking oder Werbung gesetzt, Schriftarten werden lokal vom eigenen Server geladen, und es werden keine Inhalte von Drittanbietern wie YouTube oder Google Maps automatisch eingebunden.</p>
+      <h2>3. Hosting</h2>
+      <p>Diese Website wird bei Netlify, Inc., 512 2nd Street, Suite 200, San Francisco, CA 94107, USA gehostet. Beim Aufruf der Website verarbeitet der Hoster technisch notwendige Daten (z. B. IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browser), um die Website auszuliefern und die Sicherheit zu gewährleisten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mit dem Hoster besteht ein Auftragsverarbeitungsvertrag. Die Datenübermittlung in die USA erfolgt auf Grundlage des EU-U.S. Data Privacy Framework bzw. von Standardvertragsklauseln. <em>(TODO: an tatsächlichen Hoster anpassen.)</em></p>
+      <h2>4. Kontaktformular und E-Mail</h2>
+      <p>Wenn Sie das Anfrageformular nutzen oder per E-Mail Kontakt aufnehmen, werden Ihre Angaben (z. B. Name, Unternehmen, E-Mail, Telefon, Projektangaben) zur Bearbeitung Ihrer Anfrage verarbeitet. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen). Die Formulardaten werden über den Formular-Dienst des Hosters (Netlify Forms) übermittelt und gespeichert. Die Daten werden gelöscht, sobald sie für den Zweck nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
+      <h2>5. Herkunft von Anfragen</h2>
+      <p>Damit wir nachvollziehen können, wie Interessenten auf unsere Website aufmerksam werden, speichert die Website für die Dauer Ihres Besuchs im Sitzungsspeicher Ihres Browsers (sessionStorage) die verweisende Website und die Einstiegsseite. Diese Information wird nur dann an uns übermittelt, wenn Sie das Anfrageformular absenden, und zusammen mit Ihrer Anfrage gespeichert. Der Sitzungsspeicher wird beim Schließen des Browsers automatisch gelöscht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.</p>
+      <h2>6. Reichweitenmessung</h2>
+      <p><em>TODO: Falls ein Analyse-Tool eingesetzt wird (empfohlen: cookieloses Tool wie Plausible oder Matomo ohne Cookies), hier beschreiben. Derzeit ist keine Reichweitenmessung aktiv.</em></p>
+      <h2>7. Ihre Rechte</h2>
+      <p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21). Zudem haben Sie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren, z. B. beim Landesbeauftragten für den Datenschutz und die Informationsfreiheit Baden-Württemberg.</p>
+      <h2>8. SSL-/TLS-Verschlüsselung</h2>
+      <p>Diese Seite nutzt aus Sicherheitsgründen eine SSL- bzw. TLS-Verschlüsselung.</p>
+      <p class="updated">Stand: Dezember 2026</p>
+    </div>
+  </section>
+</Base>

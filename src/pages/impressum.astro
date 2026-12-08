@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+// TODO Ben: Angaben prüfen/ergänzen. Rechtlich verbindlich ist nur, was du selbst geprüft hast.
+---
+<Base title="Impressum" description="Impressum von Ben Ulmer Webdesign & Consulting." crumbs={[{ name: 'Impressum', path: '/impressum/' }]}>
+  <section class="section">
+    <div class="wrap--narrow prose">
+      <h1 style="font-size:var(--step-4)">Impressum</h1>
+      <h2>Angaben gemäß § 5 DDG</h2>
+      <p>{site.person}<br />{site.brand}<br />{site.address.street}<br />{site.address.zip} {site.address.city}</p>
+      <h2>Kontakt</h2>
+      <p>Telefon: {site.phoneDisplay}<br />E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+      <h2>Umsatzsteuer</h2>
+      <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: DE TODO<br /><em>(oder: Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.)</em></p>
+      <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+      <p>{site.person}, Anschrift wie oben</p>
+      <h2>Verbraucherstreitbeilegung</h2>
+      <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+    </div>
+  </section>
+</Base>

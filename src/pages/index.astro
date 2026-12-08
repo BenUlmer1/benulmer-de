@@ -1,0 +1,294 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { services, site } from '../data/site';
+import { faqSchema } from '../data/schema';
+
+const faqs = [
+  { q: 'Was ist eine verkaufspsychologische Website?', a: 'Eine verkaufspsychologische Website ist so aufgebaut, dass sie Besucher Schritt für Schritt zu einer Entscheidung führt – meist zu einer Anfrage oder einem Anruf. Grundlage sind Erkenntnisse aus Kaufpsychologie und Conversion-Optimierung: ein klares Nutzenversprechen, glaubwürdige Vertrauensbeweise, das Auflösen typischer Einwände und ein einfacher nächster Schritt. Design und Technik folgen dieser Logik, nicht umgekehrt.' },
+  { q: 'Was kostet eine Website bei Ben Ulmer?', a: 'Der Preis richtet sich nach Umfang, Seitenanzahl und Funktionen. Nach einem kostenlosen Erstgespräch erhalten Sie ein verbindliches Festpreisangebot, ohne Abrechnung nach Stunden und ohne versteckte Nachträge. Entscheidend ist dabei weniger der Preis als die Frage, wie viele zusätzliche Aufträge die Website bringt.' },
+  { q: 'Für welche Unternehmen arbeitet Ben Ulmer?', a: 'Für kleine und mittelständische Unternehmen mit etwa 5 bis 100 Mitarbeitern, mit Schwerpunkt auf Handwerksbetrieben (z. B. SHK, Elektro, Bau, Dach, Schreinerei, Maler) und regionalen Dienstleistern. Der Sitz ist in der Region Stuttgart, Projekte laufen deutschlandweit.' },
+  { q: 'Wie unterscheidet sich das von einer normalen Webagentur?', a: 'Klassische Webdesigner starten mit Design und Vorlagen. Ben Ulmer startet mit Ihren Kunden: Was wollen sie wirklich, was hält sie ab, warum entscheiden sie sich für Sie? Erst daraus entstehen Texte, Struktur und Design. Dazu kommen ein definiertes Ziel (z. B. Anzahl Anfragen pro Monat), Tracking ab Tag eins und eine Optimierungsphase nach dem Launch.' },
+  { q: 'Wie lange dauert ein Website-Projekt?', a: 'In der Regel 4 bis 8 Wochen vom Kick-off bis zum Livegang. Kundenportale dauern je nach Umfang 8 bis 16 Wochen. Der größte Zeitfaktor ist meist die Abstimmung von Inhalten – deshalb übernehme ich das Texten selbst.' },
+  { q: 'Wird die Website auch bei Google und in KI-Suchen wie ChatGPT gefunden?', a: 'Ja. Jede Website wird technisch für Suchmaschinen (SEO) und für KI-Suchsysteme wie ChatGPT, Perplexity und Google AI Overviews (GEO) aufgebaut: strukturierte Daten nach Schema.org, schnelle Ladezeiten, klare Antworten auf echte Kundenfragen, eine llms.txt-Datei und saubere lokale Signale.' },
+];
+---
+<Base
+  title="Ben Ulmer – Verkaufspsychologische Websites für Handwerk & Mittelstand"
+  description="Webdesign, das Anfragen bringt: verkaufspsychologische Websites für Handwerksbetriebe und KMU (5–100 Mitarbeiter). Region Stuttgart & deutschlandweit."
+  schema={[faqSchema(faqs)]}
+>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow">Webdesign &amp; Consulting · Stuttgart &amp; deutschlandweit</p>
+        <h1>Websites, die <em class="s">verkaufen</em>. Nicht nur gut aussehen.</h1>
+        <p class="lead">Ich entwickle verkaufspsychologische Websites für Handwerksbetriebe und Mittelständler mit 5 bis 100 Mitarbeitern. Das Ziel ist nicht ein hübsches Design, sondern planbar mehr passende Anfragen.</p>
+        <div class="btn-row">
+          <a href="/kontakt/" class="btn btn--accent">Kostenloses Erstgespräch <span class="arrow" aria-hidden="true">→</span></a>
+          <a href="/methode/" class="btn btn--ghost">So arbeite ich</a>
+        </div>
+        <ul class="hero__facts" aria-label="Eckdaten">
+          <li><strong>Festpreis</strong><span>verbindlich vor Start</span></li>
+          <li><strong>4–8 Wochen</strong><span>bis zum Livegang</span></li>
+          <li><strong>SEO + GEO</strong><span>für Google &amp; KI-Suche</span></li>
+        </ul>
+      </div>
+
+      <!-- Illustration: So fühlt sich eine verkaufende Website an (Beispiel, reines HTML/CSS) -->
+      <figure class="inbox" aria-label="Beispiel: neue Anfragen über die Website">
+        <div class="inbox__head">
+          <span class="inbox__dot" aria-hidden="true"></span>
+          <strong>Neue Anfragen</strong>
+          <span class="inbox__src">über Ihre Website</span>
+        </div>
+        <ul class="inbox__list">
+          <li class="lead-card">
+            <span class="lead-card__ic" aria-hidden="true">A</span>
+            <div><p class="lead-card__t">Angebotsanfrage: Badsanierung</p><p class="lead-card__m">Esslingen · Budget 20–30 T€ · Fotos angehängt</p></div>
+            <time>vor 4 Min.</time>
+          </li>
+          <li class="lead-card">
+            <span class="lead-card__ic lead-card__ic--b" aria-hidden="true">B</span>
+            <div><p class="lead-card__t">Bewerbung: Anlagenmechaniker SHK</p><p class="lead-card__m">3 Jahre Berufserfahrung · ab sofort</p></div>
+            <time>vor 1 Std.</time>
+          </li>
+          <li class="lead-card">
+            <span class="lead-card__ic" aria-hidden="true">A</span>
+            <div><p class="lead-card__t">Angebotsanfrage: Wärmepumpe</p><p class="lead-card__m">Ludwigsburg · Einfamilienhaus · Start im Frühjahr</p></div>
+            <time>gestern</time>
+          </li>
+        </ul>
+        <figcaption>Beispiel: So sieht Ihr Postfach aus, wenn die Website verkauft.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="section">
+    <div class="wrap">
+      <div class="head head--split" data-reveal>
+        <div class="stack">
+          <p class="eyebrow">Das Problem</p>
+          <h2>Die meisten Firmen-Websites sind <em class="s">teure Visitenkarten</em>.</h2>
+        </div>
+        <p class="lead">Sie sehen ordentlich aus, aber das Telefon klingelt trotzdem nur, wenn jemand Sie ohnehin schon kennt. Das liegt selten am Design. Es liegt daran, dass niemand die Seite als Verkäufer geplant hat.</p>
+      </div>
+      <div class="grid grid--3">
+        <article class="card" data-reveal>
+          <span class="num">01</span>
+          <h3>Austauschbare Texte</h3>
+          <p>„Qualität, Zuverlässigkeit, Kundenzufriedenheit“ steht bei jedem Wettbewerber. Kunden finden keinen Grund, gerade Sie anzurufen.</p>
+        </article>
+        <article class="card" data-reveal>
+          <span class="num">02</span>
+          <h3>Kein roter Faden</h3>
+          <p>Besucher landen auf der Seite und wissen nicht, was sie als Nächstes tun sollen. Nach wenigen Sekunden sind sie wieder bei Google, beim nächsten Anbieter.</p>
+        </article>
+        <article class="card" data-reveal>
+          <span class="num">03</span>
+          <h3>Niemand misst etwas</h3>
+          <p>Ohne Ziele und Tracking weiß keiner, ob die Website funktioniert. Entscheidungen werden nach Bauchgefühl getroffen, und Potenzial bleibt liegen.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- UNTERSCHIED -->
+  <section class="section dark">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <p class="eyebrow">Der Unterschied</p>
+        <h2>Ich baue keine Websites. Ich baue <em class="s">Anfrage-Systeme</em>.</h2>
+        <p class="lead">Der Unterschied zu einer klassischen Webagentur liegt nicht im Design, sondern in der Reihenfolge: zuerst verstehen, was Ihre Kunden kaufen lässt, dann gestalten.</p>
+      </div>
+      <div class="vs" data-reveal>
+        <div class="vs__col">
+          <p class="vs__h">Typische Webagentur</p>
+          <ul class="crosses">
+            <li>Startet mit Design und Vorlagen</li>
+            <li>Sie liefern die Texte selbst</li>
+            <li>Ziel: „modern aussehen“</li>
+            <li>SEO als Plugin am Ende</li>
+            <li>Nach dem Launch ist das Projekt vorbei</li>
+          </ul>
+        </div>
+        <div class="vs__col vs__col--me">
+          <p class="vs__h">Ben Ulmer</p>
+          <ul class="checks">
+            <li>Startet mit Ihren Kunden und deren Kaufgründen</li>
+            <li>Texte nach Verkaufspsychologie, von mir geschrieben</li>
+            <li>Ziel: messbar mehr passende Anfragen</li>
+            <li>SEO &amp; KI-Sichtbarkeit von Anfang an eingebaut</li>
+            <li>Tracking und Optimierung nach dem Launch</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- METHODE -->
+  <section class="section">
+    <div class="wrap">
+      <div class="head head--split" data-reveal>
+        <div class="stack">
+          <p class="eyebrow">Die Methode</p>
+          <h2>Fünf Schritte von der Visitenkarte zum <em class="s">Vertriebskanal</em>.</h2>
+        </div>
+        <p class="lead">Jedes Projekt folgt derselben erprobten Struktur. So wissen Sie jederzeit, wo wir stehen, und nichts bleibt dem Zufall überlassen.</p>
+      </div>
+      <ol class="steps">
+        {[
+          ['Verstehen', 'Analyse von Markt, Wettbewerb und Ihren besten Kunden. Warum kaufen sie bei Ihnen?'],
+          ['Positionieren', 'Wir schärfen Ihr Angebot und Ihr Nutzenversprechen, bis es sich klar vom Wettbewerb abhebt.'],
+          ['Texten', 'Seitenstruktur und Texte nach Kaufpsychologie. Text kommt vor Design.'],
+          ['Gestalten & Bauen', 'Hochwertiges Design, schnelle Technik, SEO und GEO von Grund auf.'],
+          ['Messen & Optimieren', 'Tracking ab Tag eins und gezielte Verbesserungen in den ersten 90 Tagen.'],
+        ].map(([t, d], i) => (
+          <li data-reveal><span class="steps__n">0{i + 1}</span><h3>{t}</h3><p>{d}</p></li>
+        ))}
+      </ol>
+      <p class="mt-2"><a href="/methode/" class="textlink">Die Methode im Detail →</a></p>
+    </div>
+  </section>
+
+  <!-- LEISTUNGEN -->
+  <section class="section white">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <p class="eyebrow">Leistungen</p>
+        <h2>Alles, was aus Besuchern <em class="s">Kunden</em> macht.</h2>
+      </div>
+      <div class="grid grid--2">
+        {services.map((s) => (
+          <a class="card svc" href={(s as any).href ?? `/leistungen/${s.slug}/`} data-reveal>
+            <div class="svc__top"><h3>{s.title}</h3></div>
+            <p>{s.short}</p>
+            <span class="more">Mehr erfahren <span aria-hidden="true">→</span></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- HANDWERK -->
+  <section class="section">
+    <div class="wrap split">
+      <div class="stack" data-reveal>
+        <p class="eyebrow">Schwerpunkt Handwerk</p>
+        <h2>Für Betriebe, die <em class="s">bessere</em> Aufträge wollen. Nicht nur mehr.</h2>
+        <p class="lead">Viele Handwerksbetriebe haben genug zu tun, aber die falschen Anfragen: Kleinstaufträge, Preisvergleicher, Anfragen aus 80 km Entfernung. Eine gute Website filtert vor und zieht die Kunden an, die zu Ihnen passen.</p>
+        <ul class="checks">
+          <li>Mehr Anfragen für Ihre lukrativsten Leistungen</li>
+          <li>Vorqualifizierte Anfragen mit allen wichtigen Infos</li>
+          <li>Recruiting-Seite für Fachkräfte und Azubis</li>
+          <li>Lokal bei Google und in KI-Suchen sichtbar</li>
+        </ul>
+        <div><a href="/webdesign-handwerker/" class="btn">Webdesign für Handwerker <span class="arrow" aria-hidden="true">→</span></a></div>
+      </div>
+      <div class="trades" data-reveal aria-label="Branchen">
+        {['SHK & Heizung', 'Elektro', 'Dach & Zimmerei', 'Bau & Sanierung', 'Schreinerei', 'Maler & Stuckateur', 'Garten- & Landschaftsbau', 'Fenster & Türen', 'Metallbau', 'Mittelstand & Dienstleister'].map((t) => <span class="pill">{t}</span>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- PREISE TEASER -->
+  <section class="section--tight">
+    <div class="wrap">
+      <div class="price-teaser" data-reveal>
+        <div class="stack">
+          <p class="eyebrow">Klare Verhältnisse</p>
+          <h2>Festpreis statt Stundenzettel.</h2>
+          <p class="lead">Sie wissen vor dem Start, was Ihre Website kostet und was Sie dafür bekommen. Keine Nachträge, keine Überraschungen.</p>
+        </div>
+        <ul class="price-teaser__nums">
+          <li><strong>Verbindlicher Festpreis</strong><span>nach dem kostenlosen Erstgespräch</span></li>
+          <li><strong>Keine Stundenzettel</strong><span>und keine Nachträge ohne Ihre Freigabe</span></li>
+          <li><strong>Klares Ziel</strong><span>messbar festgelegt vor Projektstart</span></li>
+          <li class="nb"><a href="/kontakt/" class="textlink">Erstgespräch vereinbaren →</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="wrap faq-grid">
+      <div class="stack">
+        <p class="eyebrow">Häufige Fragen</p>
+        <h2>Kurz &amp; ehrlich beantwortet.</h2>
+        <p class="muted">Weitere Antworten im <a href="/faq/">FAQ</a>.</p>
+      </div>
+      <Faq faqs={faqs} />
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .hero { padding-block: clamp(3rem, 2rem + 4vw, 6rem) clamp(4rem, 3rem + 4vw, 7rem); overflow: hidden; }
+  .hero__grid { display: grid; gap: clamp(3rem, 2rem + 4vw, 5rem); align-items: center; }
+  @media (min-width: 1000px) { .hero__grid { grid-template-columns: 1.15fr 1fr; } }
+  .hero__copy { display: grid; gap: 1.6rem; }
+  .hero h1 { font-size: clamp(2.6rem, 1.8rem + 3.6vw, 4.9rem); }
+  .hero h1 em { color: var(--accent); }
+  .hero__facts { list-style: none; padding: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: 2rem; border-top: 1px solid var(--line); margin-top: 0.75rem; }
+  .hero__facts li { display: grid; line-height: 1.3; }
+  .hero__facts strong { font-size: var(--step-1); letter-spacing: -0.02em; }
+  .hero__facts span { color: var(--muted); font-size: var(--step--1); }
+
+  .inbox { margin: 0; background: var(--white); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 40px 80px -40px rgba(18,18,17,.35); padding: 1.25rem; display: grid; gap: 0.75rem; }
+  .inbox__head { display: flex; align-items: center; gap: 0.6rem; padding: 0.25rem 0.4rem 0.6rem; border-bottom: 1px solid var(--line); }
+  .inbox__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+  .inbox__src { margin-left: auto; font-size: var(--step--1); color: var(--muted); }
+  .inbox__list { list-style: none; padding: 0; display: grid; gap: 0.6rem; }
+  .lead-card { display: grid; grid-template-columns: 2.5rem 1fr auto; gap: 0.9rem; align-items: center; padding: 0.95rem 1rem; border-radius: 14px; background: var(--paper); border: 1px solid var(--line); }
+  .lead-card:first-child { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .lead-card:first-child .lead-card__m, .lead-card:first-child time { color: #b9b6ad; }
+  .lead-card__ic { width: 2.5rem; height: 2.5rem; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 0.85rem; background: var(--accent); color: var(--ink); }
+  .lead-card__ic--b { background: var(--paper-2); color: var(--ink); }
+  .lead-card__t { font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
+  .lead-card__m { font-size: var(--step--1); color: var(--muted); line-height: 1.35; margin-top: 0.15rem; }
+  .lead-card time { font-size: 0.78rem; color: var(--muted); white-space: nowrap; align-self: start; }
+  .inbox figcaption { font-size: var(--step--1); color: var(--muted); text-align: center; padding-top: 0.25rem; }
+  @media (max-width: 480px) { .lead-card { grid-template-columns: 2.25rem 1fr; } .lead-card time { display: none; } }
+
+
+  .vs { display: grid; gap: 1rem; }
+  @media (min-width: 800px) { .vs { grid-template-columns: 1fr 1fr; } }
+  .vs__col { border: 1px solid var(--line-dark); border-radius: var(--radius); padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); display: grid; gap: 1.5rem; align-content: start; }
+  .vs__col--me { background: #1d1d1a; border-color: #4a3528; box-shadow: inset 0 0 0 1px rgba(255,90,31,.25); }
+  .vs__h { font-size: var(--step-1); font-weight: 620; }
+  .vs .crosses li { color: #8f8c83; }
+
+  .steps { list-style: none; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .steps li { display: grid; grid-template-columns: 4rem 1fr; gap: 0.25rem 1.5rem; padding: 1.75rem 0; border-bottom: 1px solid var(--line); }
+  @media (min-width: 900px) { .steps li { grid-template-columns: 6rem 22rem 1fr; align-items: baseline; } }
+  .steps__n { font-family: var(--serif); font-style: italic; font-size: 2rem; color: var(--accent); line-height: 1; }
+  .steps p { color: var(--muted); grid-column: 2 / -1; }
+  @media (min-width: 900px) { .steps p { grid-column: auto; } }
+
+  .svc__top { display: flex; justify-content: space-between; gap: 1rem; align-items: start; flex-wrap: wrap; }
+
+  .split { display: grid; gap: 3rem; align-items: center; }
+  @media (min-width: 950px) { .split { grid-template-columns: 1.1fr 1fr; gap: 5rem; } }
+  .split .lead { max-width: 56ch; }
+  .trades { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .trades .pill { font-size: var(--step-0); padding: 0.7rem 1.2rem; }
+
+  .price-teaser { border: 1px solid var(--line); background: var(--white); border-radius: calc(var(--radius) * 1.5); padding: clamp(2rem, 1.5rem + 3vw, 4rem); display: grid; gap: 2.5rem; }
+  @media (min-width: 900px) { .price-teaser { grid-template-columns: 1.2fr 1fr; align-items: center; } }
+  .price-teaser h2 { font-size: var(--step-3); }
+  .price-teaser__nums { display: grid; gap: 0; }
+  .price-teaser__nums { list-style: none; padding: 0; }
+  .price-teaser__nums li { display: grid; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+  .price-teaser__nums li.nb { border: 0; padding-top: 1.5rem; }
+  .price-teaser__nums span { color: var(--muted); }
+  .price-teaser__nums strong { font-size: var(--step-1); letter-spacing: -0.02em; }
+
+  .faq-grid { display: grid; gap: 3rem; }
+  @media (min-width: 950px) { .faq-grid { grid-template-columns: 1fr 1.6fr; gap: 5rem; } .faq-grid > .stack { position: sticky; top: 110px; align-self: start; } }
+</style>

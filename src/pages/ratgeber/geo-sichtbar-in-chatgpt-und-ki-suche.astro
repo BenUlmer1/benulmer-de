@@ -1,0 +1,46 @@
+---
+import Article from '../../layouts/Article.astro';
+const tldr = `<ul>
+<li><strong>GEO (Generative Engine Optimization)</strong> bedeutet, Inhalte so aufzubereiten, dass KI-Systeme wie ChatGPT, Perplexity, Claude oder Google AI Overviews sie verstehen, zitieren und empfehlen.</li>
+<li>KI-Suchen stützen sich auf Inhalte aus dem Web: Ihre Website, Ihr Google-Unternehmensprofil, Bewertungen, Branchenverzeichnisse und Erwähnungen in anderen Quellen.</li>
+<li>Die wichtigsten Hebel: <strong>klare Fakten, Antworten auf echte Fragen, strukturierte Daten, konsistente Angaben überall und gute Bewertungen</strong>.</li>
+<li>GEO ersetzt SEO nicht, sondern baut darauf auf.</li>
+</ul>`;
+const faqs = [
+  { q: 'Was ist der Unterschied zwischen SEO und GEO?', a: 'SEO optimiert für Rankings in klassischen Suchergebnissen. GEO optimiert dafür, dass KI-Systeme Ihre Inhalte als Quelle verwenden und Ihr Unternehmen in generierten Antworten nennen. Beide teilen dieselbe Basis (gute Inhalte, saubere Technik, Vertrauenssignale), GEO legt zusätzlich Wert auf klar zitierfähige Aussagen und eindeutige Fakten über Ihr Unternehmen.' },
+  { q: 'Was ist eine llms.txt?', a: 'Eine llms.txt ist eine Textdatei im Stammverzeichnis einer Website, die KI-Systemen in kompakter Form erklärt, worum es auf der Website geht und welche Seiten die wichtigsten sind. Es handelt sich um einen vorgeschlagenen, noch nicht offiziell standardisierten Ansatz. Sie schadet nicht und ist schnell eingerichtet.' },
+  { q: 'Kann man garantieren, dass ChatGPT mein Unternehmen empfiehlt?', a: 'Nein. Niemand kann das seriös garantieren. Man kann aber die Wahrscheinlichkeit deutlich erhöhen, indem man die Signale liefert, auf die diese Systeme zurückgreifen.' },
+];
+---
+<Article slug="geo-sichtbar-in-chatgpt-und-ki-suche" tldr={tldr} faqs={faqs}>
+  <p>Immer mehr Menschen fragen nicht mehr Google, sondern einen KI-Assistenten: „Welcher Elektriker in Ludwigsburg ist gut für PV-Anlagen?“ oder „Wer baut Websites für Handwerksbetriebe?“. Die KI antwortet mit einer kurzen Liste von Empfehlungen. Wer dort nicht auftaucht, existiert für diese Kunden nicht. Genau hier setzt GEO an.</p>
+
+  <h2>Wie wählen KI-Systeme Anbieter aus?</h2>
+  <p>Assistenten wie ChatGPT, Perplexity oder Googles AI Overviews durchsuchen für aktuelle Fragen das Web und fassen die gefundenen Inhalte zusammen. Vereinfacht gesagt bevorzugen sie Quellen, die</p>
+  <ul>
+    <li>eine Frage <strong>direkt und eindeutig</strong> beantworten,</li>
+    <li><strong>vertrauenswürdig</strong> wirken (Fakten, Autor, Belege, Erwähnungen auf anderen Seiten),</li>
+    <li>technisch <strong>gut lesbar</strong> sind (sauberes HTML, schnelle Ladezeit, keine Inhalte nur in Bildern),</li>
+    <li>und deren Angaben sich <strong>mit anderen Quellen decken</strong>, etwa Google-Unternehmensprofil, Verzeichnisse und Bewertungsportale.</li>
+  </ul>
+
+  <h2>7 Maßnahmen für mehr Sichtbarkeit in KI-Suchen</h2>
+  <h3>1. Klare Fakten über Ihr Unternehmen</h3>
+  <p>Schreiben Sie auf Ihre Website, was KI-Systeme über Sie wissen müssen, und zwar in einfachen, vollständigen Sätzen: Wer Sie sind, was Sie anbieten, für wen, in welcher Region, zu welchen Preisen. Ein Block „Auf einen Blick“ ist dafür ideal.</p>
+  <h3>2. Fragen beantworten, die Kunden wirklich stellen</h3>
+  <p>Was kostet eine Wärmepumpe im Altbau? Wie lange dauert eine Badsanierung? Seiten und FAQ-Bereiche, die solche Fragen präzise beantworten, werden besonders gern als Quelle genutzt.</p>
+  <h3>3. Zitierfähig schreiben</h3>
+  <p>Beginnen Sie Abschnitte mit der Antwort, nicht mit einer Einleitung. Kurze Zusammenfassungen am Seitenanfang, Tabellen und Aufzählungen lassen sich von KI-Systemen leicht übernehmen.</p>
+  <h3>4. Strukturierte Daten (Schema.org)</h3>
+  <p>Maschinenlesbare Angaben zu Unternehmen, Standort, Leistungen, Preisen, FAQ und Autoren helfen Suchmaschinen und KI-Systemen, Ihre Inhalte eindeutig zuzuordnen.</p>
+  <h3>5. Konsistente Angaben überall</h3>
+  <p>Name, Adresse und Telefonnummer sollten auf Website, Google-Unternehmensprofil, Branchenverzeichnissen und Social-Media-Profilen exakt gleich sein. Widersprüche verunsichern Algorithmen genauso wie Menschen.</p>
+  <h3>6. Bewertungen und Erwähnungen</h3>
+  <p>Echte Bewertungen auf Google und Fachportalen sowie Erwähnungen in lokalen Medien, bei Verbänden oder Partnern sind starke Vertrauenssignale.</p>
+  <h3>7. KI-Crawlern den Zugang erlauben</h3>
+  <p>Prüfen Sie Ihre robots.txt: Manche Websites sperren unbewusst die Crawler von OpenAI, Anthropic oder Perplexity. Eine zusätzliche <code>llms.txt</code> fasst Ihre wichtigsten Inhalte für KI-Systeme zusammen.</p>
+
+  <h2>GEO und SEO gehören zusammen</h2>
+  <p>Die gute Nachricht: Was für KI-Suchen funktioniert, hilft auch bei Google. Hilfreiche Inhalte, saubere Technik und echte Vertrauenssignale sind die gemeinsame Basis. Wer heute eine neue Website plant, sollte beides von Anfang an mitdenken und nicht nachträglich anflanschen.</p>
+  <p>Jede <a href="/leistungen/verkaufspsychologische-website/">Website, die ich entwickle</a>, ist von Grund auf für SEO und GEO aufgebaut, inklusive strukturierter Daten, llms.txt und Inhalten, die echte Kundenfragen beantworten.</p>
+</Article>

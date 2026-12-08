@@ -1,0 +1,14 @@
+---
+// FAQ als <details>: funktioniert ohne JS, Inhalte sind für Google & KI vollständig im HTML.
+// Das passende FAQPage-Schema wird auf der Seite über faqSchema() erzeugt.
+interface Props { faqs: { q: string; a: string }[]; openFirst?: boolean }
+const { faqs, openFirst = false } = Astro.props;
+---
+<div class="faq">
+  {faqs.map((f, i) => (
+    <details open={openFirst && i === 0}>
+      <summary><h3 style="all:inherit">{f.q}</h3></summary>
+      <div class="answer" set:html={f.a.startsWith('<') ? f.a : `<p>${f.a}</p>`} />
+    </details>
+  ))}
+</div>

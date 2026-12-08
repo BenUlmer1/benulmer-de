@@ -1,0 +1,57 @@
+---
+import { nav } from '../data/site';
+const path = Astro.url.pathname;
+---
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <a href="/" class="logo" aria-label="Ben Ulmer Webdesign & Consulting – Startseite">
+      <span class="logo__mark" aria-hidden="true">BU</span>
+      <span class="logo__txt"><strong>Ben Ulmer</strong><span>Webdesign &amp; Consulting</span></span>
+    </a>
+    <nav class="hdr__nav" aria-label="Hauptnavigation">
+      <ul>
+        {nav.map((n) => (
+          <li><a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <a href="/kontakt/" class="btn btn--accent hdr__cta">Projekt anfragen <span class="arrow" aria-hidden="true">→</span></a>
+    <details class="mnav">
+      <summary aria-label="Menü öffnen"><span></span><span></span></summary>
+      <div class="mnav__panel">
+        <ul>
+          {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+          <li><a href="/kontakt/">Kontakt</a></li>
+        </ul>
+        <a href="/kontakt/" class="btn btn--accent">Kostenloses Erstgespräch <span class="arrow">→</span></a>
+      </div>
+    </details>
+  </div>
+</header>
+
+<style>
+  .hdr { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--paper) 82%, transparent); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
+  .hdr__in { display: flex; align-items: center; gap: 2rem; height: 76px; }
+  .logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+  .logo__mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; background: var(--ink); color: var(--paper); font-weight: 700; font-size: 0.9rem; letter-spacing: -0.02em; position: relative; }
+  .logo__mark::after { content: ''; position: absolute; right: 6px; bottom: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .logo__txt { display: grid; line-height: 1.1; }
+  .logo__txt strong { font-weight: 650; letter-spacing: -0.02em; }
+  .logo__txt span { font-size: 0.78rem; color: var(--muted); }
+  .hdr__nav { margin-left: auto; }
+  .hdr__nav ul { display: flex; gap: 0.25rem; list-style: none; padding: 0; }
+  .hdr__nav a { display: block; padding: 0.5rem 0.8rem; border-radius: 999px; text-decoration: none; font-size: 0.95rem; font-weight: 500; color: var(--ink-2); transition: background 0.2s; }
+  .hdr__nav a:hover, .hdr__nav a[aria-current] { background: var(--paper-2); color: var(--ink); }
+  .hdr__cta { padding: 0.75rem 1.15rem; font-size: 0.95rem; }
+  .mnav { display: none; margin-left: auto; }
+  .mnav summary { list-style: none; cursor: pointer; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-content: center; gap: 6px; }
+  .mnav summary::-webkit-details-marker { display: none; }
+  .mnav summary span { width: 18px; height: 1.5px; background: var(--ink); transition: transform 0.25s; }
+  .mnav[open] summary span:first-child { transform: translateY(3.75px) rotate(45deg); }
+  .mnav[open] summary span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+  .mnav__panel { position: absolute; left: 0; right: 0; top: 76px; background: var(--paper); border-bottom: 1px solid var(--line); padding: 1rem var(--gutter) 2rem; display: grid; gap: 1.5rem; box-shadow: 0 30px 40px -30px rgba(0,0,0,.25); }
+  .mnav__panel ul { list-style: none; padding: 0; }
+  .mnav__panel li a { display: block; padding: 0.85rem 0; font-size: 1.4rem; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; border-bottom: 1px solid var(--line); }
+  @media (max-width: 1080px) { .hdr__nav { display: none; } .hdr__cta { margin-left: auto; } .mnav { display: block; margin-left: 0; } }
+  @media (max-width: 640px) { .hdr__cta { display: none; } .mnav { margin-left: auto; } }
+</style>

@@ -1,0 +1,54 @@
+---
+import Article from '../../layouts/Article.astro';
+const tldr = `<ul>
+<li>Die meisten Websites scheitern nicht an Technik, sondern an <strong>unklarer Botschaft, fehlendem Vertrauen und fehlender Führung</strong>.</li>
+<li>Besucher entscheiden in wenigen Sekunden, ob sie bleiben. Die Startseite muss sofort sagen: was, für wen, wo.</li>
+<li>Jede Seite braucht <strong>genau einen klaren nächsten Schritt</strong>.</li>
+<li>Ohne Messung bleibt unklar, wo Anfragen verloren gehen.</li>
+</ul>`;
+const faqs = [
+  { q: 'Wie viele Anfragen sollte eine Firmen-Website bringen?', a: 'Das hängt stark von Branche, Region und Besucherzahl ab. Als grobe Orientierung gilt: Von 100 Besuchern einer gut gemachten Dienstleister-Website fragen häufig zwischen 2 und 5 an. Liegt Ihre Quote deutlich darunter, gibt es meist klare Hebel.' },
+  { q: 'Reicht es, die Website neu zu gestalten?', a: 'Selten. Ein neues Design ohne neue Botschaft, Texte und Nutzerführung verändert meist wenig an der Anfragezahl. Der Hebel liegt in Inhalt und Struktur.' },
+];
+---
+<Article slug="warum-bringt-meine-website-keine-anfragen" tldr={tldr} faqs={faqs}>
+  <p>Die Website ist online, sieht ordentlich aus, und trotzdem kommen kaum Anfragen. Das ist eines der häufigsten Probleme, das mir Unternehmer schildern. Die gute Nachricht: Die Ursachen sind fast immer dieselben, und sie lassen sich beheben.</p>
+
+  <h2>1. Niemand versteht in 5 Sekunden, was Sie anbieten</h2>
+  <p>„Willkommen auf unserer Website“ oder „Ihr Partner für Qualität“ sagt nichts aus. Ein Besucher muss sofort erkennen: Was machen Sie, für wen, und wo? Beispiel: „Badsanierung aus einer Hand im Raum Esslingen, in 10 Arbeitstagen zum neuen Bad.“</p>
+
+  <h2>2. Sie sprechen über sich statt über den Kunden</h2>
+  <p>„Wir sind ein traditionsreicher Familienbetrieb seit 1987“ ist für Sie wichtig, für den Kunden zunächst nicht. Kunden wollen wissen, welches Problem Sie lösen und was das Ergebnis ist. Ihre Geschichte ist ein Vertrauensbeweis, aber nicht die Überschrift.</p>
+
+  <h2>3. Es fehlen Beweise</h2>
+  <p>Jeder behauptet, zuverlässig und kompetent zu sein. Überzeugend sind nur Belege: echte Projektfotos, konkrete Bewertungen mit Namen, Zertifikate, Garantien, Zahlen („über 400 Bäder saniert“).</p>
+
+  <h2>4. Kein klarer nächster Schritt</h2>
+  <p>Wenn ein Besucher überzeugt ist, muss er sofort wissen, was er tun soll. Ein gut sichtbarer, wiederholter Button („Angebot anfragen“) schlägt ein verstecktes Kontaktformular am Seitenende.</p>
+
+  <h2>5. Das Formular ist zu abschreckend</h2>
+  <p>Zwölf Pflichtfelder auf einmal schrecken ab. Ein mehrstufiges Formular, das mit einfachen Auswahlfragen startet, fühlt sich wie ein Gespräch an und bringt oft deutlich mehr Anfragen, die zudem besser vorqualifiziert sind.</p>
+
+  <h2>6. Auf dem Handy kaum bedienbar</h2>
+  <p>Die meisten Besucher kommen über das Smartphone. Winzige Schrift, verrutschte Elemente oder eine Telefonnummer, die man nicht antippen kann, kosten direkt Anfragen.</p>
+
+  <h2>7. Die Seite lädt zu langsam</h2>
+  <p>Jede Sekunde Ladezeit kostet Besucher. Große Bilder, unnötige Plugins und Baukasten-Ballast sind die häufigsten Ursachen. Prüfen können Sie das kostenlos mit Google PageSpeed Insights.</p>
+
+  <h2>8. Sie werden nicht gefunden</h2>
+  <p>Wenn Ihre Website nur über Ihren Firmennamen gefunden wird, besuchen sie nur Menschen, die Sie ohnehin kennen. Eigene Seiten für jede Leistung, lokale Optimierung und ein gepflegtes Google-Unternehmensprofil öffnen den Zugang zu Neukunden. Zunehmend auch über KI-Assistenten wie ChatGPT (mehr dazu im Artikel über <a href="/ratgeber/geo-sichtbar-in-chatgpt-und-ki-suche/">GEO</a>).</p>
+
+  <h2>9. Niemand misst, was passiert</h2>
+  <p>Wie viele Besucher kommen? Wo springen sie ab? Welche Seite bringt Anfragen? Ohne datenschutzkonformes Tracking bleibt das Raten.</p>
+
+  <h2>Checkliste zum Selbsttest</h2>
+  <ul>
+    <li>Versteht ein Fremder in 5 Sekunden, was Sie anbieten und wo?</li>
+    <li>Gibt es auf der Startseite mindestens drei konkrete Vertrauensbeweise?</li>
+    <li>Ist auf jeder Seite ein klarer Button zur Anfrage sichtbar?</li>
+    <li>Hat jede Ihrer Kernleistungen eine eigene Seite?</li>
+    <li>Lässt sich die Seite auf dem Handy bequem bedienen?</li>
+    <li>Wissen Sie, wie viele Anfragen die Website im letzten Monat gebracht hat?</li>
+  </ul>
+  <p>Wenn Sie bei mehr als zwei Punkten zögern, verschenkt Ihre Website wahrscheinlich Anfragen. Im <a href="/kontakt/">kostenlosen Erstgespräch</a> schauen wir gemeinsam darauf.</p>
+</Article>

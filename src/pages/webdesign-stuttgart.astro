@@ -1,0 +1,60 @@
+---
+import Service from '../layouts/Service.astro';
+---
+<Service
+  seoTitle="Webdesign Stuttgart – verkaufsstarke Websites für KMU & Handwerk"
+  description="Webdesigner in Stuttgart für Handwerk und Mittelstand: verkaufspsychologische Websites mit lokalem SEO und KI-Sichtbarkeit. Persönlich vor Ort in Stuttgart, Esslingen, Ludwigsburg, Böblingen & Waiblingen."
+  path="/webdesign-stuttgart/"
+  crumbs={[{ name: 'Webdesign Stuttgart', path: '/webdesign-stuttgart/' }]}
+  eyebrow="Webdesign in Stuttgart & Region"
+  h1="Webdesign aus Stuttgart für Betriebe, die <em>wachsen</em> wollen."
+  lead="Persönlich, vor Ort und mit dem Anspruch, dass Ihre Website messbar mehr bringt als sie kostet. Für Handwerk und Mittelstand in Stuttgart und der ganzen Region."
+  tldr="Ben Ulmer ist Webdesigner in der Region Stuttgart und entwickelt verkaufspsychologische Websites für Handwerksbetriebe und KMU mit 5–100 Mitarbeitern. Termine vor Ort sind in Stuttgart und den Landkreisen Esslingen, Ludwigsburg, Böblingen, Rems-Murr und Göppingen möglich. Festpreisangebot nach kostenlosem Erstgespräch."
+  serviceName="Webdesign Stuttgart"
+  serviceType="Webdesign"
+  problemTitle="Starker Wirtschaftsstandort, starker Wettbewerb."
+  problems={[
+    'In der Region Stuttgart konkurrieren Sie mit vielen guten Betrieben',
+    'Kunden vergleichen online, bevor sie anrufen',
+    'Fachkräfte haben die Wahl, auch bei der Industrie',
+    'Eine durchschnittliche Website geht dabei unter',
+  ]}
+  solutionTitle="Ein Auftritt, der in der Region auffällt."
+  solutions={[
+    'Lokal sichtbar bei Google, Maps und KI-Assistenten',
+    'Klare Positionierung gegenüber dem Wettbewerb vor Ort',
+    'Persönliche Zusammenarbeit mit Terminen in Ihrem Betrieb',
+    'Recruiting-Inhalte, die gegen große Arbeitgeber bestehen',
+  ]}
+  blocksTitle="Warum ein Webdesigner <em class='s'>aus der Region</em>?"
+  blocks={[
+    { t: 'Persönlich vor Ort', d: 'Kick-off und Fotoshooting finden bei Ihnen im Betrieb statt. Ich lerne Ihr Team kennen, nicht nur Ihre Website.' },
+    { t: 'Lokales SEO', d: 'Optimierung für Suchanfragen in Ihrem Einzugsgebiet, etwa „Badsanierung Esslingen“ oder „Elektriker Ludwigsburg“, inklusive Google-Unternehmensprofil.' },
+    { t: 'Kenntnis des Markts', d: 'Wer in der Region arbeitet, kennt die Kundschaft: anspruchsvoll, qualitätsbewusst und gut informiert. Genau so müssen Ihre Texte klingen.' },
+  ]}
+  includes={[
+    'Workshop vor Ort in Ihrem Betrieb',
+    'Lokale Keyword- und Wettbewerbsanalyse',
+    'Standortseiten für Ihr Einzugsgebiet',
+    'Google-Unternehmensprofil optimieren',
+    'Lokale Strukturdaten (Schema.org)',
+    'Alle Leistungen der <a href="/leistungen/verkaufspsychologische-website/">verkaufspsychologischen Website</a>',
+  ]}
+  faqs={[
+    { q: 'Welche Orte rund um Stuttgart betreuen Sie vor Ort?', a: 'Stuttgart sowie die Landkreise Esslingen, Ludwigsburg, Böblingen, Rems-Murr-Kreis und Göppingen, also z. B. Esslingen am Neckar, Ludwigsburg, Böblingen, Sindelfingen, Waiblingen, Fellbach, Leonberg, Kornwestheim und Filderstadt. Projekte außerhalb der Region laufen per Videocall.' },
+    { q: 'Was kostet Webdesign in Stuttgart?', a: 'Professionelle Firmen-Websites in Stuttgart kosten je nach Anbieter und Umfang meist zwischen 3.000 € und 15.000 €. Bei mir erhalten Sie nach dem Erstgespräch ein verbindliches Festpreisangebot.' },
+    { q: 'Können wir uns vorab persönlich treffen?', a: 'Gerne. Nach einem kurzen Telefonat oder Videocall komme ich für Workshop und Fotos in Ihren Betrieb, innerhalb der Region Stuttgart ohne Aufpreis.' },
+  ]}
+>
+  <section class="section">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <p class="eyebrow">Einzugsgebiet</p>
+        <h2>Vor Ort in der ganzen Region Stuttgart.</h2>
+      </div>
+      <div class="trades" style="display:flex;flex-wrap:wrap;gap:.6rem" data-reveal>
+        {['Stuttgart', 'Esslingen am Neckar', 'Ludwigsburg', 'Böblingen', 'Sindelfingen', 'Waiblingen', 'Fellbach', 'Leonberg', 'Kornwestheim', 'Filderstadt', 'Leinfelden-Echterdingen', 'Ostfildern', 'Göppingen', 'Schorndorf', 'Bietigheim-Bissingen', 'Nürtingen', 'Herrenberg', 'Backnang'].map((t) => <span class="pill" style="font-size:var(--step-0);padding:.7rem 1.2rem">{t}</span>)}
+      </div>
+    </div>
+  </section>
+</Service>

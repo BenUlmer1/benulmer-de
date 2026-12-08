@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { faqSchema } from '../data/schema';
+
+const groups = [
+  { title: 'Zusammenarbeit', faqs: [
+    { q: 'Wer ist Ben Ulmer?', a: 'Ben Ulmer ist Webdesigner und Conversion-Berater aus der Region Stuttgart. Unter dem Namen „Ben Ulmer Webdesign & Consulting“ entwickelt er verkaufspsychologische Websites, Kundenportale und Meta-Ads-Kampagnen für Handwerksbetriebe und mittelständische Unternehmen mit 5 bis 100 Mitarbeitern.' },
+    { q: 'Wie läuft ein Projekt ab?', a: 'In fünf Schritten: Verstehen (Kunden- und Wettbewerbsanalyse), Positionieren, Texten, Gestalten &amp; Bauen und Messen &amp; Optimieren. Details auf der Seite <a href="/methode/">Methode</a>.' },
+    { q: 'Wie viel Zeit muss ich investieren?', a: 'Rechnen Sie mit etwa 4 bis 6 Stunden über das ganze Projekt: Kick-off-Workshop, ein bis zwei Feedbackrunden und die Freigabe. Texte, Struktur und Technik übernehme ich.' },
+    { q: 'Arbeiten Sie auch außerhalb von Stuttgart?', a: 'Ja, deutschlandweit. In der Region Stuttgart sind Termine vor Ort möglich, alle anderen Projekte laufen per Videocall.' },
+    { q: 'Mit wem arbeiten Sie nicht?', a: 'Mit Unternehmen, die die günstigste Lösung suchen oder nur „irgendeine Website“ brauchen. Meine Arbeit lohnt sich für Betriebe, die ihre Website als Vertriebskanal verstehen und bereit sind, gemeinsam an ihrer Botschaft zu arbeiten.' },
+  ]},
+  { title: 'Kosten', faqs: [
+    { q: 'Was kostet eine Website?', a: 'Der Preis richtet sich nach Umfang, Seitenanzahl und Funktionen. Nach einem kostenlosen Erstgespräch erhalten Sie ein verbindliches Festpreisangebot, ohne Abrechnung nach Stunden und ohne versteckte Nachträge. Entscheidend ist dabei weniger der Preis als die Frage, wie viele zusätzliche Aufträge die Website bringt.' },
+    { q: 'Gibt es versteckte Kosten?', a: 'Nein. Sie erhalten ein Festpreisangebot. Laufende Kosten für Domain und Hosting (meist unter 20 € pro Monat) und eine optionale Betreuung werden vorher transparent genannt.' },
+  ]},
+  { title: 'Technik, SEO & KI', faqs: [
+    { q: 'Mit welcher Technik werden die Websites gebaut?', a: 'Standardmäßig als statisch ausgelieferte Website mit modernen Frameworks wie Astro. Das sorgt für sehr schnelle Ladezeiten, hohe Sicherheit und geringe Wartungskosten. Auf Wunsch mit Redaktionssystem für eigene Änderungen.' },
+    { q: 'Ist die Website DSGVO-konform?', a: 'Ja. Schriften werden lokal geladen, es gibt keine unnötigen Drittanbieter, Tracking erfolgt datenschutzfreundlich, und Hosting-Anbieter werden nach Datenschutzkriterien gewählt. Impressum und Datenschutzerklärung müssen individuell auf Ihr Unternehmen angepasst werden.' },
+    { q: 'Was ist GEO?', a: 'GEO steht für Generative Engine Optimization: die Optimierung von Inhalten für KI-Systeme wie ChatGPT, Perplexity oder Google AI Overviews, damit diese Ihr Unternehmen verstehen und empfehlen. Mehr im Artikel <a href="/ratgeber/geo-sichtbar-in-chatgpt-und-ki-suche/">GEO: Sichtbar in ChatGPT &amp; KI-Suchen</a>.' },
+    { q: 'Kann ich Inhalte selbst ändern?', a: 'Ja, wenn gewünscht. Ich binde dann ein einfaches Redaktionssystem an, mit dem Sie Texte, Bilder, Projekte und Stellenanzeigen selbst pflegen können.' },
+  ]},
+];
+const all = groups.flatMap((g) => g.faqs);
+const crumbs = [{ name: 'FAQ', path: '/faq/' }];
+---
+<Base title="FAQ – Häufige Fragen zu Webdesign, Preisen & SEO" description="Antworten auf häufige Fragen an Ben Ulmer Webdesign & Consulting: Ablauf, Kosten, Dauer, Technik, DSGVO, SEO und Sichtbarkeit in KI-Suchen." crumbs={crumbs} schema={[faqSchema(all)]}>
+  <PageHero eyebrow="FAQ" title="Häufige <em>Fragen</em>." lead="Wenn Ihre Frage nicht dabei ist: Schreiben Sie mir einfach." crumbs={crumbs} />
+  <section class="section" style="padding-top:0">
+    <div class="wrap--narrow">
+      {groups.map((g) => (
+        <div class="mt-3"><h2 style="font-size:var(--step-2);margin-bottom:1rem">{g.title}</h2><Faq faqs={g.faqs} /></div>
+      ))}
+    </div>
+  </section>
+  <CtaBand />
+</Base>

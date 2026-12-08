@@ -1,0 +1,77 @@
+---
+import Base from './Base.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { articles } from '../data/articles';
+import { articleSchema, faqSchema } from '../data/schema';
+import { site } from '../data/site';
+
+interface Props { slug: string; tldr: string; faqs?: { q: string; a: string }[] }
+const { slug, tldr, faqs = [] } = Astro.props;
+const a = articles.find((x) => x.slug === slug)!;
+const path = `/ratgeber/${slug}/`;
+const crumbs = [{ name: 'Ratgeber', path: '/ratgeber/' }, { name: a.title, path }];
+const fmt = (d: string) => new Date(d).toLocaleDateString('de-DE', { day: '2-digit', month: 'long', year: 'numeric' });
+const others = articles.filter((x) => x.slug !== slug).slice(0, 3);
+---
+<Base
+  title={a.title}
+  description={a.description}
+  crumbs={crumbs}
+  ogType="article"
+  schema={[articleSchema({ title: a.title, description: a.description, path, published: a.published, modified: a.modified }), ...(faqs.length ? [faqSchema(faqs)] : [])]}
+>
+  <article>
+    <header class="ah">
+      <div class="wrap--narrow">
+        <nav class="crumbs" aria-label="Brotkrümelnavigation"><ol><li><a href="/">Start</a></li><li><a href="/ratgeber/">Ratgeber</a></li></ol></nav>
+        <h1>{a.title}</h1>
+        <p class="lead">{a.description}</p>
+        <div class="ah__meta">
+          <span class="ah__av" aria-hidden="true">BU</span>
+          <span>Von <a href="/ueber-mich/" rel="author"><strong>{site.person}</strong></a> · Aktualisiert am <time datetime={a.modified}>{fmt(a.modified)}</time> · {a.readingTime} Min. Lesezeit</span>
+        </div>
+      </div>
+    </header>
+    <div class="wrap--narrow">
+      <div class="tldr"><strong>Das Wichtigste in Kürze</strong><div set:html={tldr} /></div>
+      <div class="prose mt-3"><slot /></div>
+      {faqs.length > 0 && (
+        <section class="mt-3">
+          <h2 style="font-size:var(--step-3);margin-bottom:1.5rem">Häufige Fragen</h2>
+          <Faq faqs={faqs} />
+        </section>
+      )}
+      <aside class="author">
+        <span class="ah__av ah__av--lg" aria-hidden="true">BU</span>
+        <div>
+          <p><strong>Über den Autor</strong></p>
+          <p class="muted">{site.person} ist Webdesigner und Conversion-Berater aus der Region Stuttgart. Er entwickelt verkaufspsychologische Websites für Handwerksbetriebe und mittelständische Unternehmen. <a href="/ueber-mich/">Mehr über Ben</a></p>
+        </div>
+      </aside>
+    </div>
+  </article>
+  <section class="section">
+    <div class="wrap">
+      <h2 style="font-size:var(--step-3);margin-bottom:2rem">Weiterlesen</h2>
+      <div class="grid grid--3">
+        {others.map((o) => (
+          <a class="card" href={`/ratgeber/${o.slug}/`}><h3 style="font-size:var(--step-1)">{o.title}</h3><p>{o.readingTime} Min. Lesezeit</p><span class="more">Lesen →</span></a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+<style>
+  .ah { padding-block: clamp(2rem, 1.5rem + 2vw, 3rem) 3rem; }
+  .ah h1 { font-size: var(--step-4); margin-top: 3rem; }
+  .ah .lead { margin-top: 1.5rem; max-width: none; }
+  .ah__meta { display: flex; gap: 0.9rem; align-items: center; margin-top: 2rem; font-size: var(--step--1); color: var(--muted); }
+  .ah__meta a { text-decoration: none; color: var(--ink); }
+  .ah__av { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--ink); color: var(--paper); font-weight: 700; font-size: 0.8rem; }
+  .ah__av--lg { width: 64px; height: 64px; font-size: 1.1rem; }
+  .author { display: flex; gap: 1.25rem; align-items: flex-start; margin-top: 4rem; padding: 1.75rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+  .author p + p { margin-top: 0.4rem; }
+  .tldr ul { padding-left: 1.2rem; display: grid; gap: 0.35rem; }
+</style>

@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { services } from '../../data/site';
+const crumbs = [{ name: 'Leistungen', path: '/leistungen/' }];
+---
+<Base
+  title="Leistungen – Websites, Kundenportale & Meta Ads"
+  description="Leistungen von Ben Ulmer Webdesign & Consulting: verkaufspsychologische Websites, Webdesign für Handwerker, Kundenportale und Meta Ads. Für KMU mit 5–100 Mitarbeitern."
+  crumbs={crumbs}
+  pageType="CollectionPage"
+>
+  <PageHero eyebrow="Leistungen" title="Alles, was aus Besuchern <em>Kunden</em> macht." lead="Im Zentrum steht immer die verkaufspsychologische Website. Kundenportale und Kampagnen bauen darauf auf: aus einer Hand und mit einem gemeinsamen Ziel, nämlich messbar mehr Geschäft." crumbs={crumbs} />
+  <section class="section" style="padding-top:0">
+    <div class="wrap grid grid--2">
+      {services.map((s) => (
+        <a class="card" href={(s as any).href ?? `/leistungen/${s.slug}/`} data-reveal>
+          <h2 style="font-size:var(--step-3)">{s.title}</h2>
+          <p>{s.short}</p>
+          <span class="more">Details ansehen <span aria-hidden="true">→</span></span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="section white">
+    <div class="wrap--narrow prose">
+      <h2>Was alle Leistungen gemeinsam haben</h2>
+      <p>Egal ob Website, Portal oder Kampagne: Jedes Projekt beginnt mit der Frage, was Ihre Kunden zum Kauf bewegt. Daraus leiten sich Texte, Struktur und Gestaltung ab. Jedes Projekt bekommt ein messbares Ziel, zum Beispiel eine bestimmte Anzahl qualifizierter Anfragen pro Monat, und wird nach dem Start anhand echter Zahlen verbessert.</p>
+      <p>Mehr dazu in der Beschreibung der <a href="/methode/">5-Schritte-Methode</a>.</p>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

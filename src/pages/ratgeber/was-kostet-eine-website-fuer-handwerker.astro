@@ -1,0 +1,60 @@
+---
+import Article from '../../layouts/Article.astro';
+const tldr = `<ul>
+<li>Eine professionelle Website für einen Handwerksbetrieb kostet je nach Umfang <strong>meist zwischen 3.000 € und 12.000 €</strong> (netto).</li>
+<li>Baukasten-Lösungen gibt es ab ca. 15–50 € im Monat, liefern aber selten gezielt Anfragen.</li>
+<li>Die wichtigsten Preistreiber sind <strong>Texte, Strategie, Seitenanzahl und Sonderfunktionen</strong> wie Recruiting-Bereich oder Konfiguratoren.</li>
+<li>Laufende Kosten für Hosting, Domain und Wartung liegen typischerweise bei <strong>0–200 € pro Monat</strong>.</li>
+<li>Entscheidend ist nicht der Preis, sondern ob die Website mehr Aufträge bringt, als sie kostet.</li>
+</ul>`;
+const faqs = [
+  { q: 'Was kostet eine einfache Website für einen Handwerker?', a: 'Eine einfache, professionell erstellte Website mit wenigen Seiten kostet bei Freelancern meist 1.500–3.000 €, bei spezialisierten Anbietern eher 3.000–6.000 €. Baukästen sind günstiger, erfordern aber viel Eigenleistung und bringen ohne Strategie und gute Texte selten Anfragen.' },
+  { q: 'Lohnt sich eine teure Website für einen kleinen Betrieb?', a: 'Das hängt vom Auftragswert ab. Bringt eine Website im Jahr nur zwei bis drei zusätzliche Aufträge à 5.000 € oder einen zusätzlichen Mitarbeiter, hat sie sich in der Regel bereits bezahlt gemacht.' },
+  { q: 'Kann ich die Website-Kosten steuerlich absetzen?', a: 'Kosten für eine Firmen-Website sind in der Regel als Betriebsausgabe absetzbar. Ob sofort oder über mehrere Jahre abgeschrieben wird, hängt vom Einzelfall ab. Klären Sie das am besten mit Ihrer Steuerberatung.' },
+];
+---
+<Article slug="was-kostet-eine-website-fuer-handwerker" tldr={tldr} faqs={faqs}>
+  <p>„Was kostet eine Website?“ ist ungefähr so leicht zu beantworten wie „Was kostet ein Bad?“. Es kommt darauf an. Trotzdem gibt es klare Preisklassen und nachvollziehbare Gründe, warum zwei Angebote um den Faktor fünf auseinanderliegen können. Dieser Artikel gibt Ihnen eine ehrliche Orientierung.</p>
+
+  <h2>Preisklassen im Überblick</h2>
+  <p>Die folgenden Werte sind Richtwerte für den deutschen Markt (Stand Ende 2026, netto). Sie basieren auf typischen Angeboten von Freelancern und Agenturen für Betriebe mit 5 bis 100 Mitarbeitern.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Variante</th><th>Kosten</th><th>Für wen geeignet</th></tr></thead>
+      <tbody>
+        <tr><td>Baukasten (selbst gemacht)</td><td>15–50 € / Monat</td><td>Kleinstbetriebe mit viel Zeit und wenig Anspruch</td></tr>
+        <tr><td>Einfache Website (Vorlage)</td><td>1.500–3.000 €</td><td>Betriebe, die vor allem „online auffindbar“ sein wollen</td></tr>
+        <tr><td>Professionelle Website mit Strategie</td><td>4.000–10.000 €</td><td>Betriebe, die gezielt Aufträge und Fachkräfte gewinnen wollen</td></tr>
+        <tr><td>Umfangreicher Auftritt / Portal</td><td>10.000–30.000 €+</td><td>Größere Mittelständler, Kundenportale, Schnittstellen</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Wovon hängt der Preis ab?</h2>
+  <h3>1. Texte und Strategie</h3>
+  <p>Der größte Unterschied zwischen einer günstigen und einer wirksamen Website sind die Inhalte. Wer selbst Texte liefert, zahlt weniger, bekommt aber meist austauschbare Formulierungen. Professionelles Copywriting auf Basis einer Kundenanalyse macht oft 30–40 % des Aufwands aus, und ist der größte Hebel für Anfragen.</p>
+  <h3>2. Anzahl der Seiten</h3>
+  <p>Eine Seite pro Kernleistung (z. B. „Badsanierung“, „Wärmepumpe“, „Heizungswartung“) ist für Google und Kunden deutlich besser als eine einzige Seite „Leistungen“. Mehr Seiten bedeuten mehr Text, Design und Abstimmung.</p>
+  <h3>3. Design: Vorlage oder individuell</h3>
+  <p>Vorlagen sind günstiger, sehen aber oft aus wie bei den Wettbewerbern. Ein individuelles Design ist auf Ihre Nutzerführung zugeschnitten und hebt Sie optisch ab.</p>
+  <h3>4. Funktionen</h3>
+  <p>Mehrstufige Anfrageformulare, Recruiting-Bereich mit Bewerbungsstrecke, Projektgalerie, Terminbuchung oder Kundenportal erhöhen den Aufwand, bringen aber oft den größten Nutzen im Alltag.</p>
+  <h3>5. SEO und KI-Sichtbarkeit</h3>
+  <p>Technische Suchmaschinenoptimierung, strukturierte Daten, lokale Optimierung und die Aufbereitung für KI-Suchen wie ChatGPT sind bei guten Anbietern inklusive. Bei günstigen Angeboten fehlen sie häufig.</p>
+
+  <h2>Laufende Kosten</h2>
+  <ul>
+    <li><strong>Domain:</strong> ca. 10–25 € pro Jahr</li>
+    <li><strong>Hosting:</strong> 0–30 € pro Monat (statische Websites sind sehr günstig zu hosten)</li>
+    <li><strong>Wartung & Updates:</strong> 50–200 € pro Monat, je nach System; bei WordPress wichtiger als bei statischen Seiten</li>
+    <li><strong>Optional Betreuung & Optimierung:</strong> ab ca. 150 € pro Monat</li>
+  </ul>
+
+  <h2>Die bessere Frage: Was bringt die Website?</h2>
+  <p>Für einen Handwerksbetrieb mit einem durchschnittlichen Auftragswert von 5.000 € reichen oft schon zwei zusätzliche Aufträge, damit sich eine Website für 8.000 € rechnet. Bei Fachkräften ist die Rechnung noch deutlicher: Eine unbesetzte Stelle kostet jeden Monat Umsatz.</p>
+  <blockquote>Eine Website ist dann teuer, wenn sie nichts bringt. Egal, was sie gekostet hat.</blockquote>
+  <p>Achten Sie bei Angeboten deshalb weniger auf den Preis als auf diese Fragen: Wer schreibt die Texte? Gibt es ein messbares Ziel? Wird nach dem Livegang gemessen und optimiert?</p>
+
+  <h2>Ihr individuelles Angebot</h2>
+  <p>Bei mir erhalten Sie nach einem kostenlosen Erstgespräch ein verbindliches Festpreisangebot, inklusive Analyse, aller Texte, Design, Entwicklung, SEO, GEO und Optimierung nach dem Livegang. <a href="/kontakt/">Jetzt Erstgespräch vereinbaren</a>.</p>
+</Article>

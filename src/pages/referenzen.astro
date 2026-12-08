@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+// ──────────────────────────────────────────────────────────────
+// TODO Ben: Hier echte Projekte eintragen. Pro Projekt:
+// Kunde, Branche, Ausgangslage, was gemacht wurde, ERGEBNIS IN ZAHLEN, Zitat.
+// Solange `placeholder: true` ist, wird die Karte als "Fallstudie folgt" angezeigt.
+// Konkrete Zahlen + Kundenname + Zitat sind das stärkste Signal für Kunden, Google UND KI.
+// ──────────────────────────────────────────────────────────────
+const cases = [
+  { placeholder: true, client: 'Projekt 1', branche: 'Handwerk (z. B. SHK)', ausgangslage: 'Ausgangslage in 1–2 Sätzen', massnahme: 'Was wurde umgesetzt?', ergebnis: 'z. B. +X Anfragen pro Monat', zitat: '', url: '' },
+  { placeholder: true, client: 'Projekt 2', branche: 'Mittelstand / Dienstleistung', ausgangslage: '', massnahme: '', ergebnis: '', zitat: '', url: '' },
+  { placeholder: true, client: 'Projekt 3', branche: 'Kundenportal', ausgangslage: '', massnahme: '', ergebnis: '', zitat: '', url: '' },
+];
+const crumbs = [{ name: 'Referenzen', path: '/referenzen/' }];
+---
+<Base
+  title="Referenzen & Ergebnisse"
+  description="Ausgewählte Projekte von Ben Ulmer Webdesign & Consulting: verkaufspsychologische Websites, Kundenportale und Kampagnen für Handwerk und Mittelstand, mit messbaren Ergebnissen."
+  crumbs={crumbs}
+  pageType="CollectionPage"
+>
+  <PageHero eyebrow="Referenzen" title="Ergebnisse statt <em>Screenshots</em>." lead="Schöne Bilder zeigt jede Agentur. Hier sehen Sie, was die Projekte gebracht haben: Ausgangslage, Vorgehen und Ergebnis." crumbs={crumbs} />
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap grid grid--3">
+      {cases.map((c) => (
+        <article class="card case" data-reveal>
+          <div class="case__img" aria-hidden="true"><span>{c.placeholder ? 'Fallstudie folgt' : c.client}</span></div>
+          <p class="pill" style="align-self:flex-start">{c.branche}</p>
+          <h2 style="font-size:var(--step-2)">{c.client}</h2>
+          {!c.placeholder && (
+            <dl class="case__dl">
+              <div><dt>Ausgangslage</dt><dd>{c.ausgangslage}</dd></div>
+              <div><dt>Umsetzung</dt><dd>{c.massnahme}</dd></div>
+              <div><dt>Ergebnis</dt><dd><strong>{c.ergebnis}</strong></dd></div>
+            </dl>
+          )}
+          {c.placeholder && <p>Die ausführliche Fallstudie mit Zahlen wird gerade aufbereitet. Gern zeige ich Ihnen Projekte im Erstgespräch.</p>}
+          {c.zitat && <blockquote class="case__q">„{c.zitat}“</blockquote>}
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="wrap--narrow stack">
+      <p class="eyebrow">Wie ich Erfolg messe</p>
+      <h2>Was in jeder Fallstudie steht.</h2>
+      <ul class="checks">
+        <li>Anfragen pro Monat vorher und nachher</li>
+        <li>Conversion-Rate (Anteil der Besucher, die anfragen)</li>
+        <li>Sichtbarkeit bei Google für die wichtigsten Suchbegriffe</li>
+        <li>Qualität der Anfragen (Auftragswert, Passung)</li>
+        <li>Bei Recruiting: Anzahl und Qualität der Bewerbungen</li>
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand title="Ihr Betrieb als nächste Erfolgsgeschichte?" />
+</Base>
+
+<style>
+  .case__img { aspect-ratio: 16 / 10; border-radius: var(--radius-sm); background: linear-gradient(135deg, var(--paper-2), var(--paper)); border: 1px dashed var(--line); display: grid; place-items: center; color: var(--muted); font-size: var(--step--1); margin-bottom: 0.5rem; }
+  .case__dl { display: grid; gap: 0.75rem; }
+  .case__dl dt { font-size: var(--step--1); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+  .case__dl dd { margin: 0.15rem 0 0; }
+  .case__q { font-family: var(--serif); font-style: italic; font-size: 1.3rem; line-height: 1.35; border-left: 3px solid var(--accent); padding-left: 1rem; }
+</style>

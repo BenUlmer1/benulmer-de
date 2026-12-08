@@ -1,0 +1,199 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+const crumbs = [{ name: 'Kontakt', path: '/kontakt/' }];
+const choice = (name: string, opts: string[], required = true) => opts.map((o, i) => ({ name, o, i, required }));
+---
+<Base
+  title="Kontakt – Kostenloses Erstgespräch vereinbaren"
+  description="Projekt anfragen bei Ben Ulmer Webdesign & Consulting: kostenloses 30-minütiges Erstgespräch zu Website, Kundenportal oder Meta Ads. Antwort innerhalb von 24 Stunden an Werktagen."
+  crumbs={crumbs}
+  pageType="ContactPage"
+>
+  <section class="kt">
+    <div class="wrap kt__grid">
+      <div class="kt__side">
+        <nav class="crumbs" aria-label="Brotkrümelnavigation"><ol><li><a href="/">Start</a></li><li aria-current="page">Kontakt</li></ol></nav>
+        <p class="eyebrow" style="margin-top:3rem">Kontakt</p>
+        <h1>Lassen Sie uns über Ihre <em class="s">Ziele</em> sprechen.</h1>
+        <p class="lead">Beantworten Sie ein paar kurze Fragen. So kann ich mich auf unser Gespräch vorbereiten, und Sie bekommen schon im ersten Termin echten Mehrwert.</p>
+        <ol class="kt__next">
+          <li><strong>Anfrage senden</strong><span>dauert etwa 2 Minuten</span></li>
+          <li><strong>Antwort innerhalb von 24 h</strong><span>an Werktagen, persönlich von mir</span></li>
+          <li><strong>30 Minuten Erstgespräch</strong><span>kostenlos per Telefon oder Video</span></li>
+          <li><strong>Festpreisangebot</strong><span>wenn es für beide passt</span></li>
+        </ol>
+        <div class="kt__direct">
+          <p class="muted">Lieber direkt?</p>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+          <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phoneDisplay}</a>
+        </div>
+      </div>
+
+      <form class="kt__form" name="projektanfrage" method="POST" action="/danke/" data-netlify="true" netlify-honeypot="firma_url" id="lead-form">
+        <input type="hidden" name="form-name" value="projektanfrage" />
+        <input type="hidden" name="quelle" value="" />
+        <input type="hidden" name="kanal" value="" />
+        <input type="hidden" name="einstiegsseite" value="" />
+        <input type="hidden" name="referrer" value="" />
+        <input type="hidden" name="utm" value="" />
+        <p class="hp"><label>Nicht ausfüllen: <input name="firma_url" tabindex="-1" autocomplete="off" /></label></p>
+
+        <div class="kt__progress" aria-hidden="true"><span id="bar"></span></div>
+
+        <fieldset class="step" data-step>
+          <p class="step__n">Frage 1 von 4</p>
+          <div class="field">
+            <fieldset class="choices">
+              <legend>Worum geht es?</legend>
+              {choice('leistung', ['Neue Website', 'Website-Relaunch', 'Kundenportal', 'Meta Ads / Recruiting', 'Noch unsicher']).map((c) => (
+                <label class="choice"><input type="radio" name={c.name} value={c.o} required={c.i === 0} /><span>{c.o}</span></label>
+              ))}
+            </fieldset>
+          </div>
+          <div class="field">
+            <fieldset class="choices">
+              <legend>Wie viele Mitarbeiter hat Ihr Unternehmen?</legend>
+              {choice('mitarbeiter', ['1–4', '5–20', '21–50', '51–100', 'über 100']).map((c) => (
+                <label class="choice"><input type="radio" name={c.name} value={c.o} required={c.i === 0} /><span>{c.o}</span></label>
+              ))}
+            </fieldset>
+          </div>
+        </fieldset>
+
+        <fieldset class="step" data-step>
+          <p class="step__n">Frage 2 von 4</p>
+          <div class="field">
+            <fieldset class="choices">
+              <legend>Was soll die Website vor allem bringen? (Mehrfachauswahl)</legend>
+              {['Mehr Anfragen', 'Bessere / größere Aufträge', 'Fachkräfte & Azubis', 'Professionellerer Auftritt', 'Zeitersparnis im Büro'].map((o) => (
+                <label class="choice"><input type="checkbox" name="ziele[]" value={o} /><span>{o}</span></label>
+              ))}
+            </fieldset>
+          </div>
+          <div class="field">
+            <label for="branche">Branche / Gewerk</label>
+            <input id="branche" name="branche" type="text" placeholder="z. B. SHK-Betrieb, Elektro, Steuerberatung …" />
+          </div>
+        </fieldset>
+
+        <fieldset class="step" data-step>
+          <p class="step__n">Frage 3 von 4</p>
+          <div class="field">
+            <fieldset class="choices">
+              <legend>Welches Budget haben Sie eingeplant?</legend>
+              {choice('budget', ['unter 5.000 €', '5.000–10.000 €', '10.000–20.000 €', 'über 20.000 €', 'Noch offen']).map((c) => (
+                <label class="choice"><input type="radio" name={c.name} value={c.o} required={c.i === 0} /><span>{c.o}</span></label>
+              ))}
+            </fieldset>
+          </div>
+          <div class="field">
+            <fieldset class="choices">
+              <legend>Wann soll es losgehen?</legend>
+              {choice('zeitraum', ['So schnell wie möglich', 'In 1–3 Monaten', 'In 3–6 Monaten', 'Nur Infos sammeln']).map((c) => (
+                <label class="choice"><input type="radio" name={c.name} value={c.o} required={c.i === 0} /><span>{c.o}</span></label>
+              ))}
+            </fieldset>
+          </div>
+        </fieldset>
+
+        <fieldset class="step" data-step>
+          <p class="step__n">Frage 4 von 4: Ihre Kontaktdaten</p>
+          <div class="kt__2">
+            <div class="field"><label for="name">Name *</label><input id="name" name="name" type="text" autocomplete="name" required /></div>
+            <div class="field"><label for="firma">Unternehmen *</label><input id="firma" name="firma" type="text" autocomplete="organization" required /></div>
+            <div class="field"><label for="email">E-Mail *</label><input id="email" name="email" type="email" autocomplete="email" required /></div>
+            <div class="field"><label for="telefon">Telefon</label><input id="telefon" name="telefon" type="tel" autocomplete="tel" /></div>
+          </div>
+          <div class="field"><label for="website">Aktuelle Website (falls vorhanden)</label><input id="website" name="website" type="url" placeholder="https://" /></div>
+          <div class="field"><label for="nachricht">Möchten Sie noch etwas ergänzen?</label><textarea id="nachricht" name="nachricht" rows="4"></textarea></div>
+          <label class="consent"><input type="checkbox" name="datenschutz" required /><span>Ich habe die <a href="/datenschutz/">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden. *</span></label>
+        </fieldset>
+
+        <div class="kt__nav">
+          <button type="button" class="btn btn--ghost" id="prev" hidden>← Zurück</button>
+          <button type="button" class="btn" id="next" hidden>Weiter <span class="arrow" aria-hidden="true">→</span></button>
+          <button type="submit" class="btn btn--accent" id="submit">Anfrage absenden <span class="arrow" aria-hidden="true">→</span></button>
+        </div>
+        <p class="kt__safe">Kostenlos &amp; unverbindlich. Ihre Daten werden nicht weitergegeben.</p>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { readSource } from '../scripts/source';
+  // Mehrstufiges Formular: ohne JS sind alle Fragen sichtbar (funktioniert trotzdem).
+  const form = document.getElementById('lead-form') as HTMLFormElement;
+  const steps = Array.from(form.querySelectorAll<HTMLElement>('[data-step]'));
+  const prev = document.getElementById('prev') as HTMLButtonElement;
+  const next = document.getElementById('next') as HTMLButtonElement;
+  const submit = document.getElementById('submit') as HTMLButtonElement;
+  const bar = document.getElementById('bar') as HTMLElement;
+  let i = 0;
+  form.classList.add('is-steps');
+  function show(n: number) {
+    i = n;
+    steps.forEach((s, k) => (s.hidden = k !== n));
+    prev.hidden = n === 0;
+    next.hidden = n === steps.length - 1;
+    submit.hidden = n !== steps.length - 1;
+    bar.style.width = `${((n + 1) / steps.length) * 100}%`;
+  }
+  function valid() {
+    const els = steps[i].querySelectorAll<HTMLInputElement>('input, select, textarea');
+    for (const el of els) { if (!el.checkValidity()) { el.reportValidity(); return false; } }
+    return true;
+  }
+  next.addEventListener('click', () => { if (valid()) { show(i + 1); form.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
+  prev.addEventListener('click', () => show(i - 1));
+  // Auto-Weiter bei Einzelauswahl im ersten Schritt, wenn alle Pflichtfragen beantwortet sind
+  steps.forEach((s, k) => s.addEventListener('change', (e) => {
+    const t = e.target as HTMLInputElement;
+    if (t.type !== 'radio' || k === steps.length - 1) return;
+    const groups = new Set(Array.from(s.querySelectorAll<HTMLInputElement>('input[type=radio]')).map((r) => r.name));
+    const done = [...groups].every((g) => s.querySelector(`input[name="${g}"]:checked`));
+    if (done && s.querySelectorAll('input[type=text], input[type=checkbox]').length === 0) setTimeout(() => show(k + 1), 250);
+  }));
+  show(0);
+
+  // Herkunft in versteckte Felder schreiben → steht bei jeder Anfrage dabei
+  const src = readSource();
+  if (src) {
+    const set = (n: string, v: string) => { const el = form.querySelector<HTMLInputElement>(`input[name="${n}"]`); if (el) el.value = v; };
+    set('quelle', src.quelle); set('kanal', src.kanal); set('einstiegsseite', src.einstieg); set('referrer', src.referrer); set('utm', src.utm);
+  }
+  // Conversion an die Besucher-Statistik melden (nur wenn Plausible aktiv ist)
+  form.addEventListener('submit', () => {
+    const w = window as any;
+    if (typeof w.plausible === 'function') w.plausible('Anfrage', { props: { quelle: src?.quelle || 'Direkt', kanal: src?.kanal || 'Direkt', leistung: (form.querySelector('input[name="leistung"]:checked') as HTMLInputElement)?.value || '' } });
+  });
+</script>
+
+<style>
+  .kt { padding-block: clamp(2rem, 1.5rem + 2vw, 3rem) var(--section); }
+  .kt__grid { display: grid; gap: 3rem; align-items: start; }
+  @media (min-width: 1000px) { .kt__grid { grid-template-columns: 1fr 1.15fr; gap: 5rem; } }
+  .kt__side { display: grid; gap: 1.5rem; }
+  .kt__side h1 { font-size: var(--step-4); }
+  .kt__next { list-style: none; padding: 0; counter-reset: s; display: grid; gap: 1rem; margin-top: 1rem; }
+  .kt__next li { counter-increment: s; display: grid; grid-template-columns: 2.25rem 1fr; column-gap: 1rem; }
+  .kt__next li::before { content: counter(s); grid-row: span 2; width: 2.25rem; height: 2.25rem; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-weight: 600; font-size: 0.9rem; background: var(--white); }
+  .kt__next span { color: var(--muted); font-size: var(--step--1); }
+  .kt__direct { display: grid; gap: 0.3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  .kt__direct a { font-weight: 560; font-size: var(--step-1); text-decoration: none; }
+  .kt__form { background: var(--white); border: 1px solid var(--line); border-radius: calc(var(--radius) * 1.4); padding: clamp(1.5rem, 1rem + 2.5vw, 3rem); box-shadow: var(--shadow); display: grid; gap: 1.75rem; position: relative; scroll-margin-top: 100px; }
+  .step { border: 0; padding: 0; display: grid; gap: 1.75rem; min-width: 0; }
+  .kt__form:not(.is-steps) .step + .step { border-top: 1px solid var(--line); padding-top: 1.75rem; }
+  .step__n { font-size: var(--step--1); font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .choices legend { font-size: var(--step-1); font-weight: 600; letter-spacing: -0.015em; }
+  .kt__2 { display: grid; gap: 1.25rem; }
+  @media (min-width: 640px) { .kt__2 { grid-template-columns: 1fr 1fr; } }
+  .kt__progress { height: 4px; border-radius: 4px; background: var(--paper-2); overflow: hidden; display: none; }
+  .is-steps .kt__progress { display: block; }
+  .kt__progress span { display: block; height: 100%; width: 25%; background: var(--accent); transition: width 0.35s ease; }
+  .kt__nav { display: flex; gap: 0.75rem; justify-content: space-between; flex-wrap: wrap; }
+  .kt__nav .btn:last-child, .kt__nav #next { margin-left: auto; }
+  .kt__safe { font-size: var(--step--1); color: var(--muted); text-align: center; }
+  [hidden] { display: none !important; }
+</style>
