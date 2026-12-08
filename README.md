@@ -29,3 +29,7 @@ Vor dem Livegang: alle `TODO` suchen und ersetzen (`grep -rn TODO src`).
 1. Ordner in ein GitHub-Repo legen → bei Netlify „Add new site → Import from Git“.
 2. Build-Befehl `npm run build`, Publish-Ordner `dist` (steht schon in `netlify.toml`).
 3. Domain `benulmer.de` + `www.benulmer.de` verbinden. Das Formular „projektanfrage“ erscheint automatisch unter Netlify → Forms; dort E-Mail-Benachrichtigung einrichten.
+
+## Gewerke-Seiten
+
+Die Seiten unter `/webdesign-handwerker/<gewerk>/` werden aus `src/data/gewerke.ts` erzeugt. Neues Gewerk = neuer Eintrag dort (eigene Inhalte, keine Kopien). Regeln: keine Garantien, keine Zeitzusagen, keine Preise.
