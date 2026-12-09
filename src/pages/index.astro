@@ -62,20 +62,6 @@ const faqs = [
     </div>
   </section>
 
-  <!-- AUF EINEN BLICK (zitierfähige Kurzfassung für Google & KI) -->
-  <section class="section--tight white glance">
-    <div class="wrap glance__grid" data-reveal>
-      <h2 class="glance__h">Auf einen Blick</h2>
-      <dl>
-        <div><dt>Wer</dt><dd>Ben Ulmer Webdesign &amp; Consulting, gegründet und geführt von Ben Ulmer</dd></div>
-        <div><dt>Was</dt><dd>Verkaufspsychologische Websites, Kundenportale und Meta Ads</dd></div>
-        <div><dt>Für wen</dt><dd>Handwerk und KMU mit 5 bis 100 Mitarbeitern</dd></div>
-        <div><dt>Wo</dt><dd>Region Stuttgart, Projekte in ganz Deutschland</dd></div>
-        <div><dt>Wie</dt><dd>Festpreis nach Erstgespräch, live in wenigen Wochen</dd></div>
-      </dl>
-    </div>
-  </section>
-
   <!-- PROBLEM -->
   <section class="section">
     <div class="wrap">
@@ -214,9 +200,9 @@ const faqs = [
       </div>
       <div class="struct" data-reveal>
         <div class="struct__copy stack">
-          <p class="eyebrow">Struktur, die verstanden wird</p>
-          <h3 class="h-lg">Eine Seite pro Leistung, Ort und Kundenfrage.</h3>
-          <p class="muted">Suchmaschinen und KI-Systeme belohnen Klarheit. Deshalb planen wir Ihre Website als Themen-Cluster: Jede Seite beantwortet genau eine Frage und ist logisch mit den anderen verbunden. Das stärkt die gesamte Domain.</p>
+          <p class="eyebrow">Seitenstruktur</p>
+          <h3 class="h-lg">Für jede Suche Ihrer Kunden die passende Seite.</h3>
+          <p class="muted">Kunden suchen sehr konkret: nach einer Leistung, in ihrem Ort, mit einer bestimmten Frage. Google und KI-Systeme zeigen dann die Seite, die genau darauf antwortet. Deshalb bekommt bei uns jede wichtige Leistung, jeder Ort und jede typische Kundenfrage eine eigene Seite, sauber miteinander verlinkt.</p>
         </div>
         <StructureGraphic />
       </div>
@@ -341,17 +327,10 @@ const faqs = [
   .trust ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
   .trust a { display: inline-block; font-size: .9rem; font-weight: 560; text-decoration: none; padding: .4rem .9rem; border-radius: 99px; border: 1px solid var(--line); background: var(--white); transition: border-color .2s, color .2s; }
   .trust a:hover { border-color: var(--accent); color: var(--accent); }
-  .glance { border-block: 1px solid var(--line); }
-  .glance__grid { display: grid; gap: 1.5rem; }
-  @media (min-width: 1000px) { .glance__grid { grid-template-columns: 12rem 1fr; align-items: start; } }
-  .glance__h { font-size: var(--step-2); }
-  .glance dl { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
-  .glance dt { font-size: var(--step--1); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: .3rem; }
-  .glance dd { margin: 0; color: var(--ink-2); line-height: 1.45; }
   .h-lg { font-size: var(--step-3); line-height: 1.1; }
   .split--dark { margin-top: clamp(4rem, 3rem + 4vw, 6.5rem); }
   .struct { margin-top: clamp(4rem, 3rem + 4vw, 6.5rem); display: grid; gap: 2.5rem; align-items: center; padding: clamp(1.5rem, 1rem + 2.5vw, 3rem); border: 1px solid var(--line); border-radius: calc(var(--radius) * 1.5); background: linear-gradient(180deg, var(--paper), var(--white)); }
-  @media (min-width: 1000px) { .struct { grid-template-columns: .8fr 1.2fr; gap: 4rem; } }
+  @media (min-width: 1000px) { .struct { grid-template-columns: .85fr 1.15fr; gap: 4rem; } }
 
   .hero { padding-block: clamp(3rem, 2rem + 4vw, 6rem) clamp(4rem, 3rem + 4vw, 7rem); overflow: hidden; }
   .hero__grid { display: grid; gap: clamp(3rem, 2rem + 4vw, 5rem); align-items: center; }
