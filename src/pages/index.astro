@@ -41,11 +41,6 @@ const faqs = [
           <a href="/kontakt/" class="btn btn--accent">Kostenloses Erstgespräch <span class="arrow" aria-hidden="true">→</span></a>
           <a href="/methode/" class="btn btn--ghost">Unsere Methode</a>
         </div>
-        <ul class="hero__facts" aria-label="Eckdaten">
-          <li><strong>Festpreis</strong><span>verbindlich vor Projektstart</span></li>
-          <li><strong>In wenigen Wochen</strong><span>vom Kick-off bis live</span></li>
-          <li><strong>SEO + GEO</strong><span>für Google &amp; KI-Suche</span></li>
-        </ul>
       </div>
       <div class="hero__visual">
         <SiteMock trade="Ihr Handwerksbetrieb" items={['Wärmepumpe', 'Badsanierung', 'Heizungstausch', 'Kundendienst']} />
@@ -54,11 +49,33 @@ const faqs = [
         <span class="chip chip--3" aria-hidden="true"><i>✓</i> Schnelle Ladezeit</span>
       </div>
     </div>
-    <div class="wrap trust" data-reveal>
-      <span class="trust__l">Spezialisiert auf</span>
-      <ul>
-        {gewerke.map((g) => <li><a href={`/webdesign-handwerker/${g.slug}/`}>{g.name}</a></li>)}
-      </ul>
+    <div class="wrap">
+      <div class="hbar" data-reveal>
+        <ul class="hbar__facts" aria-label="Eckdaten">
+          <li>
+            <span class="hbar__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h10v18l-5-3-5 3z"/><path d="M9.5 9.5l2 2 3.5-4"/></svg></span>
+            <span><strong>Verbindlicher Festpreis</strong><small>Sie wissen vor dem Start, was es kostet.</small></span>
+          </li>
+          <li>
+            <span class="hbar__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2L5 13h6l-1 9 8-11h-6z"/></svg></span>
+            <span><strong>Live in wenigen Wochen</strong><small>Strategie, Text, Design und Technik aus einer Hand.</small></span>
+          </li>
+          <li>
+            <span class="hbar__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/><path d="M8.5 11h5M11 8.5v5"/></svg></span>
+            <span><strong>Gebaut für Google &amp; KI</strong><small>SEO und GEO von der ersten Zeile an.</small></span>
+          </li>
+        </ul>
+        <div class="hbar__trades">
+          <span class="hbar__l">Spezialisiert auf</span>
+          <div class="marquee">
+            <ul class="marquee__track">
+              {[...gewerke, ...gewerke].map((g, i) => (
+                <li aria-hidden={i >= gewerke.length ? 'true' : undefined}><a href={`/webdesign-handwerker/${g.slug}/`} tabindex={i >= gewerke.length ? -1 : undefined}><TradeIcon icon={g.icon} size={26} />{g.name}</a></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -313,6 +330,28 @@ const faqs = [
   .hero__glow { position: absolute; z-index: -1; inset: -20% -10% auto auto; width: min(900px, 90vw); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 60% 40%, rgba(59,91,219,.20), rgba(111,140,255,.08) 40%, transparent 68%); filter: blur(10px); pointer-events: none; animation: glow 14s ease-in-out infinite alternate; }
   @keyframes glow { to { transform: translate(-6%, 8%) scale(1.08); } }
   .hero__visual { position: relative; }
+  .hbar { margin-top: clamp(3rem, 2rem + 3vw, 4.5rem); background: var(--white); border: 1px solid var(--line); border-radius: calc(var(--radius) * 1.3); box-shadow: var(--shadow); overflow: hidden; }
+  .hbar__facts { list-style: none; padding: 0; display: grid; }
+  @media (min-width: 860px) { .hbar__facts { grid-template-columns: repeat(3, 1fr); } }
+  .hbar__facts li { display: flex; gap: 1rem; align-items: flex-start; padding: 1.5rem 1.75rem; }
+  .hbar__facts li + li { border-top: 1px solid var(--line); }
+  @media (min-width: 860px) { .hbar__facts li + li { border-top: 0; border-left: 1px solid var(--line); } }
+  .hbar__ic { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); }
+  .hbar__ic svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .hbar__facts strong { display: block; font-size: 1.05rem; letter-spacing: -0.015em; line-height: 1.3; }
+  .hbar__facts small { display: block; color: var(--muted); font-size: .88rem; line-height: 1.45; margin-top: 2px; }
+  .hbar__trades { display: flex; align-items: center; gap: 1.25rem; padding: .9rem 0 .9rem 1.75rem; border-top: 1px solid var(--line); background: var(--paper); }
+  .hbar__l { flex: none; font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .marquee { flex: 1; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+  .marquee__track { list-style: none; padding: 0; display: flex; gap: .6rem; width: max-content; animation: marquee 38s linear infinite; }
+  .marquee:hover .marquee__track { animation-play-state: paused; }
+  .marquee a { display: inline-flex; align-items: center; gap: .5rem; padding: .4rem .95rem .4rem .55rem; border-radius: 99px; border: 1px solid var(--line); background: var(--white); font-size: .9rem; font-weight: 560; text-decoration: none; white-space: nowrap; transition: border-color .2s, color .2s; }
+  .marquee a:hover { border-color: var(--accent); color: var(--accent); }
+  .marquee :global(.ti) { color: var(--ink-2); }
+  @keyframes marquee { to { transform: translateX(calc(-50% - .3rem)); } }
+  @media (max-width: 640px) { .hbar__trades { flex-direction: column; align-items: flex-start; padding: 1rem 0 1rem 1.25rem; gap: .6rem; } .marquee { width: 100%; } }
+  @media (prefers-reduced-motion: reduce) { .marquee__track { animation: none; flex-wrap: wrap; width: auto; } }
+
   .chip { position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: .5rem; font-size: .78rem; font-weight: 600; padding: .5rem .85rem; border-radius: 99px; background: rgba(255,255,255,.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid var(--line); box-shadow: var(--shadow); white-space: nowrap; animation: float 7s ease-in-out infinite; }
   .chip i { font-style: normal; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); color: #fff; font-size: .65rem; }
   .chip--1 { left: -1.5rem; top: -1.1rem; animation-delay: -1s; }
@@ -322,26 +361,17 @@ const faqs = [
   @media (max-width: 999px) { .chip--1 { left: .5rem; } .chip--2 { right: .5rem; } .chip--3 { right: .5rem; } }
   @media (max-width: 1240px) and (min-width: 1000px) { .chip--1 { display: none; } }
   @media (max-width: 560px) { .chip { display: none; } }
-  .trust { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: clamp(3rem, 2rem + 3vw, 4.5rem); padding-top: 1.5rem; border-top: 1px solid var(--line); }
-  .trust__l { font-size: var(--step--1); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-  .trust ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
-  .trust a { display: inline-block; font-size: .9rem; font-weight: 560; text-decoration: none; padding: .4rem .9rem; border-radius: 99px; border: 1px solid var(--line); background: var(--white); transition: border-color .2s, color .2s; }
-  .trust a:hover { border-color: var(--accent); color: var(--accent); }
   .h-lg { font-size: var(--step-3); line-height: 1.1; }
   .split--dark { margin-top: clamp(4rem, 3rem + 4vw, 6.5rem); }
   .struct { margin-top: clamp(4rem, 3rem + 4vw, 6.5rem); display: grid; gap: 2.5rem; align-items: center; padding: clamp(1.5rem, 1rem + 2.5vw, 3rem); border: 1px solid var(--line); border-radius: calc(var(--radius) * 1.5); background: linear-gradient(180deg, var(--paper), var(--white)); }
   @media (min-width: 1000px) { .struct { grid-template-columns: .85fr 1.15fr; gap: 4rem; } }
 
-  .hero { padding-block: clamp(3rem, 2rem + 4vw, 6rem) clamp(4rem, 3rem + 4vw, 7rem); overflow: hidden; }
+  .hero { padding-block: clamp(3rem, 2rem + 4vw, 6rem) clamp(1rem, 0.5rem + 1.5vw, 2rem); overflow: hidden; }
   .hero__grid { display: grid; gap: clamp(3rem, 2rem + 4vw, 5rem); align-items: center; }
   @media (min-width: 1000px) { .hero__grid { grid-template-columns: 1.15fr 1fr; } }
   .hero__copy { display: grid; gap: 1.6rem; }
   .hero h1 { font-size: clamp(2.6rem, 1.8rem + 3.6vw, 4.9rem); }
   .hero h1 em { color: var(--accent); }
-  .hero__facts { list-style: none; padding: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: 2rem; border-top: 1px solid var(--line); margin-top: 0.75rem; }
-  .hero__facts li { display: grid; line-height: 1.3; }
-  .hero__facts strong { font-size: var(--step-1); letter-spacing: -0.02em; }
-  .hero__facts span { color: var(--muted); font-size: var(--step--1); }
 
 
 
