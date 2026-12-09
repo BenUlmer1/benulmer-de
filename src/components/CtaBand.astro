@@ -18,10 +18,10 @@ const {
   </div>
 </section>
 <style>
-  .band { background: var(--ink); color: var(--paper); border-radius: calc(var(--radius) * 1.5); padding: clamp(2rem, 1.5rem + 3vw, 4rem); display: grid; gap: 2rem; align-items: end; position: relative; overflow: hidden; }
-  .band::after { content: ''; position: absolute; width: 420px; height: 420px; right: -140px; top: -180px; border-radius: 50%; background: radial-gradient(circle, rgba(255,90,31,.45), transparent 65%); pointer-events: none; }
+  .band { background: var(--navy); background-image: var(--glow); color: #eef2fb; isolation: isolate; border-radius: calc(var(--radius) * 1.5); padding: clamp(2rem, 1.5rem + 3vw, 4rem); display: grid; gap: 2rem; align-items: end; position: relative; overflow: hidden; }
+  .band::after { content: ''; position: absolute; width: 420px; height: 420px; right: -140px; top: -180px; border-radius: 50%; background: radial-gradient(circle, rgba(111,140,255,.45), transparent 65%); pointer-events: none; }
   .band h2 { font-size: var(--step-3); max-width: 22ch; }
-  .band p { color: #b9b6ad; margin-top: 1rem; max-width: 56ch; }
+  .band p { color: #aab6cf; margin-top: 1rem; max-width: 56ch; }
   .band .btn { justify-self: start; position: relative; z-index: 1; }
   @media (min-width: 900px) { .band { grid-template-columns: 1fr auto; } }
 </style>

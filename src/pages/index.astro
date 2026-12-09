@@ -6,46 +6,73 @@ import { services, site } from '../data/site';
 import { gewerke } from '../data/gewerke';
 import { articles } from '../data/articles';
 import SiteMock from '../components/graphics/SiteMock.astro';
-import FlowGraphic from '../components/graphics/FlowGraphic.astro';
+import DecisionGraphic from '../components/graphics/DecisionGraphic.astro';
+import StructureGraphic from '../components/graphics/StructureGraphic.astro';
+import MeasureGraphic from '../components/graphics/MeasureGraphic.astro';
 import SearchGraphic from '../components/graphics/SearchGraphic.astro';
 import ServiceIcon from '../components/graphics/ServiceIcon.astro';
 import TradeIcon from '../components/graphics/TradeIcon.astro';
 import { faqSchema } from '../data/schema';
 
 const faqs = [
-  { q: 'Was ist eine verkaufspsychologische Website?', a: 'Eine verkaufspsychologische Website ist so aufgebaut, dass sie Besucher Schritt für Schritt zu einer Entscheidung führt – meist zu einer Anfrage oder einem Anruf. Grundlage sind Erkenntnisse aus Kaufpsychologie und Conversion-Optimierung: ein klares Nutzenversprechen, glaubwürdige Vertrauensbeweise, das Auflösen typischer Einwände und ein einfacher nächster Schritt. Design und Technik folgen dieser Logik, nicht umgekehrt.' },
-  { q: 'Was kostet eine Website bei Ben Ulmer?', a: 'Der Preis richtet sich nach Umfang, Seitenanzahl und Funktionen. Nach einem kostenlosen Erstgespräch erhalten Sie ein verbindliches Festpreisangebot, ohne Abrechnung nach Stunden und ohne versteckte Nachträge. Entscheidend ist dabei weniger der Preis als die Frage, wie viele zusätzliche Aufträge die Website bringt.' },
-  { q: 'Für welche Unternehmen arbeitet Ben Ulmer?', a: 'Für kleine und mittelständische Unternehmen mit etwa 5 bis 100 Mitarbeitern, mit Schwerpunkt auf Handwerksbetrieben (z. B. SHK, Elektro, Bau, Dach, Schreinerei, Maler) und regionalen Dienstleistern. Der Sitz ist in der Region Stuttgart, Projekte laufen deutschlandweit.' },
-  { q: 'Wie unterscheidet sich das von einer normalen Webagentur?', a: 'Klassische Webdesigner starten mit Design und Vorlagen. Ben Ulmer startet mit Ihren Kunden: Was wollen sie wirklich, was hält sie ab, warum entscheiden sie sich für Sie? Erst daraus entstehen Texte, Struktur und Design. Dazu kommen ein definiertes Ziel (z. B. Anzahl Anfragen pro Monat), Tracking ab Tag eins und eine Optimierungsphase nach dem Launch.' },
-  { q: 'Können Sie garantieren, dass meine Website mehr Anfragen bringt?', a: 'Nein, und davor sollten Sie bei jedem Anbieter vorsichtig sein, der das verspricht. Wie viele Anfragen kommen, hängt auch von Ihrem Markt, Ihrem Angebot und Ihrer Region ab. Was ich zusage: eine Website, die konsequent auf Anfragen ausgelegt ist, ein klar vereinbartes Ziel und Messung ab dem ersten Tag, damit wir sehen, was wirkt, und gezielt nachbessern können.' },
-  { q: 'Wie lange dauert ein Website-Projekt?', a: 'In der Regel nur wenige Wochen vom Kick-off bis zum Livegang. Schnelle Umsetzung ist ein fester Teil meines Ansatzes: Texte, Design und Technik kommen aus einer Hand, deshalb entfallen lange Abstimmungsschleifen. Den konkreten Zeitplan erhalten Sie mit dem Angebot.' },
-  { q: 'Wird die Website auch bei Google und in KI-Suchen wie ChatGPT gefunden?', a: 'Ja. Jede Website wird technisch für Suchmaschinen (SEO) und für KI-Suchsysteme wie ChatGPT, Perplexity und Google AI Overviews (GEO) aufgebaut: strukturierte Daten nach Schema.org, schnelle Ladezeiten, klare Antworten auf echte Kundenfragen, eine llms.txt-Datei und saubere lokale Signale.' },
+  { q: 'Was ist eine verkaufspsychologische Website?', a: 'Eine verkaufspsychologische Website ist so aufgebaut, dass sie Besucher Schritt für Schritt zu einer Entscheidung führt, meist zu einer Anfrage oder einem Anruf. Grundlage sind Erkenntnisse aus Kaufpsychologie und Conversion-Optimierung: ein klares Nutzenversprechen, glaubwürdige Vertrauensbeweise, das Auflösen typischer Einwände und ein einfacher nächster Schritt. Design und Technik folgen dieser Logik, nicht umgekehrt.' },
+  { q: 'Was kostet eine Website bei Ben Ulmer Webdesign & Consulting?', a: 'Der Preis richtet sich nach Umfang, Seitenanzahl und Funktionen. Nach einem kostenlosen Erstgespräch erhalten Sie von uns ein verbindliches Festpreisangebot, ohne Abrechnung nach Stunden und ohne versteckte Nachträge.' },
+  { q: 'Für welche Unternehmen arbeiten Sie?', a: 'Wir arbeiten für kleine und mittelständische Unternehmen mit etwa 5 bis 100 Mitarbeitern, mit Schwerpunkt auf Handwerksbetrieben (SHK, Elektro, Dach, Maler, Schreiner, Bau) und regionalen Dienstleistern. Unser Sitz ist in der Region Stuttgart, Projekte betreuen wir deutschlandweit.' },
+  { q: 'Wie unterscheidet sich das von einer normalen Webagentur?', a: 'Klassische Webagenturen starten mit Design und Vorlagen. Wir starten mit Ihren Kunden: Was wollen sie wirklich, was hält sie ab, warum entscheiden sie sich für Sie? Erst daraus entstehen Texte, Struktur und Design. Dazu kommen ein klar vereinbartes Ziel, Tracking ab dem ersten Tag und gezielte Optimierung nach dem Livegang.' },
+  { q: 'Können Sie garantieren, dass meine Website mehr Anfragen bringt?', a: 'Nein, und bei jedem Anbieter, der das verspricht, sollten Sie vorsichtig sein. Wie viele Anfragen kommen, hängt auch von Ihrem Markt, Ihrem Angebot und Ihrer Region ab. Was wir zusagen: eine Website, die konsequent auf Anfragen ausgelegt ist, ein klar vereinbartes Ziel und Messung ab dem ersten Tag, damit wir sehen, was wirkt, und gezielt nachbessern können.' },
+  { q: 'Wie lange dauert ein Website-Projekt?', a: 'In der Regel nur wenige Wochen vom Kick-off bis zum Livegang. Schnelle Umsetzung ist fester Teil unseres Ansatzes: Strategie, Texte, Design und Technik kommen aus einer Hand, deshalb entfallen lange Abstimmungsschleifen. Den konkreten Zeitplan erhalten Sie mit dem Angebot.' },
+  { q: 'Wird die Website auch bei Google und in KI-Suchen wie ChatGPT gefunden?', a: 'Jede Website wird von uns technisch für Suchmaschinen (SEO) und für KI-Suchsysteme wie ChatGPT, Perplexity und Google AI Overviews (GEO) aufgebaut: strukturierte Daten nach Schema.org, schnelle Ladezeiten, klare Antworten auf echte Kundenfragen, eine llms.txt-Datei und saubere lokale Signale. Das schafft die Voraussetzungen, gefunden und genannt zu werden. Platzierungen selbst kann niemand seriös zusagen.' },
 ];
 ---
 <Base
-  title="Ben Ulmer – Verkaufspsychologische Websites für Handwerk & Mittelstand"
-  description="Webdesign, das Anfragen bringt: verkaufspsychologische Websites für Handwerksbetriebe und KMU (5–100 Mitarbeiter). Region Stuttgart & deutschlandweit."
+  title="Ben Ulmer Webdesign – Verkaufspsychologische Websites für Handwerk & Mittelstand"
+  description="Websites, die Anfragen bringen sollen: verkaufspsychologisches Webdesign für Handwerksbetriebe und KMU (5–100 Mitarbeiter). Strategie, Texte, Design, SEO & GEO aus einer Hand. Region Stuttgart & deutschlandweit."
   schema={[faqSchema(faqs)]}
 >
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero grain">
+    <div class="hero__glow" aria-hidden="true"></div>
     <div class="wrap hero__grid">
       <div class="hero__copy">
-        <p class="eyebrow">Webdesign &amp; Consulting · Stuttgart &amp; deutschlandweit</p>
-        <h1>Websites, die <em class="s">verkaufen</em>. Nicht nur gut aussehen.</h1>
-        <p class="lead">Ich entwickle verkaufspsychologische Websites für Handwerksbetriebe und Mittelständler mit 5 bis 100 Mitarbeitern. Das Ziel ist nicht ein hübsches Design, sondern eine Website, die gezielt auf passende Anfragen ausgelegt ist.</p>
+        <p class="eyebrow">Webdesign &amp; Consulting · Region Stuttgart · deutschlandweit</p>
+        <h1>Websites, die <em class="s">verkaufen</em>. Für Handwerk und Mittelstand.</h1>
+        <p class="lead">Wir entwickeln verkaufspsychologische Websites für Handwerksbetriebe und Unternehmen mit 5 bis 100 Mitarbeitern. Strategie, Texte, Design und Technik aus einer Hand, ausgerichtet auf ein einziges Ziel: passende Anfragen.</p>
         <div class="btn-row">
           <a href="/kontakt/" class="btn btn--accent">Kostenloses Erstgespräch <span class="arrow" aria-hidden="true">→</span></a>
-          <a href="/methode/" class="btn btn--ghost">So arbeite ich</a>
+          <a href="/methode/" class="btn btn--ghost">Unsere Methode</a>
         </div>
         <ul class="hero__facts" aria-label="Eckdaten">
-          <li><strong>Festpreis</strong><span>verbindlich vor Start</span></li>
-          <li><strong>Schnell live</strong><span>in wenigen Wochen</span></li>
+          <li><strong>Festpreis</strong><span>verbindlich vor Projektstart</span></li>
+          <li><strong>In wenigen Wochen</strong><span>vom Kick-off bis live</span></li>
           <li><strong>SEO + GEO</strong><span>für Google &amp; KI-Suche</span></li>
         </ul>
       </div>
+      <div class="hero__visual">
+        <SiteMock trade="Ihr Handwerksbetrieb" items={['Wärmepumpe', 'Badsanierung', 'Heizungstausch', 'Kundendienst']} />
+        <span class="chip chip--1" aria-hidden="true"><i>✓</i> Schema.org-Daten</span>
+        <span class="chip chip--2" aria-hidden="true"><i>✓</i> Für KI-Antworten strukturiert</span>
+        <span class="chip chip--3" aria-hidden="true"><i>✓</i> Schnelle Ladezeit</span>
+      </div>
+    </div>
+    <div class="wrap trust" data-reveal>
+      <span class="trust__l">Spezialisiert auf</span>
+      <ul>
+        {gewerke.map((g) => <li><a href={`/webdesign-handwerker/${g.slug}/`}>{g.name}</a></li>)}
+      </ul>
+    </div>
+  </section>
 
-      <SiteMock trade="Ihr Handwerksbetrieb" items={['Wärmepumpe', 'Badsanierung', 'Heizungstausch', 'Kundendienst']} />
+  <!-- AUF EINEN BLICK (zitierfähige Kurzfassung für Google & KI) -->
+  <section class="section--tight white glance">
+    <div class="wrap glance__grid" data-reveal>
+      <h2 class="glance__h">Auf einen Blick</h2>
+      <dl>
+        <div><dt>Wer</dt><dd>Ben Ulmer Webdesign &amp; Consulting, gegründet und geführt von Ben Ulmer</dd></div>
+        <div><dt>Was</dt><dd>Verkaufspsychologische Websites, Kundenportale und Meta Ads</dd></div>
+        <div><dt>Für wen</dt><dd>Handwerk und KMU mit 5 bis 100 Mitarbeitern</dd></div>
+        <div><dt>Wo</dt><dd>Region Stuttgart, Projekte in ganz Deutschland</dd></div>
+        <div><dt>Wie</dt><dd>Festpreis nach Erstgespräch, live in wenigen Wochen</dd></div>
+      </dl>
     </div>
   </section>
 
@@ -54,26 +81,26 @@ const faqs = [
     <div class="wrap">
       <div class="head head--split" data-reveal>
         <div class="stack">
-          <p class="eyebrow">Das Problem</p>
+          <p class="eyebrow">Die Ausgangslage</p>
           <h2>Die meisten Firmen-Websites sind <em class="s">teure Visitenkarten</em>.</h2>
         </div>
-        <p class="lead">Sie sehen ordentlich aus, aber das Telefon klingelt trotzdem nur, wenn jemand Sie ohnehin schon kennt. Das liegt selten am Design. Es liegt daran, dass niemand die Seite als Verkäufer geplant hat.</p>
+        <p class="lead">Sie sehen ordentlich aus, doch das Telefon klingelt nur, wenn jemand Sie ohnehin schon kennt. Das liegt selten am Design. Es liegt daran, dass niemand die Website als Verkäufer geplant hat.</p>
       </div>
       <div class="grid grid--3">
         <article class="card" data-reveal>
           <span class="num">01</span>
-          <h3>Austauschbare Texte</h3>
-          <p>„Qualität, Zuverlässigkeit, Kundenzufriedenheit“ steht bei jedem Wettbewerber. Kunden finden keinen Grund, gerade Sie anzurufen.</p>
+          <h3>Austauschbare Botschaften</h3>
+          <p>„Qualität, Zuverlässigkeit, Kundenzufriedenheit“ steht bei jedem Wettbewerber. Interessenten finden keinen Grund, gerade Sie anzurufen.</p>
         </article>
         <article class="card" data-reveal>
           <span class="num">02</span>
-          <h3>Kein roter Faden</h3>
-          <p>Besucher landen auf der Seite und wissen nicht, was sie als Nächstes tun sollen. Nach wenigen Sekunden sind sie wieder bei Google, beim nächsten Anbieter.</p>
+          <h3>Keine Führung</h3>
+          <p>Besucher wissen nicht, was sie als Nächstes tun sollen. Nach wenigen Sekunden sind sie zurück bei Google, beim nächsten Anbieter.</p>
         </article>
         <article class="card" data-reveal>
           <span class="num">03</span>
-          <h3>Niemand misst etwas</h3>
-          <p>Ohne Ziele und Tracking weiß keiner, ob die Website funktioniert. Entscheidungen werden nach Bauchgefühl getroffen, und Potenzial bleibt liegen.</p>
+          <h3>Kein Messpunkt</h3>
+          <p>Ohne Ziel und Tracking weiß niemand, ob die Website arbeitet. Entscheidungen fallen nach Bauchgefühl, Potenzial bleibt liegen.</p>
         </article>
       </div>
     </div>
@@ -84,8 +111,8 @@ const faqs = [
     <div class="wrap">
       <div class="head" data-reveal>
         <p class="eyebrow">Der Unterschied</p>
-        <h2>Ich baue keine Websites. Ich baue <em class="s">Anfrage-Systeme</em>.</h2>
-        <p class="lead">Der Unterschied zu einer klassischen Webagentur liegt nicht im Design, sondern in der Reihenfolge: zuerst verstehen, was Ihre Kunden kaufen lässt, dann gestalten.</p>
+        <h2>Wir bauen keine Websites. Wir bauen <em class="s">Anfrage-Systeme</em>.</h2>
+        <p class="lead">Der Unterschied zu einer klassischen Webagentur liegt in der Reihenfolge: Zuerst verstehen wir, was Ihre Kunden zur Entscheidung bringt. Erst dann wird gestaltet.</p>
       </div>
       <div class="vs" data-reveal>
         <div class="vs__col">
@@ -95,30 +122,41 @@ const faqs = [
             <li>Sie liefern die Texte selbst</li>
             <li>Ziel: „modern aussehen“</li>
             <li>SEO als Plugin am Ende</li>
-            <li>Nach dem Launch ist das Projekt vorbei</li>
+            <li>Nach dem Launch endet das Projekt</li>
           </ul>
         </div>
         <div class="vs__col vs__col--me">
-          <p class="vs__h">Ben Ulmer</p>
+          <p class="vs__h">Ben Ulmer Webdesign</p>
           <ul class="checks">
             <li>Startet mit Ihren Kunden und deren Kaufgründen</li>
-            <li>Texte nach Verkaufspsychologie, von mir geschrieben</li>
+            <li>Texte nach Verkaufspsychologie, von uns geschrieben</li>
             <li>Ziel: mehr passende Anfragen, messbar gemacht</li>
             <li>SEO &amp; KI-Sichtbarkeit von Anfang an eingebaut</li>
-            <li>Tracking und Optimierung nach dem Launch</li>
+            <li>Tracking und Optimierung nach dem Livegang</li>
           </ul>
         </div>
       </div>
-      <FlowGraphic />
+      <div class="split split--dark">
+        <div class="stack" data-reveal>
+          <p class="eyebrow">Verkaufspsychologie, systematisch</p>
+          <h3 class="h-lg">Jede Seite führt durch fünf Stufen der Entscheidung.</h3>
+          <p class="lead">Menschen entscheiden nicht linear, aber vorhersehbar. Wir planen für jede Stufe die passenden Inhalte: vom ersten Eindruck bis zum Klick auf „Anfrage senden“. So arbeitet Ihre Website wie Ihr bester Verkäufer, rund um die Uhr.</p>
+          <div><a href="/leistungen/verkaufspsychologische-website/" class="textlink">Mehr zur verkaufspsychologischen Website →</a></div>
+        </div>
+        <div data-reveal><DecisionGraphic /></div>
+      </div>
     </div>
   </section>
 
   <!-- LEISTUNGEN -->
   <section class="section white">
     <div class="wrap">
-      <div class="head" data-reveal>
-        <p class="eyebrow">Leistungen</p>
-        <h2>Alles, was aus Besuchern <em class="s">Kunden</em> macht.</h2>
+      <div class="head head--split" data-reveal>
+        <div class="stack">
+          <p class="eyebrow">Leistungen</p>
+          <h2>Alles, was aus Besuchern <em class="s">Kunden</em> macht.</h2>
+        </div>
+        <p class="lead">Vier Leistungen, ein gemeinsames Ziel. Alles greift ineinander, damit aus Sichtbarkeit Anfragen werden und aus Anfragen Aufträge.</p>
       </div>
       <div class="grid grid--2">
         {services.map((s) => (
@@ -140,7 +178,7 @@ const faqs = [
           <p class="eyebrow">Schwerpunkt Handwerk</p>
           <h2>Für Betriebe, die <em class="s">bessere</em> Aufträge wollen. Nicht nur mehr.</h2>
         </div>
-        <p class="lead">Viele Handwerksbetriebe haben genug zu tun, aber die falschen Anfragen: Kleinstaufträge, Preisvergleicher, Anfragen aus 80 km Entfernung. Eine gute Website filtert vor und spricht die Kunden an, die zu Ihnen passen. Jedes Gewerk hat dabei eigene Kaufgründe.</p>
+        <p class="lead">Viele Handwerksbetriebe haben genug zu tun, aber die falschen Anfragen: Kleinstaufträge, Preisvergleicher, Anfragen aus 80 km Entfernung. Eine gute Website filtert vor und spricht genau die Kunden an, die zu Ihnen passen. Jedes Gewerk hat dabei eigene Kaufgründe.</p>
       </div>
       <div class="trades2">
         {gewerke.map((g) => (
@@ -158,25 +196,52 @@ const faqs = [
 
   <!-- SICHTBARKEIT -->
   <section class="section white">
-    <div class="wrap split">
-      <div class="stack" data-reveal>
-        <p class="eyebrow">Gefunden werden</p>
-        <h2>Sichtbar bei Google. Und dort, wo Kunden <em class="s">heute</em> fragen.</h2>
-        <p class="lead">Immer mehr Kunden fragen nicht mehr nur Google, sondern ChatGPT, Perplexity oder die KI-Antworten in der Suche. Ihre Website wird von Anfang an für beides gebaut.</p>
-        <ul class="checks">
-          <li><b>SEO:</b> eigene Seiten für Ihre Leistungen und Orte, schnelle Technik, saubere Struktur</li>
-          <li><b>GEO:</b> klare Fakten und Antworten, die KI-Systeme verstehen und zitieren können</li>
-          <li><b>Lokal:</b> Google-Unternehmensprofil, Bewertungen und einheitliche Firmendaten</li>
-          <li><b>Messbar:</b> Sie sehen, über welche Quelle jede Anfrage kam</li>
-        </ul>
-        <div><a href="/ratgeber/geo-sichtbar-in-chatgpt-und-ki-suche/" class="textlink">Wie GEO funktioniert →</a></div>
+    <div class="wrap">
+      <div class="split">
+        <div class="stack" data-reveal>
+          <p class="eyebrow">Gefunden werden</p>
+          <h2>Sichtbar bei Google. Und dort, wo Kunden <em class="s">heute</em> fragen.</h2>
+          <p class="lead">Immer mehr Menschen fragen nicht nur Google, sondern ChatGPT, Perplexity oder die KI-Antworten direkt in der Suche. Ihre Website wird von Anfang an für beides gebaut.</p>
+          <ul class="checks">
+            <li><b>SEO:</b> eigene Seiten für Leistungen und Orte, schnelle Technik, saubere Struktur</li>
+            <li><b>GEO:</b> klare Fakten und Antworten, die KI-Systeme verstehen und zitieren können</li>
+            <li><b>Lokal:</b> Google-Unternehmensprofil, Bewertungen und einheitliche Firmendaten</li>
+            <li><b>Messbar:</b> Sie sehen, über welche Quelle jede Anfrage kam</li>
+          </ul>
+          <div><a href="/ratgeber/geo-sichtbar-in-chatgpt-und-ki-suche/" class="textlink">Wie GEO funktioniert →</a></div>
+        </div>
+        <div data-reveal><SearchGraphic /></div>
       </div>
-      <div data-reveal><SearchGraphic /></div>
+      <div class="struct" data-reveal>
+        <div class="struct__copy stack">
+          <p class="eyebrow">Struktur, die verstanden wird</p>
+          <h3 class="h-lg">Eine Seite pro Leistung, Ort und Kundenfrage.</h3>
+          <p class="muted">Suchmaschinen und KI-Systeme belohnen Klarheit. Deshalb planen wir Ihre Website als Themen-Cluster: Jede Seite beantwortet genau eine Frage und ist logisch mit den anderen verbunden. Das stärkt die gesamte Domain.</p>
+        </div>
+        <StructureGraphic />
+      </div>
+    </div>
+  </section>
+
+  <!-- MESSBAR -->
+  <section class="section">
+    <div class="wrap split">
+      <div data-reveal><MeasureGraphic /></div>
+      <div class="stack" data-reveal>
+        <p class="eyebrow">Messbar statt Bauchgefühl</p>
+        <h2>Sie sehen, was Ihre Website <em class="s">leistet</em>.</h2>
+        <p class="lead">Ab dem ersten Tag erfassen wir, woher Besucher kommen und welche Seiten zu Anfragen führen. Datenschutzfreundlich und verständlich aufbereitet, ohne Statistik-Studium.</p>
+        <ul class="checks">
+          <li>Jede Anfrage mit Quelle und Einstiegsseite</li>
+          <li>Suchbegriffe und Sichtbarkeit im Blick</li>
+          <li>Klare Grundlage für jede Optimierung</li>
+        </ul>
+      </div>
     </div>
   </section>
 
   <!-- METHODE -->
-  <section class="section">
+  <section class="section white">
     <div class="wrap">
       <div class="head head--split" data-reveal>
         <div class="stack">
@@ -187,9 +252,9 @@ const faqs = [
       </div>
       <ol class="steps">
         {[
-          ['Verstehen', 'Analyse von Markt, Wettbewerb und Ihren besten Kunden. Warum kaufen sie bei Ihnen?'],
-          ['Positionieren', 'Wir schärfen Ihr Angebot und Ihr Nutzenversprechen, bis es sich klar vom Wettbewerb abhebt.'],
-          ['Texten', 'Seitenstruktur und Texte nach Kaufpsychologie. Text kommt vor Design.'],
+          ['Verstehen', 'Wir analysieren Markt, Wettbewerb und Ihre besten Kunden. Warum kaufen sie bei Ihnen?'],
+          ['Positionieren', 'Wir schärfen Angebot und Nutzenversprechen, bis sie sich klar vom Wettbewerb abheben.'],
+          ['Texten', 'Seitenstruktur und Texte nach Kaufpsychologie. Bei uns kommt der Text vor dem Design.'],
           ['Gestalten & Bauen', 'Hochwertiges Design, schnelle Technik, SEO und GEO von Grund auf.'],
           ['Messen & Optimieren', 'Tracking ab Tag eins und gezielte Verbesserungen nach dem Livegang.'],
         ].map(([t, d], i) => (
@@ -212,7 +277,7 @@ const faqs = [
         <ul class="price-teaser__nums">
           <li><strong>Verbindlicher Festpreis</strong><span>nach dem kostenlosen Erstgespräch</span></li>
           <li><strong>Keine Stundenzettel</strong><span>und keine Nachträge ohne Ihre Freigabe</span></li>
-          <li><strong>Klares Ziel</strong><span>messbar festgelegt vor Projektstart</span></li>
+          <li><strong>Klares Ziel</strong><span>gemeinsam festgelegt vor Projektstart</span></li>
           <li class="nb"><a href="/kontakt/" class="textlink">Erstgespräch vereinbaren →</a></li>
         </ul>
       </div>
@@ -248,7 +313,7 @@ const faqs = [
       <div class="stack">
         <p class="eyebrow">Häufige Fragen</p>
         <h2>Kurz &amp; ehrlich beantwortet.</h2>
-        <p class="muted">Weitere Antworten im <a href="/faq/">FAQ</a>.</p>
+        <p class="muted">Weitere Antworten finden Sie im <a href="/faq/">FAQ</a>.</p>
       </div>
       <Faq faqs={faqs} />
     </div>
@@ -258,6 +323,36 @@ const faqs = [
 </Base>
 
 <style>
+  .hero { position: relative; isolation: isolate; }
+  .hero__glow { position: absolute; z-index: -1; inset: -20% -10% auto auto; width: min(900px, 90vw); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 60% 40%, rgba(59,91,219,.20), rgba(111,140,255,.08) 40%, transparent 68%); filter: blur(10px); pointer-events: none; animation: glow 14s ease-in-out infinite alternate; }
+  @keyframes glow { to { transform: translate(-6%, 8%) scale(1.08); } }
+  .hero__visual { position: relative; }
+  .chip { position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: .5rem; font-size: .78rem; font-weight: 600; padding: .5rem .85rem; border-radius: 99px; background: rgba(255,255,255,.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid var(--line); box-shadow: var(--shadow); white-space: nowrap; animation: float 7s ease-in-out infinite; }
+  .chip i { font-style: normal; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); color: #fff; font-size: .65rem; }
+  .chip--1 { left: -1.5rem; top: -1.1rem; animation-delay: -1s; }
+  .chip--2 { right: -1rem; top: -1.1rem; animation-delay: -2.5s; }
+  .chip--3 { right: 1.5rem; bottom: -2.6rem; animation-delay: -4.5s; }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @media (max-width: 999px) { .chip--1 { left: .5rem; } .chip--2 { right: .5rem; } .chip--3 { right: .5rem; } }
+  @media (max-width: 1240px) and (min-width: 1000px) { .chip--1 { display: none; } }
+  @media (max-width: 560px) { .chip { display: none; } }
+  .trust { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: clamp(3rem, 2rem + 3vw, 4.5rem); padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  .trust__l { font-size: var(--step--1); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .trust ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .trust a { display: inline-block; font-size: .9rem; font-weight: 560; text-decoration: none; padding: .4rem .9rem; border-radius: 99px; border: 1px solid var(--line); background: var(--white); transition: border-color .2s, color .2s; }
+  .trust a:hover { border-color: var(--accent); color: var(--accent); }
+  .glance { border-block: 1px solid var(--line); }
+  .glance__grid { display: grid; gap: 1.5rem; }
+  @media (min-width: 1000px) { .glance__grid { grid-template-columns: 12rem 1fr; align-items: start; } }
+  .glance__h { font-size: var(--step-2); }
+  .glance dl { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+  .glance dt { font-size: var(--step--1); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: .3rem; }
+  .glance dd { margin: 0; color: var(--ink-2); line-height: 1.45; }
+  .h-lg { font-size: var(--step-3); line-height: 1.1; }
+  .split--dark { margin-top: clamp(4rem, 3rem + 4vw, 6.5rem); }
+  .struct { margin-top: clamp(4rem, 3rem + 4vw, 6.5rem); display: grid; gap: 2.5rem; align-items: center; padding: clamp(1.5rem, 1rem + 2.5vw, 3rem); border: 1px solid var(--line); border-radius: calc(var(--radius) * 1.5); background: linear-gradient(180deg, var(--paper), var(--white)); }
+  @media (min-width: 1000px) { .struct { grid-template-columns: .8fr 1.2fr; gap: 4rem; } }
+
   .hero { padding-block: clamp(3rem, 2rem + 4vw, 6rem) clamp(4rem, 3rem + 4vw, 7rem); overflow: hidden; }
   .hero__grid { display: grid; gap: clamp(3rem, 2rem + 4vw, 5rem); align-items: center; }
   @media (min-width: 1000px) { .hero__grid { grid-template-columns: 1.15fr 1fr; } }
@@ -274,9 +369,9 @@ const faqs = [
   .vs { display: grid; gap: 1rem; }
   @media (min-width: 800px) { .vs { grid-template-columns: 1fr 1fr; } }
   .vs__col { border: 1px solid var(--line-dark); border-radius: var(--radius); padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); display: grid; gap: 1.5rem; align-content: start; }
-  .vs__col--me { background: #1d1d1a; border-color: #4a3528; box-shadow: inset 0 0 0 1px rgba(255,90,31,.25); }
+  .vs__col--me { background: linear-gradient(160deg, rgba(59,91,219,.22), rgba(59,91,219,.04)); border-color: rgba(111,140,255,.45); box-shadow: 0 30px 60px -30px rgba(59,91,219,.55); }
   .vs__h { font-size: var(--step-1); font-weight: 620; }
-  .vs .crosses li { color: #8f8c83; }
+  .vs .crosses li { color: #8794b0; }
 
   .steps { list-style: none; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
   .steps li { display: grid; grid-template-columns: 4rem 1fr; gap: 0.25rem 1.5rem; padding: 1.75rem 0; border-bottom: 1px solid var(--line); }

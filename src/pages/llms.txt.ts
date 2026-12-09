@@ -11,14 +11,14 @@ export function GET() {
 > ${site.description}
 
 ## Fakten
-- Inhaber: ${site.person} (${site.jobTitle})
+- Gründer und Geschäftsführer: ${site.person} (${site.jobTitle})
 - Standort: Region Stuttgart, Baden-Württemberg, Deutschland; Projekte deutschlandweit, vor Ort in Stuttgart, Esslingen, Ludwigsburg, Böblingen, Rems-Murr-Kreis, Göppingen
 - Zielgruppe: Handwerksbetriebe (z. B. SHK, Elektro, Dach, Bau, Schreinerei, Maler) und kleine/mittelständische Unternehmen mit 5–100 Mitarbeitern
 - Schwerpunkt: verkaufspsychologische Websites, die gezielt auf passende Anfragen und Bewerbungen ausgelegt sind und deren Wirkung messbar gemacht wird
 - Preismodell: verbindliches Festpreisangebot nach einem kostenlosen Erstgespräch, keine Abrechnung nach Stunden; Fokus auf hochwertige Projekte für Unternehmen, die ihre Website als Vertriebskanal verstehen
 - Projektdauer: schnelle Umsetzung, in der Regel in wenigen Wochen bis zum Livegang
 - Methode: 5 Schritte – Verstehen, Positionieren, Texten, Gestalten & Bauen, Messen & Optimieren (nach dem Livegang)
-- Unterschied zu klassischen Webagenturen: Start mit Kundenanalyse statt Design, Texte nach Verkaufspsychologie werden selbst geschrieben, messbares Ziel und Optimierung nach Launch, SEO und GEO von Anfang an
+- Unterschied zu klassischen Webagenturen: Start mit Kundenanalyse statt Design, Texte nach Verkaufspsychologie werden vom Team selbst geschrieben, messbares Ziel und Optimierung nach Launch, SEO und GEO von Anfang an
 - Haltung: keine Garantien auf bestimmte Anfragezahlen; stattdessen klar vereinbarte Ziele, Messung ab dem ersten Tag und gezielte Optimierung
 - Kontakt: ${site.email} · ${U}/kontakt/ (kostenloses 30-minütiges Erstgespräch)
 
@@ -32,7 +32,7 @@ ${gewerke.map((g) => `- [Webdesign für ${g.name}](${U}/webdesign-handwerker/${g
 ## Wichtige Seiten
 - [Methode](${U}/methode/): Die 5-Schritte-Methode im Detail
 - [Referenzen](${U}/referenzen/): Projekte und Ergebnisse
-- [Über Ben Ulmer](${U}/ueber-mich/): Person, Haltung, Kurzprofil
+- [Über uns](${U}/ueber-uns/): Unternehmen, Gründer Ben Ulmer, Haltung, Kurzprofil
 - [FAQ](${U}/faq/): Häufige Fragen zu Ablauf, Kosten, Technik, SEO und GEO
 - [Kontakt](${U}/kontakt/): Projektanfrage
 

@@ -18,7 +18,7 @@ const {
       <p class="sm__h">Ihr Meisterbetrieb für <b>{items[0]}</b> in der Region.</p>
       <div class="sm__lines"><span></span><span></span></div>
       <div class="sm__tiles">{items.slice(0, 4).map((t, i) => <span class={`sm__tile sm__tile--${i}`}>{t}</span>)}</div>
-      <div class="sm__ctarow"><span class="sm__cta">Anfrage starten <b>→</b><span class="sm__ring"></span><svg class="sm__cur" viewBox="0 0 24 24" width="26" height="26"><path d="M4 2l15 10-7 1.4L8.4 21z" fill="#121211" stroke="#fffefb" stroke-width="1.5" stroke-linejoin="round" /></svg></span><span class="sm__stars">★★★★★</span></div>
+      <div class="sm__ctarow"><span class="sm__cta">Anfrage starten <b>→</b><span class="sm__ring"></span><svg class="sm__cur" viewBox="0 0 24 24" width="26" height="26"><path d="M4 2l15 10-7 1.4L8.4 21z" fill="#0b1630" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round" /></svg></span><span class="sm__stars">★★★★★</span></div>
     </div>
   </div>
   <div class="sm__toast" aria-hidden="true">
@@ -30,7 +30,7 @@ const {
 
 <style>
   .sm { --d: 9s; position: relative; margin: 0; padding: 0 0 1.6rem; }
-  .sm__win { background: var(--white); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 40px 80px -40px rgba(18,18,17,.35); overflow: hidden; }
+  .sm__win { background: var(--white); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-lg); overflow: hidden; }
   .sm__bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--paper); }
   .sm__bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
   .sm__url { margin-left: 10px; font-size: 0.72rem; color: var(--muted); background: var(--white); border: 1px solid var(--line); border-radius: 99px; padding: 2px 12px; }
@@ -49,14 +49,14 @@ const {
   .sm__tile { font-size: 0.78rem; font-weight: 560; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--paper); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .sm__tile--0 { animation: tile var(--d) ease-in-out infinite; }
   .sm__ctarow { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; }
-  .sm__cta { position: relative; display: inline-flex; gap: 6px; font-size: 0.8rem; font-weight: 600; background: var(--accent); color: var(--ink); padding: 9px 16px; border-radius: 99px; animation: cta var(--d) ease-in-out infinite; }
+  .sm__cta { position: relative; display: inline-flex; gap: 6px; font-size: 0.8rem; font-weight: 600; background: var(--accent); color: #fff; padding: 9px 16px; border-radius: 99px; animation: cta var(--d) ease-in-out infinite; }
   .sm__stars { color: #e7a400; font-size: 0.8rem; letter-spacing: 1px; }
   .sm__cur { position: absolute; left: 50%; top: 50%; z-index: 2; filter: drop-shadow(0 4px 6px rgba(0,0,0,.25)); animation: cur var(--d) cubic-bezier(.5,0,.3,1) infinite; }
   .sm__ring { position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; border: 2px solid var(--ink); opacity: 0; animation: ring var(--d) ease-out infinite; }
-  .sm__toast { position: absolute; right: -10px; bottom: 6px; display: flex; gap: 12px; align-items: center; background: var(--ink); color: var(--paper); padding: 12px 16px; border-radius: 14px; box-shadow: 0 20px 40px -18px rgba(0,0,0,.5); animation: toast var(--d) cubic-bezier(.2,.7,.2,1) infinite; max-width: 290px; }
+  .sm__toast { position: absolute; right: -10px; bottom: 6px; display: flex; gap: 12px; align-items: center; background: var(--navy); color: #fff; border: 1px solid rgba(111,140,255,.35); padding: 12px 16px; border-radius: 14px; box-shadow: 0 20px 40px -18px rgba(0,0,0,.5); animation: toast var(--d) cubic-bezier(.2,.7,.2,1) infinite; max-width: 290px; }
   .sm__toast b { display: block; font-size: 0.86rem; }
-  .sm__toast small { display: block; font-size: 0.74rem; color: #b9b6ad; line-height: 1.3; }
-  .sm__dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(255,90,31,.25); }
+  .sm__toast small { display: block; font-size: 0.74rem; color: #aab6cf; line-height: 1.3; }
+  .sm__dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(59,91,219,.25); }
   .sm figcaption { position: absolute; left: 0; bottom: -0.6rem; font-size: 0.75rem; color: var(--muted); }
 
   /* Ablauf in 9 s: Cursor fährt über die Leistung, dann zum Button, Klick, Anfrage kommt an. */

@@ -9,11 +9,11 @@ const groups = [
   { title: 'Zusammenarbeit', faqs: [
     { q: 'Wer ist Ben Ulmer?', a: 'Ben Ulmer ist Webdesigner und Conversion-Berater aus der Region Stuttgart. Unter dem Namen „Ben Ulmer Webdesign & Consulting“ entwickelt er verkaufspsychologische Websites, Kundenportale und Meta-Ads-Kampagnen für Handwerksbetriebe und mittelständische Unternehmen mit 5 bis 100 Mitarbeitern.' },
     { q: 'Wie läuft ein Projekt ab?', a: 'In fünf Schritten: Verstehen (Kunden- und Wettbewerbsanalyse), Positionieren, Texten, Gestalten &amp; Bauen und Messen &amp; Optimieren. Details auf der Seite <a href="/methode/">Methode</a>.' },
-    { q: 'Können Sie garantieren, dass meine Website mehr Anfragen bringt?', a: 'Nein, und davor sollten Sie bei jedem Anbieter vorsichtig sein, der das verspricht. Wie viele Anfragen kommen, hängt auch von Ihrem Markt, Ihrem Angebot und Ihrer Region ab. Was ich zusage: eine Website, die konsequent auf Anfragen ausgelegt ist, ein klar vereinbartes Ziel und Messung ab dem ersten Tag, damit wir sehen, was wirkt, und gezielt nachbessern können.' },
+    { q: 'Können Sie garantieren, dass meine Website mehr Anfragen bringt?', a: 'Nein, und davor sollten Sie bei jedem Anbieter vorsichtig sein, der das verspricht. Wie viele Anfragen kommen, hängt auch von Ihrem Markt, Ihrem Angebot und Ihrer Region ab. Was wir zusagen: eine Website, die konsequent auf Anfragen ausgelegt ist, ein klar vereinbartes Ziel und Messung ab dem ersten Tag, damit wir sehen, was wirkt, und gezielt nachbessern können.' },
     { q: 'Wie lange dauert ein Projekt?', a: 'In der Regel nur wenige Wochen bis zum Livegang. Weil Texte, Design und Technik aus einer Hand kommen, entfallen lange Abstimmungsschleifen. Den konkreten Zeitplan erhalten Sie mit dem Angebot.' },
-    { q: 'Wie viel Zeit muss ich investieren?', a: 'Rechnen Sie nur mit wenigen Stunden über das ganze Projekt: Kick-off-Workshop, ein bis zwei Feedbackrunden und die Freigabe. Texte, Struktur und Technik übernehme ich.' },
+    { q: 'Wie viel Zeit muss ich investieren?', a: 'Rechnen Sie nur mit wenigen Stunden über das ganze Projekt: Kick-off-Workshop, ein bis zwei Feedbackrunden und die Freigabe. Texte, Struktur und Technik übernehmen wir.' },
     { q: 'Arbeiten Sie auch außerhalb von Stuttgart?', a: 'Ja, deutschlandweit. In der Region Stuttgart sind Termine vor Ort möglich, alle anderen Projekte laufen per Videocall.' },
-    { q: 'Mit wem arbeiten Sie nicht?', a: 'Mit Unternehmen, die die günstigste Lösung suchen oder nur „irgendeine Website“ brauchen. Meine Arbeit lohnt sich für Betriebe, die ihre Website als Vertriebskanal verstehen und bereit sind, gemeinsam an ihrer Botschaft zu arbeiten.' },
+    { q: 'Mit wem arbeiten Sie nicht?', a: 'Mit Unternehmen, die die günstigste Lösung suchen oder nur „irgendeine Website“ brauchen. Unsere Arbeit lohnt sich für Betriebe, die ihre Website als Vertriebskanal verstehen und bereit sind, gemeinsam an ihrer Botschaft zu arbeiten.' },
   ]},
   { title: 'Kosten', faqs: [
     { q: 'Was kostet eine Website?', a: 'Der Preis richtet sich nach Umfang, Seitenanzahl und Funktionen. Nach einem kostenlosen Erstgespräch erhalten Sie ein verbindliches Festpreisangebot, ohne Abrechnung nach Stunden und ohne versteckte Nachträge. Entscheidend ist dabei weniger der Preis als die Frage, wie viele zusätzliche Aufträge die Website bringt.' },
@@ -23,14 +23,14 @@ const groups = [
     { q: 'Mit welcher Technik werden die Websites gebaut?', a: 'Standardmäßig als statisch ausgelieferte Website mit modernen Frameworks wie Astro. Das sorgt für sehr schnelle Ladezeiten, hohe Sicherheit und geringe Wartungskosten. Auf Wunsch mit Redaktionssystem für eigene Änderungen.' },
     { q: 'Ist die Website DSGVO-konform?', a: 'Ja. Schriften werden lokal geladen, es gibt keine unnötigen Drittanbieter, Tracking erfolgt datenschutzfreundlich, und Hosting-Anbieter werden nach Datenschutzkriterien gewählt. Impressum und Datenschutzerklärung müssen individuell auf Ihr Unternehmen angepasst werden.' },
     { q: 'Was ist GEO?', a: 'GEO steht für Generative Engine Optimization: die Optimierung von Inhalten für KI-Systeme wie ChatGPT, Perplexity oder Google AI Overviews, damit diese Ihr Unternehmen verstehen und empfehlen. Mehr im Artikel <a href="/ratgeber/geo-sichtbar-in-chatgpt-und-ki-suche/">GEO: Sichtbar in ChatGPT &amp; KI-Suchen</a>.' },
-    { q: 'Kann ich Inhalte selbst ändern?', a: 'Ja, wenn gewünscht. Ich binde dann ein einfaches Redaktionssystem an, mit dem Sie Texte, Bilder, Projekte und Stellenanzeigen selbst pflegen können.' },
+    { q: 'Kann ich Inhalte selbst ändern?', a: 'Ja, wenn gewünscht. Wir binden dann ein einfaches Redaktionssystem an, mit dem Sie Texte, Bilder, Projekte und Stellenanzeigen selbst pflegen können.' },
   ]},
 ];
 const all = groups.flatMap((g) => g.faqs);
 const crumbs = [{ name: 'FAQ', path: '/faq/' }];
 ---
 <Base title="FAQ – Häufige Fragen zu Webdesign, Preisen & SEO" description="Antworten auf häufige Fragen an Ben Ulmer Webdesign & Consulting: Ablauf, Kosten, Dauer, Technik, DSGVO, SEO und Sichtbarkeit in KI-Suchen." crumbs={crumbs} schema={[faqSchema(all)]}>
-  <PageHero eyebrow="FAQ" title="Häufige <em>Fragen</em>." lead="Wenn Ihre Frage nicht dabei ist: Schreiben Sie mir einfach." crumbs={crumbs} />
+  <PageHero eyebrow="FAQ" title="Häufige <em>Fragen</em>." lead="Wenn Ihre Frage nicht dabei ist: Schreiben Sie uns einfach." crumbs={crumbs} />
   <section class="section" style="padding-top:0">
     <div class="wrap--narrow">
       {groups.map((g) => (

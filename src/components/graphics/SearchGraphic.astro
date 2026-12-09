@@ -36,7 +36,7 @@
   .sg__res { list-style: none; padding: 0; display: grid; gap: 0.55rem; }
   .sg__res li { display: grid; gap: 1px; padding: 0.6rem 0.7rem; border-radius: 10px; font-size: 0.76rem; color: var(--muted); border: 1px solid transparent; }
   .sg__res b { color: var(--ink); font-size: 0.82rem; font-weight: 600; }
-  .sg__res em { font-style: normal; color: #b07b00; }
+  .sg__res em { font-style: normal; color: var(--muted); }
   .sg__res li:not(.sg__me) { animation: dim var(--d) ease infinite; }
   .sg__me { order: 0; animation: me var(--d) cubic-bezier(.2,.7,.2,1) infinite; }
   .sg__ask { justify-self: end; background: var(--ink); color: var(--paper); font-size: 0.8rem; padding: 0.6rem 0.8rem; border-radius: 14px 14px 4px 14px; max-width: 92%; animation: ask var(--d) ease infinite; }
@@ -48,7 +48,7 @@
   .sg__src { justify-self: start; font-size: 0.7rem; padding: 3px 9px; border-radius: 99px; border: 1px solid var(--line); background: var(--white); color: var(--muted); animation: rec var(--d) ease infinite; }
   .sg figcaption { position: absolute; left: 0; bottom: -0.4rem; font-size: 0.75rem; color: var(--muted); }
   @keyframes type { 0% { width: 0 } 22%, 100% { width: 28ch } }
-  @keyframes me { 0%, 26% { opacity: 0; transform: translateY(10px) } 32%, 100% { opacity: 1; transform: none; background: var(--accent-soft); border-color: #ffc9b0 } }
+  @keyframes me { 0%, 26% { opacity: 0; transform: translateY(10px) } 32%, 100% { opacity: 1; transform: none; background: var(--accent-soft); border-color: rgba(59,91,219,.45) } }
   @keyframes dim { 0%, 30% { opacity: 0 } 36%, 100% { opacity: .75 } }
   @keyframes ask { 0%, 38% { opacity: 0; transform: translateY(8px) } 44%, 100% { opacity: 1; transform: none } }
   @keyframes line { 0%, 46% { transform: scaleX(0) } 54%, 100% { transform: scaleX(1) } }

@@ -29,7 +29,7 @@ const others = articles.filter((x) => x.slug !== slug).slice(0, 3);
         <p class="lead">{a.description}</p>
         <div class="ah__meta">
           <span class="ah__av" aria-hidden="true">BU</span>
-          <span>Von <a href="/ueber-mich/" rel="author"><strong>{site.person}</strong></a> · Aktualisiert am <time datetime={a.modified}>{fmt(a.modified)}</time> · {a.readingTime} Min. Lesezeit</span>
+          <span>Von <a href="/ueber-uns/" rel="author"><strong>{site.person}</strong></a> · Aktualisiert am <time datetime={a.modified}>{fmt(a.modified)}</time> · {a.readingTime} Min. Lesezeit</span>
         </div>
       </div>
     </header>
@@ -46,7 +46,7 @@ const others = articles.filter((x) => x.slug !== slug).slice(0, 3);
         <span class="ah__av ah__av--lg" aria-hidden="true">BU</span>
         <div>
           <p><strong>Über den Autor</strong></p>
-          <p class="muted">{site.person} ist Webdesigner und Conversion-Berater aus der Region Stuttgart. Er entwickelt verkaufspsychologische Websites für Handwerksbetriebe und mittelständische Unternehmen. <a href="/ueber-mich/">Mehr über Ben</a></p>
+          <p class="muted">{site.person} ist Webdesigner und Conversion-Berater aus der Region Stuttgart. Er entwickelt verkaufspsychologische Websites für Handwerksbetriebe und mittelständische Unternehmen. <a href="/ueber-uns/">Mehr über Ben</a></p>
         </div>
       </aside>
     </div>

@@ -23,21 +23,21 @@ const steps = [
   @media (min-width: 800px) { .fl { grid-template-columns: repeat(4, 1fr); gap: 1rem; } }
   .fl__track { position: absolute; left: 21px; top: 22px; bottom: 22px; width: 2px; background: var(--line-dark); }
   @media (min-width: 800px) { .fl__track { left: 22px; right: calc(25% - 22px); top: 21px; bottom: auto; width: auto; height: 2px; } }
-  .fl__fill { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255,90,31,.15), var(--accent)); transform-origin: left; animation: fill var(--d) ease-in-out infinite; }
+  .fl__fill { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(59,91,219,.15), var(--accent)); transform-origin: left; animation: fill var(--d) ease-in-out infinite; }
   @media (max-width: 799px) { .fl__fill { background: linear-gradient(180deg, transparent, var(--accent)); transform-origin: top; animation-name: fillv; } }
-  .fl__p { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; top: 50%; left: 0; border-radius: 50%; background: var(--paper); box-shadow: 0 0 12px 2px rgba(255,90,31,.7); animation: dot var(--d) linear infinite; }
+  .fl__p { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; top: 50%; left: 0; border-radius: 50%; background: var(--paper); box-shadow: 0 0 12px 2px rgba(59,91,219,.7); animation: dot var(--d) linear infinite; }
   .fl__p--2 { animation-delay: calc(var(--d) / -3); }
   .fl__p--3 { animation-delay: calc(var(--d) / -1.5); }
   @media (max-width: 799px) { .fl__p { top: 0; left: 50%; margin: -4px 0 0 -3px; animation-name: dotv; } }
   .fl__s { position: relative; display: grid; gap: 0.35rem; padding-left: 64px; min-height: 44px; }
   @media (min-width: 800px) { .fl__s { padding: 64px 1rem 0 0; } }
   .fl__n { position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-weight: 650; background: var(--ink); border: 1px solid var(--line-dark); color: var(--paper); animation: node var(--d) ease-in-out infinite; animation-delay: calc(var(--d) * var(--i) / 4.6); }
-  .fl__s:last-child .fl__n { background: var(--accent); border-color: var(--accent); color: var(--ink); animation: none; box-shadow: 0 0 0 6px rgba(255,90,31,.18); }
+  .fl__s:last-child .fl__n { background: var(--accent); border-color: var(--accent); color: #fff; animation: none; box-shadow: 0 0 0 6px rgba(59,91,219,.18); }
   .fl__s strong { font-size: var(--step-1); letter-spacing: -0.02em; }
-  .fl__d { color: #b9b6ad; font-size: var(--step--1); line-height: 1.45; }
+  .fl__d { color: #aab6cf; font-size: var(--step--1); line-height: 1.45; }
   @keyframes fill { 0% { transform: scaleX(0) } 70%, 100% { transform: scaleX(1); opacity: 1 } }
   @keyframes fillv { 0% { transform: scaleY(0) } 70%, 100% { transform: scaleY(1) } }
   @keyframes dot { from { left: 0; opacity: 0 } 10% { opacity: 1 } 90% { opacity: 1 } to { left: 100%; opacity: 0 } }
   @keyframes dotv { from { top: 0; opacity: 0 } 10% { opacity: 1 } 90% { opacity: 1 } to { top: 100%; opacity: 0 } }
-  @keyframes node { 0%, 100% { border-color: var(--line-dark) } 10%, 20% { border-color: var(--accent); box-shadow: 0 0 0 5px rgba(255,90,31,.15) } 35% { border-color: var(--line-dark); box-shadow: none } }
+  @keyframes node { 0%, 100% { border-color: var(--line-dark) } 10%, 20% { border-color: var(--accent); box-shadow: 0 0 0 5px rgba(59,91,219,.15) } 35% { border-color: var(--line-dark); box-shadow: none } }
 </style>

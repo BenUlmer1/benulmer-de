@@ -1,0 +1,45 @@
+---
+// Animierte Erklärgrafik: Seitenstruktur als Themen-Cluster (wichtig für SEO & KI-Suche).
+---
+<figure class="stg" aria-labelledby="stg-cap">
+  <div class="stg__map">
+  <svg class="stg__lines" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="none" stroke="var(--line)" stroke-width="1.5">
+      <path d="M300 62 C300 110 100 100 100 150" /><path d="M300 62 C300 110 300 100 300 150" /><path d="M300 62 C300 110 500 100 500 150" />
+      <path d="M100 178 C100 220 50 210 50 248" /><path d="M100 178 C100 220 150 210 150 248" />
+      <path d="M300 178 C300 220 250 210 250 248" /><path d="M300 178 C300 220 350 210 350 248" />
+      <path d="M500 178 C500 220 450 210 450 248" /><path d="M500 178 C500 220 550 210 550 248" />
+    </g>
+    <g fill="none" stroke="var(--accent)" stroke-width="2" class="stg__flow" pathLength="1">
+      <path pathLength="1" d="M300 62 C300 110 100 100 100 150" /><path pathLength="1" d="M300 62 C300 110 300 100 300 150" style="animation-delay:.4s" /><path pathLength="1" d="M300 62 C300 110 500 100 500 150" style="animation-delay:.8s" />
+      <path pathLength="1" d="M100 178 C100 220 50 210 50 248" style="animation-delay:1.2s" /><path pathLength="1" d="M300 178 C300 220 350 210 350 248" style="animation-delay:1.5s" /><path pathLength="1" d="M500 178 C500 220 450 210 450 248" style="animation-delay:1.8s" />
+    </g>
+  </svg>
+  <div class="stg__n stg__root" style="left:50%;top:14%">Startseite</div>
+  <div class="stg__n stg__l1" style="left:16.6%;top:54%">Leistungen</div>
+  <div class="stg__n stg__l1" style="left:50%;top:54%">Region &amp; Orte</div>
+  <div class="stg__n stg__l1" style="left:83.3%;top:54%">Ratgeber</div>
+  <div class="stg__n stg__l2" style="left:8.3%;top:88%">Wärmepumpe</div>
+  <div class="stg__n stg__l2" style="left:25%;top:88%">Badsanierung</div>
+  <div class="stg__n stg__l2" style="left:41.6%;top:88%">Stuttgart</div>
+  <div class="stg__n stg__l2" style="left:58.3%;top:88%">Esslingen</div>
+  <div class="stg__n stg__l2" style="left:75%;top:88%">Kosten</div>
+  <div class="stg__n stg__l2" style="left:91.6%;top:88%">Förderung</div>
+  </div>
+  <figcaption id="stg-cap">Themen-Cluster: Jede Leistung, jeder Ort und jede Kundenfrage bekommt eine eigene, sauber verlinkte Seite. Das verstehen Google und KI-Systeme.</figcaption>
+</figure>
+
+<style>
+  .stg { margin: 0; display: grid; gap: 1.4rem; }
+  .stg__map { position: relative; aspect-ratio: 2 / 1; min-height: 240px; }
+  .stg__lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .stg__flow path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: stgFlow 5s ease-in-out infinite; }
+  .stg__n { position: absolute; translate: -50% -50%; white-space: nowrap; border-radius: 99px; font-size: .8rem; font-weight: 560; padding: .45rem .8rem; background: var(--white); border: 1px solid var(--line); box-shadow: var(--shadow); }
+  .stg__root { background: var(--navy); color: #fff; border-color: var(--navy); font-size: .9rem; padding: .6rem 1.1rem; box-shadow: 0 0 0 6px rgba(59,91,219,.12), var(--shadow); }
+  .stg__l1 { border-color: rgba(59,91,219,.45); color: var(--accent); font-weight: 640; }
+  .stg__l2 { font-size: .74rem; color: var(--ink-2); }
+  .stg figcaption { font-size: .78rem; color: var(--muted); }
+  @keyframes stgFlow { 0% { stroke-dashoffset: 1; } 40%, 80% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+  @media (max-width: 640px) { .stg__map { aspect-ratio: auto; height: 260px; } .stg__l2 { font-size: .62rem; padding: .3rem .45rem; } .stg__l1 { font-size: .7rem; } }
+  @media (prefers-reduced-motion: reduce) { .stg__flow { display: none; } }
+</style>

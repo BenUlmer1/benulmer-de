@@ -34,3 +34,8 @@
   to = "https://www.benulmer.de/:splat"
   status = 301
   force = true
+
+[[redirects]]
+  from = "/ueber-mich/*"
+  to = "/ueber-uns/"
+  status = 301

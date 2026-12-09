@@ -1,0 +1,44 @@
+---
+// Animierte Erklärgrafik: die fünf Stufen, über die eine Website Besucher zur Anfrage führt.
+// Alle Texte sind echtes HTML (für Google und KI-Systeme lesbar).
+const stages = [
+  { t: 'Aufmerksamkeit', d: 'In drei Sekunden klar: Wer sind Sie, was machen Sie, für wen?', k: 'Headline' },
+  { t: 'Relevanz', d: 'Ihre Leistung, Ihre Region, die Sprache Ihrer Kunden.', k: 'Leistungsseiten' },
+  { t: 'Vertrauen', d: 'Echte Projekte, Gesichter, Bewertungen und Qualifikationen.', k: 'Beweise' },
+  { t: 'Einwände lösen', d: 'Ablauf, Kosten, Zeitrahmen: Fragen beantwortet, bevor sie bremsen.', k: 'FAQ & Ablauf' },
+  { t: 'Handlung', d: 'Ein klarer, einfacher nächster Schritt statt eines leeren Formulars.', k: 'Anfrage' },
+];
+---
+<figure class="dg" aria-labelledby="dg-cap">
+  <ol class="dg__list">
+    {stages.map((s, i) => (
+      <li class="dg__s" style={`--i:${i}`}>
+        <span class="dg__bar" aria-hidden="true"><span></span></span>
+        <span class="dg__n" aria-hidden="true">0{i + 1}</span>
+        <span class="dg__txt"><strong>{s.t}</strong><span>{s.d}</span></span>
+        <span class="dg__k">{s.k}</span>
+      </li>
+    ))}
+  </ol>
+  <figcaption id="dg-cap">Der Entscheidungsweg: Jede Stufe hat auf der Website eine feste Aufgabe.</figcaption>
+</figure>
+
+<style>
+  .dg { --d: 10s; margin: 0; display: grid; gap: 1rem; }
+  .dg__list { list-style: none; padding: 0; display: grid; gap: 10px; }
+  .dg__s { position: relative; display: grid; grid-template-columns: 2.6rem 1fr auto; gap: 1rem; align-items: center; padding: 1rem 1.2rem; border-radius: 14px; border: 1px solid var(--line-dark); background: rgba(255,255,255,.03); overflow: hidden; margin-inline: calc(var(--i) * 3.5%); animation: dgOn var(--d) ease-in-out infinite; animation-delay: calc(var(--i) * 1.6s - 0.4s); }
+  .dg__bar { position: absolute; inset: 0; pointer-events: none; }
+  .dg__bar span { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(59,91,219,.32), rgba(59,91,219,0) 70%); transform: scaleX(0); transform-origin: left; animation: dgBar var(--d) ease-in-out infinite; animation-delay: inherit; }
+  .dg__s > *:not(.dg__bar) { position: relative; }
+  .dg__n { font-family: var(--serif); font-style: italic; font-size: 1.5rem; color: var(--accent-2); line-height: 1; }
+  .dg__txt { display: grid; gap: 2px; }
+  .dg__txt strong { font-size: 1.02rem; letter-spacing: -0.01em; color: #fff; }
+  .dg__txt span { font-size: 0.88rem; color: #aab6cf; line-height: 1.4; }
+  .dg__k { font-size: 0.72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #cdd7ff; border: 1px solid rgba(111,140,255,.4); padding: 4px 10px; border-radius: 99px; white-space: nowrap; }
+  .dg__s:last-child { border-color: rgba(111,140,255,.6); background: linear-gradient(90deg, rgba(59,91,219,.35), rgba(59,91,219,.08)); }
+  .dg figcaption { font-size: 0.78rem; color: #8794b0; }
+  @keyframes dgOn { 0%, 100% { border-color: var(--line-dark); } 6%, 16% { border-color: rgba(111,140,255,.7); } 24% { border-color: var(--line-dark); } }
+  @keyframes dgBar { 0% { transform: scaleX(0); } 8% { transform: scaleX(1); } 18% { transform: scaleX(1); opacity: 1; } 26%, 100% { transform: scaleX(1); opacity: 0; } }
+  @media (max-width: 700px) { .dg__s { margin-inline: 0; grid-template-columns: 2.2rem 1fr; } .dg__k { grid-column: 2; justify-self: start; } }
+  @media (prefers-reduced-motion: reduce) { .dg__bar { display: none; } }
+</style>

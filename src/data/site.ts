@@ -12,7 +12,7 @@ export const site = {
   jobTitle: 'Webdesigner & Conversion-Berater',
   tagline: 'Verkaufspsychologische Websites für Handwerk und Mittelstand',
   description:
-    'Ben Ulmer entwickelt verkaufspsychologische Websites für Handwerksbetriebe und mittelständische Unternehmen (5–100 Mitarbeiter) – mit Fokus auf messbare Anfragen statt hübscher Visitenkarten. Sitz in der Region Stuttgart, Projekte in ganz Deutschland.',
+    'Ben Ulmer Webdesign & Consulting entwickelt verkaufspsychologische Websites für Handwerksbetriebe und mittelständische Unternehmen (5–100 Mitarbeiter), mit Fokus auf passende Anfragen statt hübscher Visitenkarten. Strategie, Texte, Design, SEO und GEO aus einer Hand. Sitz in der Region Stuttgart, Projekte in ganz Deutschland.',
 
   // Kontakt – TODO: echte Daten eintragen
   email: 'kontakt@benulmer.de',
@@ -40,7 +40,7 @@ export const site = {
   ] as string[],
 
   founded: '2020', // TODO
-  lastUpdated: '2026-12-08',
+  lastUpdated: '2026-12-09',
 
   // Besucher-Statistik (Plausible, ohne Cookies). Leer lassen = kein Tracking.
   // Nach Anlegen der Seite bei plausible.io hier 'benulmer.de' eintragen.
@@ -52,7 +52,7 @@ export const nav = [
   { href: '/methode/', label: 'Methode' },
   { href: '/referenzen/', label: 'Referenzen' },
   { href: '/ratgeber/', label: 'Ratgeber' },
-  { href: '/ueber-mich/', label: 'Über mich' },
+  { href: '/ueber-uns/', label: 'Über uns' },
 ];
 
 export const services = [

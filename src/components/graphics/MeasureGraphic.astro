@@ -1,0 +1,53 @@
+---
+// Animierte Beispielansicht: Anfragen nach Quelle, wie sie im Auswertungs-Cockpit erscheinen.
+// Bewusst als Beispiel gekennzeichnet – keine echten Kundenzahlen, kein Versprechen.
+const rows = [
+  { l: 'Google-Suche', v: 82 },
+  { l: 'KI-Suche', v: 46 },
+  { l: 'Google Maps', v: 64 },
+  { l: 'Empfehlung', v: 38 },
+  { l: 'Social & Ads', v: 28 },
+];
+---
+<figure class="mg" aria-labelledby="mg-cap">
+  <div class="mg__card">
+    <div class="mg__top">
+      <span class="mg__t">Anfragen nach Quelle</span>
+      <span class="mg__live"><i></i> Beispiel</span>
+    </div>
+    <div class="mg__spark" aria-hidden="true">
+      <svg viewBox="0 0 300 70" preserveAspectRatio="none"><defs><linearGradient id="mgF" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3b5bdb" stop-opacity=".28"/><stop offset="1" stop-color="#3b5bdb" stop-opacity="0"/></linearGradient></defs>
+        <path class="mg__area" d="M0 60 C30 58 45 50 70 52 S120 40 150 38 S200 30 225 22 S270 16 300 8 V70 H0Z" fill="url(#mgF)"/>
+        <path class="mg__line" d="M0 60 C30 58 45 50 70 52 S120 40 150 38 S200 30 225 22 S270 16 300 8" fill="none" stroke="#3b5bdb" stroke-width="2.5" pathLength="1"/>
+      </svg>
+    </div>
+    <ul class="mg__rows">
+      {rows.map((r, i) => (
+        <li style={`--v:${r.v}%; --i:${i}`}><span>{r.l}</span><span class="mg__b"><span></span></span></li>
+      ))}
+    </ul>
+  </div>
+  <figcaption id="mg-cap">Beispielansicht: Jede Anfrage wird ihrer Quelle zugeordnet. So sehen Sie, welcher Kanal wirklich trägt.</figcaption>
+</figure>
+
+<style>
+  .mg { margin: 0; display: grid; gap: .8rem; }
+  .mg__card { background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 1.4rem 1.5rem 1.6rem; box-shadow: var(--shadow-lg); display: grid; gap: 1rem; }
+  .mg__top { display: flex; justify-content: space-between; align-items: center; }
+  .mg__t { font-weight: 640; letter-spacing: -0.01em; }
+  .mg__live { display: inline-flex; align-items: center; gap: 6px; font-size: .75rem; font-weight: 600; color: var(--ok); background: #e7f4ec; padding: 3px 10px; border-radius: 99px; }
+  .mg__live i { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); animation: mgP 1.8s ease-in-out infinite; }
+  .mg__spark svg { width: 100%; height: 70px; }
+  .mg__line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: mgDraw 6s ease-in-out infinite; }
+  .mg__area { opacity: 0; animation: mgArea 6s ease-in-out infinite; }
+  .mg__rows { list-style: none; padding: 0; display: grid; gap: .65rem; }
+  .mg__rows li { display: grid; grid-template-columns: 7.5rem 1fr; gap: .8rem; align-items: center; font-size: .85rem; color: var(--ink-2); }
+  .mg__b { height: 10px; border-radius: 99px; background: var(--paper-2); overflow: hidden; }
+  .mg__b span { display: block; height: 100%; width: var(--v); border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transform-origin: left; animation: mgBar 6s cubic-bezier(.2,.7,.2,1) infinite; animation-delay: calc(var(--i) * .12s); }
+  .mg figcaption { font-size: .78rem; color: var(--muted); }
+  @keyframes mgDraw { 0% { stroke-dashoffset: 1; } 35%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+  @keyframes mgArea { 0%, 20% { opacity: 0; } 40%, 85% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes mgBar { 0% { transform: scaleX(0); } 30%, 88% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+  @keyframes mgP { 50% { box-shadow: 0 0 0 5px rgba(31,122,77,.18); } }
+  @media (prefers-reduced-motion: reduce) { .mg__line { stroke-dashoffset: 0; } .mg__area { opacity: 1; } }
+</style>
