@@ -1,0 +1,91 @@
+---
+// Drei klare Stationen vom Besucher zur Anfrage, verbunden durch eine animierte Linie.
+// Für dunkle Sektionen gebaut. Reines HTML/CSS/SVG.
+const steps = [
+  {
+    k: 'Gefunden',
+    t: 'Sichtbar, wo gesucht wird',
+    d: 'Bei Google, in Google Maps und in KI-Antworten wie ChatGPT, mit einer eigenen Seite für jede Leistung und Region.',
+    tags: ['SEO', 'Google Maps', 'KI-Suche'],
+    icon: 'search',
+  },
+  {
+    k: 'Überzeugt',
+    t: 'Verstanden und vertraut',
+    d: 'In Sekunden klar, was Sie anbieten und warum Sie. Echte Projekte, Bewertungen und Antworten auf alle Bedenken.',
+    tags: ['Klare Texte', 'Beweise', 'FAQ'],
+    icon: 'shield',
+  },
+  {
+    k: 'Angefragt',
+    t: 'Einfach anzufragen',
+    d: 'Eine kurze Anfragestrecke statt eines leeren Formulars. Sie bekommen passende Anfragen mit allen wichtigen Infos.',
+    tags: ['Anfragestrecke', 'Vorqualifiziert', 'Messbar'],
+    icon: 'send',
+  },
+];
+---
+<figure class="pg" aria-label="Der Weg vom Besucher zur Anfrage in drei Schritten">
+  <div class="pg__line" aria-hidden="true">
+    <span class="pg__fill"></span>
+    <i class="pg__dot"></i>
+  </div>
+  <ol class="pg__list">
+    {steps.map((s, i) => (
+      <li class:list={['pg__s', { 'pg__s--last': i === steps.length - 1 }]} style={`--i:${i}`}>
+        <span class="pg__node" aria-hidden="true">
+          {s.icon === 'search' && (<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>)}
+          {s.icon === 'shield' && (<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>)}
+          {s.icon === 'send' && (<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14"/><path d="m21 3-7 18-4-7-7-4z"/></svg>)}
+        </span>
+        <span class="pg__k"><b>{String(i + 1).padStart(2, '0')}</b> {s.k}</span>
+        <strong class="pg__t">{s.t}</strong>
+        <span class="pg__d">{s.d}</span>
+        <span class="pg__tags">{s.tags.map((t) => <em>{t}</em>)}</span>
+      </li>
+    ))}
+  </ol>
+</figure>
+
+<style>
+  .pg { --d: 5.5s; --n: 64px; position: relative; margin: clamp(2.5rem, 2rem + 2vw, 4rem) 0 0; }
+  .pg__list { list-style: none; padding: 0; margin: 0; display: grid; gap: 2.4rem; position: relative; }
+  @media (min-width: 860px) { .pg__list { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; } }
+
+  /* Verbindungslinie */
+  .pg__line { position: absolute; left: calc(var(--n) / 2 - 1px); top: calc(var(--n) / 2); bottom: calc(var(--n) / 2); width: 2px; background: rgba(255,255,255,.1); border-radius: 2px; overflow: visible; }
+  @media (min-width: 860px) {
+    .pg__line { left: calc(var(--n) / 2); right: calc((100% - 5rem) / 3 - var(--n) / 2); top: calc(var(--n) / 2 - 1px); bottom: auto; width: auto; height: 2px; }
+  }
+  .pg__fill { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(111,140,255,.2), var(--accent-2)); transform-origin: top; animation: pg-fillv var(--d) ease-in-out infinite; border-radius: inherit; }
+  @media (min-width: 860px) { .pg__fill { background: linear-gradient(90deg, rgba(111,140,255,.2), var(--accent-2)); transform-origin: left; animation-name: pg-fill; } }
+  .pg__dot { position: absolute; left: 50%; top: 0; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #fff; box-shadow: 0 0 14px 4px rgba(111,140,255,.8); animation: pg-dotv var(--d) ease-in-out infinite; }
+  @media (min-width: 860px) { .pg__dot { top: 50%; left: 0; animation-name: pg-dot; } }
+
+  /* Stationen */
+  .pg__s { position: relative; display: grid; gap: .55rem; padding-left: calc(var(--n) + 1.25rem); align-content: start; }
+  @media (min-width: 860px) { .pg__s { padding: calc(var(--n) + 1.6rem) 0 0; } }
+  .pg__node {
+    position: absolute; left: 0; top: 0; width: var(--n); height: var(--n); border-radius: 50%;
+    display: grid; place-items: center; color: #c9d4f5;
+    background: #0e1a3d; border: 1px solid rgba(255,255,255,.14);
+    box-shadow: 0 0 0 8px var(--navy);
+    animation: pg-node var(--d) ease-in-out infinite; animation-delay: calc(var(--d) * var(--i) * .3);
+  }
+  .pg__s--last .pg__node { background: var(--accent); border-color: var(--accent-2); color: #fff; box-shadow: 0 0 0 8px var(--navy), 0 0 0 14px rgba(59,91,219,.22), 0 12px 40px -6px rgba(59,91,219,.7); animation: pg-glow 2.4s ease-in-out infinite; }
+  .pg__k { font-size: .74rem; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); }
+  .pg__k b { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1rem; letter-spacing: 0; margin-right: .3rem; color: #fff; opacity: .7; }
+  .pg__t { font-size: var(--step-2); font-weight: 650; letter-spacing: -.025em; line-height: 1.15; color: #fff; }
+  .pg__d { color: #aab6cf; line-height: 1.6; max-width: 38ch; }
+  .pg__tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .35rem; }
+  .pg__tags em { font-style: normal; font-size: .74rem; font-weight: 600; letter-spacing: .02em; padding: .3rem .7rem; border-radius: 999px; color: #d4dcee; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); }
+  .pg__s--last .pg__tags em { border-color: rgba(111,140,255,.45); color: #fff; }
+
+  @keyframes pg-fill { 0% { transform: scaleX(0) } 65%, 100% { transform: scaleX(1) } }
+  @keyframes pg-fillv { 0% { transform: scaleY(0) } 65%, 100% { transform: scaleY(1) } }
+  @keyframes pg-dot { 0% { left: 0; opacity: 0 } 8% { opacity: 1 } 65% { left: 100%; opacity: 1 } 75%, 100% { left: 100%; opacity: 0 } }
+  @keyframes pg-dotv { 0% { top: 0; opacity: 0 } 8% { opacity: 1 } 65% { top: 100%; opacity: 1 } 75%, 100% { top: 100%; opacity: 0 } }
+  @keyframes pg-node { 0%, 100% { border-color: rgba(255,255,255,.14); color: #c9d4f5 } 8%, 22% { border-color: var(--accent-2); color: #fff } }
+  @keyframes pg-glow { 0%, 100% { box-shadow: 0 0 0 8px var(--navy), 0 0 0 14px rgba(59,91,219,.22), 0 12px 40px -6px rgba(59,91,219,.7) } 50% { box-shadow: 0 0 0 8px var(--navy), 0 0 0 20px rgba(59,91,219,.1), 0 12px 48px -4px rgba(59,91,219,.9) } }
+  @media (prefers-reduced-motion: reduce) { .pg__fill, .pg__dot, .pg__node { animation: none !important; } .pg__fill { transform: none; } .pg__dot { display: none; } }
+</style>

@@ -6,7 +6,7 @@ import { services, site } from '../data/site';
 import { gewerke } from '../data/gewerke';
 import { articles } from '../data/articles';
 import SiteMock from '../components/graphics/SiteMock.astro';
-import DecisionGraphic from '../components/graphics/DecisionGraphic.astro';
+import PathGraphic from '../components/graphics/PathGraphic.astro';
 import StructureGraphic from '../components/graphics/StructureGraphic.astro';
 import MeasureGraphic from '../components/graphics/MeasureGraphic.astro';
 import SearchGraphic from '../components/graphics/SearchGraphic.astro';
@@ -125,14 +125,15 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
           </ul>
         </div>
       </div>
-      <div class="split split--dark">
-        <div class="stack" data-reveal>
-          <p class="eyebrow">Verkaufspsychologie, systematisch</p>
-          <h3 class="h-lg">Jede Seite führt durch fünf Stufen der Entscheidung.</h3>
-          <p class="lead">Menschen entscheiden nicht linear, aber vorhersehbar. Wir planen für jede Stufe die passenden Inhalte: vom ersten Eindruck bis zum Klick auf „Anfrage senden“. So arbeitet Ihre Website wie Ihr bester Verkäufer, rund um die Uhr.</p>
-          <div><a href="/leistungen/verkaufspsychologische-website/" class="textlink">Mehr zur verkaufspsychologischen Website →</a></div>
+      <div class="path">
+        <div class="head head--split" data-reveal>
+          <div class="stack">
+            <p class="eyebrow">Verkaufspsychologie, systematisch</p>
+            <h3 class="h-lg">Drei Schritte vom Besucher zur Anfrage.</h3>
+          </div>
+          <p class="lead">Jede Anfrage durchläuft denselben Weg. Wir planen für jeden Schritt die passenden Inhalte, damit Ihre Website wie Ihr bester Verkäufer arbeitet, rund um die Uhr. <a href="/leistungen/verkaufspsychologische-website/" class="textlink">Mehr dazu →</a></p>
         </div>
-        <div data-reveal><DecisionGraphic /></div>
+        <div data-reveal><PathGraphic /></div>
       </div>
     </div>
   </section>
@@ -341,7 +342,7 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
   @media (max-width: 1240px) and (min-width: 1000px) { .chip--1 { display: none; } }
   @media (max-width: 560px) { .chip { display: none; } }
   .h-lg { font-size: var(--step-3); line-height: 1.1; }
-  .split--dark { margin-top: clamp(4rem, 3rem + 4vw, 6.5rem); }
+  .path { margin-top: clamp(4rem, 3rem + 4vw, 6.5rem); padding-top: clamp(3rem, 2.5rem + 2vw, 4.5rem); border-top: 1px solid var(--line-dark); }
   .struct { margin-top: clamp(4rem, 3rem + 4vw, 6.5rem); display: grid; gap: 2.5rem; align-items: center; padding: clamp(1.5rem, 1rem + 2.5vw, 3rem); border: 1px solid var(--line); border-radius: calc(var(--radius) * 1.5); background: linear-gradient(180deg, var(--paper), var(--white)); }
   @media (min-width: 1000px) { .struct { grid-template-columns: .85fr 1.15fr; gap: 4rem; } }
 
