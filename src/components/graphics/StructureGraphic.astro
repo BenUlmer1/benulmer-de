@@ -35,7 +35,7 @@ const rows = [
   .stg__q { display: flex; align-items: center; gap: .55rem; padding: .8rem 1rem; border-radius: 99px; border: 1px solid var(--line); background: var(--white); font-size: .85rem; color: var(--ink-2); box-shadow: var(--shadow); animation: stgQ var(--d) ease-in-out infinite; animation-delay: calc(var(--i) * 2.2s); }
   .stg__q svg { flex: none; color: var(--muted); }
   .stg__arrow { position: relative; height: 2px; background: var(--line); border-radius: 2px; }
-  .stg__arrow::after { content: ''; position: absolute; right: -2px; top: 50%; width: 8px; height: 8px; border-top: 2px solid var(--line); border-right: 2px solid var(--line); transform: translateY(-50%) rotate(45deg); }
+  .stg__arrow::after { content: ''; position: absolute; right: -2px; top: 50%; width: 8px; height: 8px; border-top: 2px solid var(--line); border-right: 2px solid var(--line); transform: translateY(-50%) rotate(45deg); animation: stgH var(--d) ease-in-out infinite; animation-delay: calc(var(--i) * 2.2s); }
   .stg__arrow span { position: absolute; inset: 0; background: var(--accent); border-radius: inherit; transform: scaleX(0); transform-origin: left; animation: stgA var(--d) ease-in-out infinite; animation-delay: calc(var(--i) * 2.2s); }
   .stg__page { display: grid; gap: 2px; padding: .85rem 1.1rem; border-radius: 14px; border: 1px solid var(--line); background: var(--white); box-shadow: var(--shadow); animation: stgP var(--d) ease-in-out infinite; animation-delay: calc(var(--i) * 2.2s); }
   .stg__page small { font-size: .72rem; color: var(--ok); }
@@ -46,13 +46,15 @@ const rows = [
   .stg figcaption { font-size: .78rem; color: var(--muted); }
   @keyframes stgQ { 0%, 100% { border-color: var(--line); } 5%, 25% { border-color: var(--accent); } 32% { border-color: var(--line); } }
   @keyframes stgA { 0% { transform: scaleX(0); } 10%, 28% { transform: scaleX(1); } 34%, 100% { transform: scaleX(0); } }
+  @keyframes stgH { 0%, 7% { border-color: var(--line); } 10%, 28% { border-color: var(--accent); } 34%, 100% { border-color: var(--line); } }
+  @keyframes stgAv { 0% { transform: scaleY(0); } 10%, 28% { transform: scaleY(1); } 34%, 100% { transform: scaleY(0); } }
   @keyframes stgP { 0%, 8%, 34%, 100% { border-color: var(--line); transform: none; } 14%, 28% { border-color: rgba(59,91,219,.6); transform: translateX(4px); } }
   @media (max-width: 640px) {
     .stg__head { display: none; }
     .stg__row { grid-template-columns: 1fr; gap: .4rem; }
     .stg__arrow { width: 2px; height: 18px; margin-left: 1.5rem; }
     .stg__arrow::after { right: auto; left: 50%; top: auto; bottom: -2px; transform: translateX(-50%) rotate(135deg); }
-    .stg__arrow span { transform-origin: top; }
+    .stg__arrow span { transform-origin: top; animation-name: stgAv; }
   }
-  @media (prefers-reduced-motion: reduce) { .stg__arrow span { transform: scaleX(1); } }
+  @media (prefers-reduced-motion: reduce) { .stg__arrow span { transform: none; animation: none; } .stg__arrow::after { animation: none; border-color: var(--accent); } }
 </style>
