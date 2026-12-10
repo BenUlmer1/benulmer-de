@@ -29,8 +29,6 @@ export function baseGraph() {
       founder: { '@id': ids.person },
       address: {
         '@type': 'PostalAddress',
-        streetAddress: site.address.street,
-        postalCode: site.address.zip,
         addressLocality: site.address.city,
         addressRegion: site.address.region,
         addressCountry: site.address.country,

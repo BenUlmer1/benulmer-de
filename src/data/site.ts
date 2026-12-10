@@ -27,7 +27,7 @@ export const site = {
     region: 'Baden-Württemberg',
     country: 'DE',
   },
-  geo: { lat: 48.659, lng: 9.062 }, // Schönaich (Landkreis Böblingen)
+  geo: { lat: 48.66, lng: 9.06 }, // Schönaich (Landkreis Böblingen)
 
   areaServed: ['Stuttgart', 'Region Stuttgart', 'Baden-Württemberg', 'Deutschland'],
 
