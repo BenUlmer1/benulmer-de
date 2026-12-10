@@ -1,6 +1,5 @@
 // ─────────────────────────────────────────────────────────────
 // ZENTRALE STAMMDATEN – hier alles an einer Stelle pflegen.
-// Alles mit "TODO" bitte vor dem Livegang ersetzen.
 // Diese Daten fließen in Texte, Schema.org (JSON-LD), llms.txt usw.
 // ─────────────────────────────────────────────────────────────
 
@@ -14,21 +13,21 @@ export const site = {
   description:
     'Ben Ulmer Webdesign & Consulting entwickelt verkaufspsychologische Websites für Handwerksbetriebe und mittelständische Unternehmen (5–100 Mitarbeiter), mit Fokus auf passende Anfragen statt hübscher Visitenkarten. Strategie, Texte, Design, SEO und GEO aus einer Hand. Sitz in der Region Stuttgart, Projekte in ganz Deutschland.',
 
-  // Kontakt – TODO: echte Daten eintragen
+  // Kontakt
   email: 'kontakt@benulmer-webdesign.de',
-  phone: '+49 000 0000000', // TODO
-  phoneDisplay: '+49 000 000 00 00', // TODO
+  phone: '+4915780947130',
+  phoneDisplay: '+49 1578 0947130',
   whatsapp: '', // optional, z. B. 'https://wa.me/49...'
   bookingUrl: '', // optional, z. B. Calendly / Cal.com Link für Erstgespräch
 
   address: {
-    street: 'TODO Straße 1',
-    zip: '70000',
-    city: 'Stuttgart', // TODO: exakter Ort (z. B. Esslingen, Ludwigsburg …)
+    street: 'Pulsweg 41',
+    zip: '71101',
+    city: 'Schönaich',
     region: 'Baden-Württemberg',
     country: 'DE',
   },
-  geo: { lat: 48.7758, lng: 9.1829 }, // TODO: Koordinaten des Firmensitzes
+  geo: { lat: 48.659, lng: 9.062 }, // Schönaich (Landkreis Böblingen)
 
   areaServed: ['Stuttgart', 'Region Stuttgart', 'Baden-Württemberg', 'Deutschland'],
 
@@ -39,8 +38,8 @@ export const site = {
     // 'https://www.instagram.com/…',
   ] as string[],
 
-  founded: '2020', // TODO
-  lastUpdated: '2026-12-09',
+  founded: '2026',
+  lastUpdated: '2026-12-10',
 
   // Besucher-Statistik (Plausible, ohne Cookies). Leer lassen = kein Tracking.
   // Nach Anlegen der Seite bei plausible.io hier 'benulmer-webdesign.de' eintragen.

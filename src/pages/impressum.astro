@@ -1,22 +1,47 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
-// TODO Ben: Angaben prüfen/ergänzen. Rechtlich verbindlich ist nur, was du selbst geprüft hast.
+// Einzelunternehmen, regelbesteuert. USt-IdNr. folgt (beim BZSt beantragt bzw. noch nicht zugestellt):
+// sobald vorhanden, unten bei `ustId` eintragen. Steuernummer gehört NICHT ins Impressum.
+const ustId = '';
 ---
-<Base title="Impressum" description="Impressum von Ben Ulmer Webdesign & Consulting." crumbs={[{ name: 'Impressum', path: '/impressum/' }]}>
+<Base title="Impressum" description="Impressum von Ben Ulmer Webdesign & Consulting, Schönaich (Region Stuttgart)." crumbs={[{ name: 'Impressum', path: '/impressum/' }]}>
   <section class="section">
     <div class="wrap--narrow prose">
       <h1 style="font-size:var(--step-4)">Impressum</h1>
+
       <h2>Angaben gemäß § 5 DDG</h2>
-      <p>{site.person}<br />{site.brand}<br />{site.address.street}<br />{site.address.zip} {site.address.city}</p>
+      <p>{site.person}<br />{site.brand}<br />{site.address.street}<br />{site.address.zip} {site.address.city}<br />Deutschland</p>
+      <p>Rechtsform: Einzelunternehmen<br />Inhaber: {site.person}</p>
+
       <h2>Kontakt</h2>
-      <p>Telefon: {site.phoneDisplay}<br />E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a></p>
-      <h2>Umsatzsteuer</h2>
-      <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: DE TODO<br /><em>(oder: Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.)</em></p>
+      <p>Telefon: <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a><br />E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+
+      {ustId && (
+        <>
+          <h2>Umsatzsteuer-ID</h2>
+          <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz: {ustId}</p>
+        </>
+      )}
+
       <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
-      <p>{site.person}, Anschrift wie oben</p>
+      <p>{site.person}<br />{site.address.street}<br />{site.address.zip} {site.address.city}</p>
+
       <h2>Verbraucherstreitbeilegung</h2>
-      <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+      <p>Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+
+      <h2>Haftung für Inhalte</h2>
+      <p>Die Inhalte dieser Website wurden mit Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen. Als Diensteanbieter sind wir für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Wir sind jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen. Sobald uns eine Rechtsverletzung bekannt wird, entfernen wir die betreffenden Inhalte umgehend.</p>
+
+      <h2>Haftung für Links</h2>
+      <p>Diese Website enthält gegebenenfalls Links zu externen Websites, auf deren Inhalte wir keinen Einfluss haben. Für diese fremden Inhalte ist stets der jeweilige Anbieter oder Betreiber verantwortlich. Zum Zeitpunkt der Verlinkung waren keine Rechtsverstöße erkennbar. Bei Bekanntwerden von Rechtsverletzungen entfernen wir derartige Links umgehend.</p>
+
+      <h2>Urheberrecht</h2>
+      <p>Texte, Grafiken und Gestaltung dieser Website unterliegen dem deutschen Urheberrecht. Vervielfältigung, Bearbeitung und Verbreitung außerhalb der Grenzen des Urheberrechts bedürfen unserer schriftlichen Zustimmung.</p>
     </div>
   </section>
 </Base>
+
+<style>
+  .prose h2 { font-size: var(--step-1); margin-top: 2.2rem; }
+</style>

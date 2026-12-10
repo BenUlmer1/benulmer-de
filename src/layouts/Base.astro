@@ -90,13 +90,6 @@ const graph = {
   </main>
   <Footer />
   <script>
-    // Herkunft des Besuchers merken (nur für diese Sitzung), damit jede Anfrage zeigt,
-    // über welche Quelle und Einstiegsseite sie kam. Kein Cookie, nichts verlässt den Browser,
-    // bis der Besucher das Formular selbst absendet.
-    import { rememberSource } from '../scripts/source';
-    rememberSource();
-  </script>
-  <script>
     // Sanftes Einblenden beim Scrollen (progressive enhancement, ohne Bibliothek)
     const els = document.querySelectorAll('[data-reveal]');
     const io = new IntersectionObserver(
