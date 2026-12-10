@@ -9,7 +9,7 @@ export type Gewerk = {
   slug: string;
   name: string; // Anzeige, z. B. "Elektriker"
   label: string; // kurze Variante für Kacheln
-  icon: 'shk' | 'elektro' | 'dach' | 'maler' | 'schreiner' | 'bau';
+  icon: 'shk' | 'elektro' | 'dach' | 'maler' | 'schreiner' | 'bau' | 'fliesen' | 'zimmerei' | 'galabau' | 'metall';
   seoTitle: string;
   description: string;
   h1: string;
@@ -315,6 +315,198 @@ export const gewerke: Gewerk[] = [
       { q: 'Brauche ich getrennte Bereiche für Privat und Gewerbe?', a: 'Wenn Sie beide Zielgruppen bedienen, ja. Bauherren suchen Sicherheit und Begleitung, Gewerbekunden Kapazität, Nachweise und Verlässlichkeit.' },
       { q: 'Kann die Website bei der Personalsuche helfen?', a: 'Ja. Eine Recruiting-Seite mit echten Einblicken und einfacher Bewerbung per Handy senkt die Hürde deutlich. Kombiniert mit Meta Ads erreichen Sie auch Fachkräfte, die gerade nicht aktiv suchen.' },
       { q: 'Können Sie mehr Projekte garantieren?', a: common.noPromise },
+    ],
+  },
+  {
+    slug: 'fliesenleger',
+    name: 'Fliesenleger',
+    label: 'Fliesen & Bad',
+    icon: 'fliesen',
+    seoTitle: 'Website für Fliesenleger – Webdesign für Fliesen, Naturstein & Bad',
+    description:
+      'Webdesign für Fliesenleger: Websites für Badsanierung, Großformat, Naturstein und Terrassen, die mit Bildern überzeugen und vorqualifizierte Anfragen bringen. Stuttgart & deutschlandweit.',
+    h1: 'Websites für <em>Fliesenleger</em>, deren Arbeit man sehen will.',
+    lead: 'Für Fliesen- und Natursteinbetriebe, deren Qualität sich erst im Detail zeigt und die mehr Badprojekte statt Kleinstaufträge wollen.',
+    tldr:
+      'Ben Ulmer Webdesign entwickelt Websites für Fliesenleger und Natursteinbetriebe. Im Fokus stehen große Projektbilder mit Details, eigene Seiten für Badsanierung, Großformatfliesen, Naturstein und Terrassen, eine Anfragestrecke mit Raumgröße, Wunschmaterial und Fotos sowie ein Recruiting-Bereich für Fliesenleger und Azubis.',
+    problems: [
+      'Die Qualität Ihrer Arbeit geht auf kleinen Handyfotos unter',
+      'Kunden vergleichen nur den Quadratmeterpreis',
+      'Viele Anfragen für Reparaturen, wenige für komplette Bäder',
+      'Anfragen ohne Maße, Fotos oder Materialwunsch',
+      'Gute Fliesenleger sind schwer zu finden',
+    ],
+    solutions: [
+      'Projektgalerie mit Detailaufnahmen: Fugenbild, Kanten, Übergänge',
+      'Eigene Seiten für Bad, Großformat, Naturstein und Terrasse',
+      'Erklärung, warum Untergrund und Abdichtung den Unterschied machen',
+      'Anfragestrecke mit Raumgröße, Material und Foto-Upload',
+      'Recruiting-Seite für Fliesenleger und Azubis',
+    ],
+    blocks: [
+      { t: 'Details, die verkaufen', d: 'Saubere Fugen, exakte Gehrungen, bodengleiche Duschen: Große Bilder mit Nahaufnahmen zeigen, was der Billiganbieter nicht kann.' },
+      { t: 'Qualität erklärt', d: 'Abdichtung, Untergrund, Gefälle: kurz und verständlich erklärt, warum sich gute Arbeit lohnt. So verschiebt sich das Gespräch vom Preis zur Qualität.' },
+      { t: 'Großformat und Naturstein', d: 'Eigene Seiten für anspruchsvolle Arbeiten sprechen genau die Kunden an, die bereit sind, für Qualität zu investieren.' },
+      { t: 'Vorqualifizierte Anfragen', d: 'Raum, ungefähre Fläche, Materialwunsch, Zeitraum und Fotos: Sie sehen sofort, ob das Projekt passt, und sparen sich unnötige Besichtigungen.' },
+      { t: 'Zusammenarbeit mit anderen Gewerken', d: 'Für Bauträger, Architekten und SHK-Betriebe ein eigener Bereich: Kapazitäten, Referenzen und direkter Ansprechpartner.' },
+      { t: 'Recruiting für Fliesenleger', d: 'Team, Projekte, Werkzeug, Arbeitszeiten: echte Einblicke und eine Bewerbung per Handy in wenigen Minuten.' },
+    ],
+    questions: [
+      { q: 'Was ist bei großformatigen Fliesen zu beachten?', need: 'Verständliche Erklärung zu Untergrund, Verlegung und Planung' },
+      { q: 'Bodengleiche Dusche nachträglich einbauen?', need: 'Voraussetzungen, Ablauf, Beispiele' },
+      { q: 'Fliesenleger für Badsanierung in der Nähe?', need: 'Einzugsgebiet, Referenzen, direkter Weg zur Anfrage' },
+      { q: 'Naturstein oder Feinsteinzeug auf der Terrasse?', need: 'Ehrlicher Vergleich und Beratung' },
+    ],
+    leistungen: ['Badsanierung', 'Bodengleiche Dusche', 'Großformatfliesen', 'Naturstein', 'Terrasse & Balkon', 'Abdichtung'],
+    faqs: [
+      { q: 'Wie hebe ich mich als Fliesenleger vom Preiswettbewerb ab?', a: 'Indem Sie zeigen und erklären, was Qualität ausmacht: Detailbilder, verständliche Infos zu Untergrund und Abdichtung und Referenzen mit Kundenstimme. Wer den Unterschied versteht, vergleicht weniger über den Preis.' },
+      { q: 'Lohnen sich eigene Seiten für einzelne Leistungen?', a: 'Ja. Wer „bodengleiche Dusche“ oder „Großformatfliesen“ sucht, hat ein konkretes Vorhaben. Eine eigene Seite beantwortet genau diese Fragen und wird dafür bei Google und in KI-Suchen leichter gefunden.' },
+      { q: 'Können Kunden Fotos vom Raum mitschicken?', a: 'Ja. Das Anfrageformular erlaubt Foto-Uploads. So können Sie Aufwand und Zustand besser einschätzen, bevor Sie vor Ort sind.' },
+      { q: 'Können Sie mehr Badprojekte garantieren?', a: common.noPromise },
+    ],
+  },
+  {
+    slug: 'zimmerei',
+    name: 'Zimmereien',
+    label: 'Zimmerei & Holzbau',
+    icon: 'zimmerei',
+    seoTitle: 'Website für Zimmereien – Webdesign für Holzbau, Dachstuhl & Aufstockung',
+    description:
+      'Webdesign für Zimmereien und Holzbaubetriebe: Websites für Holzhaus, Aufstockung, Carport und Dachstuhl, die Bauherren überzeugen und Zimmerer gewinnen. Stuttgart & deutschlandweit.',
+    h1: 'Websites für <em>Zimmereien</em>, die Holzbau greifbar machen.',
+    lead: 'Für Zimmerei- und Holzbaubetriebe, die mehr anspruchsvolle Projekte wie Aufstockung, Anbau oder Holzhaus gewinnen und Zimmerer begeistern wollen.',
+    tldr:
+      'Ben Ulmer Webdesign entwickelt Websites für Zimmereien und Holzbaubetriebe. Schwerpunkte sind eigene Seiten für Holzhaus, Aufstockung, Anbau, Dachstuhl und Carport, Projektreferenzen mit Bauablauf, verständliche Infos zu Holz als Baustoff, eine Anfragestrecke mit Projektdaten und ein Recruiting-Bereich für Zimmerer und Azubis.',
+    problems: [
+      'Bauherren wissen nicht, was im Holzbau alles möglich ist',
+      'Große Projekte wie Aufstockungen tauchen online kaum auf',
+      'Anfragen für Kleinigkeiten statt für Anbauten und Holzhäuser',
+      'Referenzen ohne Einblick in Planung und Bauablauf',
+      'Zimmerer und Azubis gehen zu größeren Betrieben',
+    ],
+    solutions: [
+      'Eigene Seiten für Holzhaus, Aufstockung, Anbau und Dachstuhl',
+      'Projektreferenzen mit Bauphasen, Fakten und Bauherrenstimme',
+      'Verständliche Infos zu Holzbau, Bauzeit und Nachhaltigkeit',
+      'Anfragestrecke mit Projektart, Ort, Plänen und Zeitraum',
+      'Recruiting-Seite, die das Handwerk zeigt, wie es ist',
+    ],
+    blocks: [
+      { t: 'Holzbau, der begeistert', d: 'Große Bilder vom Abbund bis zum fertigen Gebäude zeigen Handwerk, das man sonst nur auf der Baustelle sieht. Das schafft Begeisterung und Vertrauen.' },
+      { t: 'Aufstockung und Anbau', d: 'Mehr Wohnraum ohne neues Grundstück: Eigene Seiten erklären Möglichkeiten, Ablauf und Voraussetzungen und sprechen Eigentümer mit konkretem Bedarf an.' },
+      { t: 'Bauablauf transparent', d: 'Planung, Vorfertigung, Montage: Ein klarer Ablauf zeigt Bauherren, wie schnell und sauber Holzbau sein kann.' },
+      { t: 'Vorqualifizierte Anfragen', d: 'Projektart, Ort, Pläne vorhanden, gewünschter Zeitraum: Sie sehen sofort, welche Anfragen zu Ihren Kapazitäten passen.' },
+      { t: 'Nachhaltigkeit glaubwürdig', d: 'Regionales Holz, Energieeffizienz, Bauweise: sachlich erklärt, ohne leere Öko-Floskeln.' },
+      { t: 'Recruiting für Zimmerer', d: 'Projekte, Team, Maschinen, Weiterbildung: echte Einblicke für Zimmerer, Meister und Azubis und eine einfache Bewerbung per Handy.' },
+    ],
+    questions: [
+      { q: 'Kann man unser Haus in Holzbauweise aufstocken?', need: 'Voraussetzungen, Ablauf, Beispiele, Weg zur Vor-Ort-Prüfung' },
+      { q: 'Wie lange dauert ein Anbau in Holzbauweise?', need: 'Ehrliche Einordnung des Ablaufs ohne feste Zusagen' },
+      { q: 'Zimmerei für neuen Dachstuhl in der Nähe?', need: 'Einzugsgebiet, Referenzen, direkte Anfrage' },
+      { q: 'Holzhaus oder Massivhaus?', need: 'Sachlicher Vergleich und Beratung' },
+    ],
+    leistungen: ['Holzhaus', 'Aufstockung', 'Anbau', 'Dachstuhl', 'Carport & Terrassendach', 'Energetische Sanierung'],
+    faqs: [
+      { q: 'Wie zeige ich, dass wir mehr als Dachstühle bauen?', a: 'Mit eigenen Seiten für jedes Leistungsfeld und Referenzen, die den ganzen Ablauf zeigen. So verstehen Bauherren, dass Sie auch Aufstockungen, Anbauten oder ganze Häuser realisieren.' },
+      { q: 'Warum eigene Seiten für Aufstockung und Anbau?', a: 'Weil Eigentümer genau danach suchen und viele Fragen haben. Eine eigene Seite kann diese Fragen beantworten und wird bei Google und in KI-Suchen für genau diese Suchen leichter gefunden.' },
+      { q: 'Kann die Website bei der Suche nach Zimmerern helfen?', a: 'Ja. Eine Recruiting-Seite mit echten Einblicken und einer Bewerbung per Handy senkt die Hürde deutlich. Mit Meta Ads erreichen Sie zusätzlich Fachkräfte, die gerade nicht aktiv suchen.' },
+      { q: 'Können Sie mehr Aufträge garantieren?', a: common.noPromise },
+    ],
+  },
+  {
+    slug: 'garten-und-landschaftsbau',
+    name: 'Garten- und Landschaftsbau',
+    label: 'GaLaBau',
+    icon: 'galabau',
+    seoTitle: 'Website für Garten- und Landschaftsbau – Webdesign für GaLaBau-Betriebe',
+    description:
+      'Webdesign für Garten- und Landschaftsbau: Websites für Gartengestaltung, Pflasterarbeiten, Teichbau und Pflege, die mit Bildern verkaufen und passende Anfragen bringen. Stuttgart & deutschlandweit.',
+    h1: 'Websites für <em>Garten- und Landschaftsbauer</em>, die Lust auf den Garten machen.',
+    lead: 'Für GaLaBau-Betriebe, die mehr Gestaltungsprojekte statt reiner Pflegeaufträge wollen und Mitarbeiter für die Saison suchen.',
+    tldr:
+      'Ben Ulmer Webdesign entwickelt Websites für Betriebe im Garten- und Landschaftsbau. Im Fokus stehen Vorher-nachher-Projekte, eigene Seiten für Gartengestaltung, Pflaster- und Natursteinarbeiten, Teich, Zaun und Pflege, eine Anfragestrecke mit Grundstücksgröße, Wünschen und Fotos sowie ein Recruiting-Bereich für Landschaftsgärtner und Azubis.',
+    problems: [
+      'Viele Anfragen für Heckenschnitt, wenige für Neugestaltung',
+      'Gartenbilder ohne Vorher-nachher wirken beliebig',
+      'Kunden haben keine Vorstellung vom Budget und Ablauf',
+      'Anfragen ohne Fläche, Fotos oder Wunschzeitraum',
+      'In der Saison fehlen Mitarbeiter',
+    ],
+    solutions: [
+      'Vorher-nachher-Projekte, die Lust auf Veränderung machen',
+      'Eigene Seiten für Gestaltung, Pflaster, Naturstein, Teich und Pflege',
+      'Klarer Ablauf von der Planung bis zur Fertigstellung',
+      'Anfragestrecke mit Grundstück, Wünschen und Foto-Upload',
+      'Recruiting-Seite für Landschaftsgärtner und Azubis',
+    ],
+    blocks: [
+      { t: 'Vorher-nachher, das verkauft', d: 'Nichts überzeugt im GaLaBau so wie die Verwandlung eines Gartens. Gegenüberstellungen zeigen, was möglich ist, und wecken den Wunsch nach dem eigenen Projekt.' },
+      { t: 'Gestaltung statt nur Pflege', d: 'Eigene Seiten für Neugestaltung, Terrassen, Wege und Wasser sprechen Kunden an, die investieren wollen, und lenken Anfragen in die richtige Richtung.' },
+      { t: 'Ablauf, der Sicherheit gibt', d: 'Beratung, Planung, Umsetzung, Pflege: Ein klarer Ablauf nimmt Kunden die Unsicherheit vor dem ersten großen Gartenprojekt.' },
+      { t: 'Vorqualifizierte Anfragen', d: 'Grundstücksgröße, Wünsche, Zeitraum und Fotos: So sehen Sie schon vor dem Termin, ob das Projekt passt.' },
+      { t: 'Gewerbe und Hausverwaltungen', d: 'Ein eigener Bereich für Pflegeverträge mit Gewerbe und Wohnanlagen: planbare Aufträge über das ganze Jahr.' },
+      { t: 'Recruiting für die Saison', d: 'Team, Fahrzeuge, Projekte, Arbeitszeiten: echte Einblicke und eine Bewerbung per Handy, auch für Quereinsteiger.' },
+    ],
+    questions: [
+      { q: 'Was kostet ungefähr eine neue Terrasse?', need: 'Faktoren, die den Aufwand bestimmen, und ein einfacher Weg zur Einschätzung' },
+      { q: 'Gartenbauer für Neugestaltung in der Nähe?', need: 'Einzugsgebiet, Referenzen, direkte Anfrage' },
+      { q: 'Pflaster oder Naturstein für die Einfahrt?', need: 'Ehrlicher Vergleich und Beratung' },
+      { q: 'Wer übernimmt die Gartenpflege für unsere Wohnanlage?', need: 'Bereich für Pflegeverträge mit Ansprechpartner' },
+    ],
+    leistungen: ['Gartengestaltung', 'Terrassen & Wege', 'Pflasterarbeiten', 'Naturstein & Mauern', 'Teich & Wasser', 'Gartenpflege'],
+    faqs: [
+      { q: 'Wie bekomme ich mehr Gestaltungsprojekte statt Pflegeaufträge?', a: 'Indem Gestaltungsprojekte auf der Website im Mittelpunkt stehen: eigene Seiten, Vorher-nachher-Bilder und ein klarer Weg zur Anfrage. Pflege bleibt sichtbar, steht aber nicht mehr an erster Stelle.' },
+      { q: 'Können Kunden Fotos vom Garten mitschicken?', a: 'Ja. Das Anfrageformular erlaubt Foto-Uploads. So können Sie Aufwand und Ausgangslage schon vor dem Termin einschätzen.' },
+      { q: 'Hilft die Website auch bei Gewerbekunden?', a: 'Ja. Ein eigener Bereich für Pflegeverträge spricht Hausverwaltungen und Unternehmen sachlich an, mit Leistungsumfang, Referenzen und Ansprechpartner.' },
+      { q: 'Können Sie mehr Anfragen garantieren?', a: common.noPromise },
+    ],
+  },
+  {
+    slug: 'metallbau',
+    name: 'Metallbauer',
+    label: 'Metallbau & Schlosserei',
+    icon: 'metall',
+    seoTitle: 'Website für Metallbauer – Webdesign für Metallbau & Schlosserei',
+    description:
+      'Webdesign für Metallbauer und Schlossereien: Websites für Treppen, Geländer, Balkone, Tore und Stahlbau, die Privat- und Gewerbekunden überzeugen. Stuttgart & deutschlandweit.',
+    h1: 'Websites für <em>Metallbauer</em>, die Maßarbeit zeigen.',
+    lead: 'Für Metallbau- und Schlossereibetriebe, die mehr Projekte wie Treppen, Balkone und Tore gewinnen und Privat- und Gewerbekunden getrennt ansprechen wollen.',
+    tldr:
+      'Ben Ulmer Webdesign entwickelt Websites für Metallbauer und Schlossereien. Schwerpunkte sind eigene Seiten für Treppen, Geländer, Balkone, Tore und Stahlbau, Referenzen mit Detailbildern, getrennte Bereiche für Privat- und Gewerbekunden, eine Anfragestrecke mit Maßen und Fotos sowie ein Recruiting-Bereich für Metallbauer und Azubis.',
+    problems: [
+      'Kunden wissen nicht, dass Sie Maßanfertigungen bauen',
+      'Privat- und Gewerbekunden werden gleich angesprochen',
+      'Anfragen ohne Maße, Fotos oder Material',
+      'Referenzen zeigen kaum die handwerkliche Qualität',
+      'Metallbauer und Azubis sind schwer zu finden',
+    ],
+    solutions: [
+      'Eigene Seiten für Treppen, Geländer, Balkone, Tore und Stahlbau',
+      'Referenzen mit Detailbildern zu Schweißnaht, Oberfläche und Montage',
+      'Getrennte Bereiche für Privatkunden und Gewerbe',
+      'Anfragestrecke mit Maßen, Material, Fotos und Zeitraum',
+      'Recruiting-Seite für Werkstatt und Montage',
+    ],
+    blocks: [
+      { t: 'Maßarbeit sichtbar machen', d: 'Detailaufnahmen von Verbindungen, Oberflächen und Montage zeigen, was Industrieware nicht kann. So verstehen Kunden, warum sich Maßanfertigung lohnt.' },
+      { t: 'Privat und Gewerbe getrennt', d: 'Privatkunden wollen Design und Beratung, Gewerbekunden Kapazität, Normen und Termintreue. Zwei klare Wege sprechen beide richtig an.' },
+      { t: 'Seiten für jedes Produkt', d: 'Treppe, Geländer, Balkon, Tor, Vordach: Eigene Seiten beantworten die typischen Fragen und werden für genau diese Suchen gefunden.' },
+      { t: 'Vorqualifizierte Anfragen', d: 'Produkt, ungefähre Maße, Material, Fotos und Zeitraum: Sie sehen sofort, worum es geht, und können gezielt nachfragen.' },
+      { t: 'Nachweise für Auftraggeber', d: 'Zertifizierungen, Schweißnachweise, Maschinenpark und Referenzen: sachlich aufbereitet für Bauträger, Architekten und Industrie.' },
+      { t: 'Recruiting für die Werkstatt', d: 'Werkstatt, Maschinen, Projekte, Team: echte Einblicke für Metallbauer, Konstruktionsmechaniker und Azubis.' },
+    ],
+    questions: [
+      { q: 'Edelstahl oder verzinkter Stahl für das Geländer?', need: 'Ehrlicher Vergleich und Beratung' },
+      { q: 'Metallbauer für Außentreppe in der Nähe?', need: 'Einzugsgebiet, Referenzen, direkte Anfrage' },
+      { q: 'Kann man einen Balkon nachträglich anbauen?', need: 'Voraussetzungen, Ablauf, Beispiele' },
+      { q: 'Schlosserei für Stahlbau im Gewerbe?', need: 'Gewerbebereich, Kapazitäten, Nachweise' },
+    ],
+    leistungen: ['Treppen', 'Geländer', 'Balkone', 'Tore & Zäune', 'Vordächer', 'Stahlbau'],
+    faqs: [
+      { q: 'Wie zeige ich die Qualität meiner Arbeit online?', a: 'Mit großen Detailbildern, kurzen Projektbeschreibungen und Kundenstimmen. Wer Verbindungen, Oberflächen und Montage sieht, versteht den Unterschied zu Standardware.' },
+      { q: 'Brauche ich getrennte Bereiche für Privat und Gewerbe?', a: 'Wenn Sie beide bedienen, ja. Privatkunden suchen Gestaltung und Beratung, Gewerbekunden Nachweise, Kapazität und Verlässlichkeit.' },
+      { q: 'Können Kunden Maße und Fotos mitschicken?', a: 'Ja. Das Anfrageformular fragt Produkt, ungefähre Maße und Material ab und erlaubt Foto-Uploads.' },
+      { q: 'Können Sie mehr Aufträge garantieren?', a: common.noPromise },
     ],
   },
 ];

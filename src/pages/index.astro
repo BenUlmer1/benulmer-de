@@ -23,6 +23,7 @@ const faqs = [
   { q: 'Wie lange dauert ein Website-Projekt?', a: 'In der Regel nur wenige Wochen vom Kick-off bis zum Livegang. Schnelle Umsetzung ist fester Teil unseres Ansatzes: Strategie, Texte, Design und Technik kommen aus einer Hand, deshalb entfallen lange Abstimmungsschleifen. Den konkreten Zeitplan erhalten Sie mit dem Angebot.' },
   { q: 'Wird die Website auch bei Google und in KI-Suchen wie ChatGPT gefunden?', a: 'Jede Website wird von uns technisch für Suchmaschinen (SEO) und für KI-Suchsysteme wie ChatGPT, Perplexity und Google AI Overviews (GEO) aufgebaut: strukturierte Daten nach Schema.org, schnelle Ladezeiten, klare Antworten auf echte Kundenfragen, eine llms.txt-Datei und saubere lokale Signale. Das schafft die Voraussetzungen, gefunden und genannt zu werden. Platzierungen selbst kann niemand seriös zusagen.' },
 ];
+const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', dachdecker: 'Dach', maler: 'Maler', schreiner: 'Schreiner', bau: 'Bau', fliesenleger: 'Fliesen', zimmerei: 'Zimmerei', 'garten-und-landschaftsbau': 'GaLaBau', metallbau: 'Metallbau' };
 ---
 <Base
   title="Ben Ulmer Webdesign – Verkaufspsychologische Websites für Handwerk & Mittelstand"
@@ -58,7 +59,7 @@ const faqs = [
         </ul>
         <p class="hbar__trades">
           <span class="hbar__l">Spezialisiert auf</span>
-          {gewerke.map((g) => <a href={`/webdesign-handwerker/${g.slug}/`}>{g.name}</a>)}
+          {gewerke.map((g) => <a href={`/webdesign-handwerker/${g.slug}/`} title={`Webdesign für ${g.name}`}>{shortName[g.slug] ?? g.name}</a>)}
         </p>
       </div>
     </div>
@@ -327,7 +328,7 @@ const faqs = [
   .hbar__trades { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 0; padding-top: 1.4rem; border-top: 1px solid var(--line); font-size: .95rem; }
   .hbar__l { font-size: .7rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-right: 1.5rem; }
   .hbar__trades a { color: var(--ink-2); text-decoration: none; font-weight: 520; transition: color .2s; }
-  .hbar__trades a + a::before { content: '/'; color: #b8c1d4; margin-inline: .85rem; }
+  .hbar__trades a + a::before { content: '/'; color: #b8c1d4; margin-inline: .75rem; }
   .hbar__trades a:hover { color: var(--accent); }
 
   .chip { position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: .5rem; font-size: .78rem; font-weight: 600; padding: .5rem .85rem; border-radius: 99px; background: rgba(255,255,255,.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid var(--line); box-shadow: var(--shadow); white-space: nowrap; animation: float 7s ease-in-out infinite; }
@@ -377,6 +378,14 @@ const faqs = [
   .trade__d { color: var(--muted); font-size: var(--step--1); padding-right: 1.5rem; }
   .trade__a { position: absolute; right: 1.2rem; top: 50%; translate: 0 -50%; color: var(--accent); font-weight: 600; transition: transform .2s; }
   .trade:hover .trade__a { transform: translateX(4px); }
+  @media (min-width: 1180px) {
+    .trades2 { grid-template-columns: repeat(5, 1fr); }
+    .trade { grid-template-columns: 1fr; align-content: start; gap: .5rem; padding: 1.4rem 1.3rem 1.5rem; }
+    .trade :global(.ti) { grid-row: auto; margin-bottom: .4rem; }
+    .trade__t { font-size: var(--step-0); }
+    .trade__d { padding-right: 0; }
+    .trade__a { top: 1.5rem; translate: none; }
+  }
   .rg__c h3 { font-size: var(--step-1); }
   .rg__m { font-size: var(--step--1); color: var(--accent); font-weight: 600; }
 

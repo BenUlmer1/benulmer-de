@@ -1,6 +1,6 @@
 ---
 // Linien-Icons pro Gewerk. Akzent-Elemente (.ac) bewegen sich dezent.
-interface Props { icon: 'shk' | 'elektro' | 'dach' | 'maler' | 'schreiner' | 'bau'; size?: number }
+interface Props { icon: 'shk' | 'elektro' | 'dach' | 'maler' | 'schreiner' | 'bau' | 'fliesen' | 'zimmerei' | 'galabau' | 'metall'; size?: number }
 const { icon, size = 56 } = Astro.props;
 ---
 <svg class={`ti ti--${icon}`} width={size} height={size} viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -35,6 +35,27 @@ const { icon, size = 56 } = Astro.props;
     <path class="ac ac--hook" d="M40 18v14m-3 0h6" stroke="var(--accent)" />
     <rect x="28" y="40" width="22" height="14" /><path d="M28 47h22M39 40v7" />
   </>)}
+  {icon === 'fliesen' && (<>
+    <rect x="10" y="10" width="44" height="44" rx="3" />
+    <path d="M32 10v44M10 32h44" />
+    <rect class="ac ac--tile" x="35" y="35" width="16" height="16" rx="1.5" stroke="var(--accent)" fill="var(--accent-soft)" />
+  </>)}
+  {icon === 'zimmerei' && (<>
+    <path d="M8 34 32 14l24 20" /><path d="M16 28v24M48 28v24" />
+    <path d="M16 40h32M22 40l10-10 10 10" />
+    <path class="ac ac--saw" d="M26 8h12" stroke="var(--accent)" />
+  </>)}
+  {icon === 'galabau' && (<>
+    <path d="M8 54h48" />
+    <path d="M22 54V36" /><circle cx="22" cy="28" r="10" />
+    <path d="M38 54v-8h14v8" /><path d="M38 50h14" />
+    <path class="ac ac--sway" d="M46 46c0-8 4-12 8-14-1 6-3 10-8 14z" stroke="var(--accent)" fill="var(--accent-soft)" />
+  </>)}
+  {icon === 'metall' && (<>
+    <path d="M10 54h44" /><path d="M14 54V24M50 54V24M10 24h44" />
+    <path d="M22 24v30M32 24v30M42 24v30" />
+    <path class="ac ac--flash" d="M28 14l4-6 4 6M32 8v8" stroke="var(--accent)" />
+  </>)}
 </svg>
 
 <style>
@@ -45,6 +66,8 @@ const { icon, size = 56 } = Astro.props;
   .ac--sun { animation: sun 6s linear infinite; stroke-dasharray: 3 2.3; }
   .ac--drip { animation: drip 2.6s ease-in infinite; }
   .ac--saw { animation: saw 1.8s ease-in-out infinite alternate; }
+  .ac--tile { animation: tile 3.6s ease-in-out infinite; }
+  .ac--sway { transform-origin: bottom left; animation: sway 3.2s ease-in-out infinite; }
   .ac--hook { transform-origin: top; animation: hook 3.4s ease-in-out infinite; }
   @keyframes rise { 0%,100% { transform: translateY(2px); opacity: .5 } 50% { transform: translateY(-3px); opacity: 1 } }
   @keyframes flash { 0%,70%,100% { opacity: 1 } 76% { opacity: .35 } 82% { opacity: 1 } 88% { opacity: .5 } }
@@ -52,4 +75,6 @@ const { icon, size = 56 } = Astro.props;
   @keyframes drip { 0% { transform: translateY(0) scaleY(.4); opacity: 0 } 30% { opacity: 1 } 100% { transform: translateY(8px) scaleY(1); opacity: 0 } }
   @keyframes saw { from { transform: translateX(-2px) } to { transform: translateX(3px) } }
   @keyframes hook { 0%,100% { transform: scaleY(1) } 50% { transform: scaleY(.6) } }
+  @keyframes tile { 0%,100% { opacity: 1 } 50% { opacity: .45 } }
+  @keyframes sway { 0%,100% { transform: rotate(-4deg) } 50% { transform: rotate(4deg) } }
 </style>
