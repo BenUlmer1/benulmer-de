@@ -32,7 +32,6 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
 >
   <!-- HERO -->
   <section class="hero grain">
-    <div class="hero__glow" aria-hidden="true"></div>
     <div class="wrap hero__grid">
       <div class="hero__copy">
         <p class="eyebrow">Webdesign &amp; Consulting · Region Stuttgart · deutschlandweit</p>
@@ -45,9 +44,6 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
       </div>
       <div class="hero__visual">
         <SiteMock trade="Ihr Handwerksbetrieb" items={['Wärmepumpe', 'Badsanierung', 'Heizungstausch', 'Kundendienst']} />
-        <span class="chip chip--1" aria-hidden="true"><i>✓</i> Schema.org-Daten</span>
-        <span class="chip chip--2" aria-hidden="true"><i>✓</i> Für KI-Antworten strukturiert</span>
-        <span class="chip chip--3" aria-hidden="true"><i>✓</i> Schnelle Ladezeit</span>
       </div>
     </div>
     <div class="wrap">
@@ -100,7 +96,7 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
     <div class="wrap">
       <div class="head" data-reveal>
         <p class="eyebrow">Der Unterschied</p>
-        <h2>Wir bauen keine Websites. Wir bauen <em class="s">Anfrage-Systeme</em>.</h2>
+        <h2>Nicht einfach eine Website, sondern ein <em class="s">System für Anfragen</em>.</h2>
         <p class="lead">Der Unterschied zu einer klassischen Webagentur liegt in der Reihenfolge: Zuerst verstehen wir, was Ihre Kunden zur Entscheidung bringt. Erst dann wird gestaltet.</p>
       </div>
       <div class="vs" data-reveal>
@@ -129,7 +125,7 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
         <div class="head head--split" data-reveal>
           <div class="stack">
             <p class="eyebrow">Verkaufspsychologie, systematisch</p>
-            <h3 class="h-lg">Drei Schritte vom Besucher zur Anfrage.</h3>
+            <h3 class="h-lg">Der Weg vom Besucher zur Anfrage.</h3>
           </div>
           <p class="lead">Jede Anfrage durchläuft denselben Weg. Wir planen für jeden Schritt die passenden Inhalte, damit Ihre Website wie Ihr bester Verkäufer arbeitet, rund um die Uhr. <a href="/leistungen/verkaufspsychologische-website/" class="textlink">Mehr dazu →</a></p>
         </div>
@@ -323,7 +319,7 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
   .hbar__facts li { display: grid; gap: .35rem; padding: 1.6rem 0; }
   .hbar__facts li + li { border-top: 1px solid var(--line); }
   @media (min-width: 860px) { .hbar__facts li { padding: 1.9rem 2.5rem 1.9rem 0; } .hbar__facts li + li { border-top: 0; padding-left: 2.5rem; border-left: 1px solid var(--line); } }
-  .hbar__n { font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: var(--accent); line-height: 1; margin-bottom: .5rem; }
+  .hbar__n { font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: var(--muted); line-height: 1; margin-bottom: .5rem; }
   .hbar__facts strong { font-size: var(--step-1); font-weight: 620; letter-spacing: -0.025em; line-height: 1.2; }
   .hbar__facts small { color: var(--muted); font-size: .92rem; line-height: 1.55; max-width: 32ch; }
   .hbar__trades { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 0; padding-top: 1.4rem; border-top: 1px solid var(--line); font-size: .95rem; }
@@ -351,7 +347,7 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
   @media (min-width: 1000px) { .hero__grid { grid-template-columns: 1.15fr 1fr; } }
   .hero__copy { display: grid; gap: 1.6rem; }
   .hero h1 { font-size: clamp(2.6rem, 1.8rem + 3.6vw, 4.9rem); }
-  .hero h1 em { color: var(--accent); }
+  .hero h1 em { color: inherit; }
 
 
 
@@ -365,7 +361,7 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
   .steps { list-style: none; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
   .steps li { display: grid; grid-template-columns: 4rem 1fr; gap: 0.25rem 1.5rem; padding: 1.75rem 0; border-bottom: 1px solid var(--line); }
   @media (min-width: 900px) { .steps li { grid-template-columns: 6rem 22rem 1fr; align-items: baseline; } }
-  .steps__n { font-family: var(--serif); font-style: italic; font-size: 2rem; color: var(--accent); line-height: 1; }
+  .steps__n { font-family: var(--serif); font-style: italic; font-size: 2rem; color: var(--muted); line-height: 1; }
   .steps p { color: var(--muted); grid-column: 2 / -1; }
   @media (min-width: 900px) { .steps p { grid-column: auto; } }
 

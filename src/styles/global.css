@@ -51,8 +51,8 @@
   --wrap: 1200px;
   --gutter: clamp(1.15rem, 0.6rem + 2.5vw, 2.5rem);
   --section: clamp(4.5rem, 3rem + 6vw, 8.5rem);
-  --shadow: 0 1px 2px rgba(11, 22, 48, 0.05), 0 18px 40px -18px rgba(11, 22, 48, 0.22);
-  --shadow-lg: 0 2px 4px rgba(11, 22, 48, 0.04), 0 40px 80px -30px rgba(11, 22, 48, 0.35);
+  --shadow: 0 1px 2px rgba(11, 22, 48, 0.04), 0 8px 24px -16px rgba(11, 22, 48, 0.16);
+  --shadow-lg: 0 1px 3px rgba(11, 22, 48, 0.05), 0 20px 40px -24px rgba(11, 22, 48, 0.2);
 }
 
 /* ───────── Reset ───────── */
@@ -90,9 +90,9 @@ em.s, .serif { font-family: var(--serif); font-style: italic; font-weight: 400; 
   display: inline-flex; align-items: center; gap: 0.6rem;
   font-size: var(--step--1); font-weight: 560; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
 }
-.eyebrow::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.eyebrow::before { content: ''; width: 18px; height: 1.5px; background: currentColor; opacity: .6; }
 .dark .eyebrow { color: #9fb0d6; }
-.eyebrow { color: var(--accent); }
+.eyebrow { color: var(--muted); }
 .dark .eyebrow::before { box-shadow: none; }
 
 /* ───────── Layout ───────── */
@@ -123,8 +123,8 @@ em.s, .serif { font-family: var(--serif); font-style: italic; font-weight: 400; 
 .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.35); }
 .btn .arrow { transition: transform 0.2s ease; }
 .btn:hover .arrow { transform: translateX(3px); }
-.btn--accent { --bg: var(--accent); --fg: var(--on-accent); background-image: linear-gradient(135deg, var(--accent), #2f49c2); box-shadow: 0 10px 24px -12px rgba(59, 91, 219, 0.7), inset 0 1px 0 rgba(255,255,255,.18); }
-.btn--accent:hover { box-shadow: 0 16px 32px -12px rgba(59, 91, 219, 0.75), inset 0 1px 0 rgba(255,255,255,.2); }
+.btn--accent { --bg: var(--accent); --fg: var(--on-accent); box-shadow: none; }
+.btn--accent:hover { --bg: #2f49c2; }
 .btn--ghost { --bg: transparent; --fg: var(--ink); border-color: var(--line); }
 .dark .btn--ghost { --fg: var(--paper); border-color: var(--line-dark); }
 .dark .btn:not(.btn--accent):not(.btn--ghost) { --bg: var(--paper); --fg: var(--ink); }
@@ -139,7 +139,7 @@ em.s, .serif { font-family: var(--serif); font-style: italic; font-weight: 400; 
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 a.card { text-decoration: none; }
-a.card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: #c3cde3; }
+a.card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: #c3cde3; }
 .card .num { font-family: var(--serif); font-style: italic; font-size: 1.6rem; color: var(--accent); line-height: 1; }
 .card p { color: var(--muted); }
 .card .more { margin-top: auto; padding-top: 0.5rem; font-weight: 560; display: inline-flex; gap: 0.4rem; }
@@ -245,13 +245,15 @@ td:first-child { font-weight: 560; }
 .js [data-reveal].in { opacity: 1; transform: none; }
 
 /* ───────── Premium-Details ───────── */
-.dark em.s, .dark .num, .dark .serif { color: var(--accent-2); }
+.dark em.s, .dark .serif { color: inherit; } .dark .num { color: #9fb0d6; }
 .dark .textlink:hover, .dark a.card:hover { color: inherit; }
 .dark .checks li::before { box-shadow: none; }
-h1 em.s, h2 em.s { color: var(--accent); }
-.dark h1 em.s, .dark h2 em.s { color: var(--accent-2); }
+h1 em.s, h2 em.s { color: inherit; }
+.dark h1 em.s, .dark h2 em.s { color: inherit; }
 .grad-text { background: linear-gradient(100deg, var(--ink) 20%, var(--accent) 110%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .kicker-line { display: block; width: 56px; height: 2px; background: linear-gradient(90deg, var(--accent), transparent); }
 .grain { position: relative; }
-.grain::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .5; background-image: radial-gradient(rgba(11,22,48,.07) 1px, transparent 1px); background-size: 22px 22px; mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%); }
+.grain::before { content: none; }
 .grain > * { position: relative; }
+
+.card .num { color: var(--muted); }
