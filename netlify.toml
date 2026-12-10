@@ -34,3 +34,10 @@
   from = "/ueber-mich/*"
   to = "/ueber-uns/"
   status = 301
+
+# Alte Netlify-Adresse dauerhaft auf die eigene Domain umleiten (kein Duplicate Content)
+[[redirects]]
+  from = "https://benulmer-de.netlify.app/*"
+  to = "https://benulmer-webdesign.de/:splat"
+  status = 301
+  force = true
