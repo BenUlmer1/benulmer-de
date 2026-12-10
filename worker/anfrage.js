@@ -1,6 +1,6 @@
-// Cloudflare Pages Function: nimmt das Kontaktformular entgegen und speichert es in D1 (Binding "DB").
+// Nimmt das Kontaktformular entgegen und speichert es in D1 (Binding "DB").
 // Danach Weiterleitung auf /danke/. Spam-Schutz: Honeypot-Feld "firma_url".
-export async function onRequestPost({ request, env }) {
+export async function handleAnfrage(request, env) {
   const fd = await request.formData();
   if ((fd.get('firma_url') || '').toString().trim()) return Response.redirect(new URL('/danke/', request.url), 303);
   const data = {};
