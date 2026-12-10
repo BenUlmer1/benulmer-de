@@ -30,7 +30,7 @@ const choice = (name: string, opts: string[], required = true) => opts.map((o, i
         </div>
       </div>
 
-      <form class="kt__form" name="projektanfrage" method="POST" action="/danke/" data-netlify="true" netlify-honeypot="firma_url" id="lead-form">
+      <form class="kt__form" name="projektanfrage" method="POST" action="/api/anfrage" id="lead-form">
         <input type="hidden" name="form-name" value="projektanfrage" />
         <input type="hidden" name="quelle" value="" />
         <input type="hidden" name="kanal" value="" />
