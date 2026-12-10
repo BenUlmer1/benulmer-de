@@ -5,7 +5,7 @@
 // ─────────────────────────────────────────────────────────────
 
 export const site = {
-  url: 'https://www.benulmer.de',
+  url: 'https://www.benulmer-webdesign.de',
   brand: 'Ben Ulmer Webdesign & Consulting',
   brandShort: 'Ben Ulmer',
   person: 'Ben Ulmer',
@@ -15,7 +15,7 @@ export const site = {
     'Ben Ulmer Webdesign & Consulting entwickelt verkaufspsychologische Websites für Handwerksbetriebe und mittelständische Unternehmen (5–100 Mitarbeiter), mit Fokus auf passende Anfragen statt hübscher Visitenkarten. Strategie, Texte, Design, SEO und GEO aus einer Hand. Sitz in der Region Stuttgart, Projekte in ganz Deutschland.',
 
   // Kontakt – TODO: echte Daten eintragen
-  email: 'kontakt@benulmer.de',
+  email: 'kontakt@benulmer-webdesign.de',
   phone: '+49 000 0000000', // TODO
   phoneDisplay: '+49 000 000 00 00', // TODO
   whatsapp: '', // optional, z. B. 'https://wa.me/49...'
@@ -43,7 +43,7 @@ export const site = {
   lastUpdated: '2026-12-09',
 
   // Besucher-Statistik (Plausible, ohne Cookies). Leer lassen = kein Tracking.
-  // Nach Anlegen der Seite bei plausible.io hier 'benulmer.de' eintragen.
+  // Nach Anlegen der Seite bei plausible.io hier 'benulmer-webdesign.de' eintragen.
   plausibleDomain: '',
 };
 

@@ -1,4 +1,4 @@
-# benulmer.de – Website-Quellcode
+# benulmer-webdesign.de – Website-Quellcode
 
 Statische Website mit [Astro](https://astro.build). Kein Server, kein WordPress, extrem schnell.
 
@@ -28,7 +28,7 @@ Vor dem Livegang: alle `TODO` suchen und ersetzen (`grep -rn TODO src`).
 ## Deployment (Netlify)
 1. Ordner in ein GitHub-Repo legen → bei Netlify „Add new site → Import from Git“.
 2. Build-Befehl `npm run build`, Publish-Ordner `dist` (steht schon in `netlify.toml`).
-3. Domain `benulmer.de` + `www.benulmer.de` verbinden. Das Formular „projektanfrage“ erscheint automatisch unter Netlify → Forms; dort E-Mail-Benachrichtigung einrichten.
+3. Domain `benulmer-webdesign.de` + `www.benulmer-webdesign.de` verbinden. Das Formular „projektanfrage“ erscheint automatisch unter Netlify → Forms; dort E-Mail-Benachrichtigung einrichten.
 
 ## Gewerke-Seiten
 
