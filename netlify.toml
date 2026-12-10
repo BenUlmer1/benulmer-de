@@ -41,3 +41,8 @@
   to = "https://benulmer-webdesign.de/:splat"
   status = 301
   force = true
+
+[[redirects]]
+  from = "/referenzen/konzeptstudie-shk/"
+  to = "/referenzen/"
+  status = 301
