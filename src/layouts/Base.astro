@@ -38,6 +38,7 @@ const graph = {
     ...schema,
   ],
 };
+import ConsentBanner from '../components/ConsentBanner.astro';
 ---
 <!doctype html>
 <html lang="de">
@@ -89,6 +90,7 @@ const graph = {
     <slot />
   </main>
   <Footer />
+  <ConsentBanner />
   <script>
     // Sanftes Einblenden beim Scrollen (progressive enhancement, ohne Bibliothek)
     const els = document.querySelectorAll('[data-reveal]');

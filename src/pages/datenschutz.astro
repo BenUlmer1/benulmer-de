@@ -2,8 +2,12 @@
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
 // Passend zum tatsächlichen technischen Aufbau (Stand 10.12.2026):
-// Netlify Hosting + Netlify Forms, lokale Schriften, keine Cookies, keine Drittanbieter-Einbindungen,
-// keine Speicherung im Browser (kein localStorage/sessionStorage), kein Analyse-Tool.
+// Netlify Hosting + Netlify Forms, lokale Schriften, keine Drittanbieter-Einbindungen, kein Analyse-Tool.
+// Herkunftsmessung NUR mit Einwilligung (ConsentBanner, sessionStorage), Entscheidung in localStorage.
+// Anfragen werden ins Webdesign Cockpit (Claude-Artifact, Anthropic) übernommen.
+// TODO: Sobald ein Auftragsverarbeitungsvertrag mit Anthropic besteht (nur bei Claude Team/Enterprise
+// bzw. Commercial Terms), `anthropicAvv = true` setzen.
+const anthropicAvv = false;
 // Bei JEDER technischen Änderung (Analyse-Tool, Karten, Videos, Chat, Buchungstool, E-Mail-Anbieter) hier anpassen.
 ---
 <Base title="Datenschutzerklärung" description="Datenschutzerklärung von Ben Ulmer Webdesign & Consulting: welche Daten beim Besuch dieser Website und bei einer Anfrage verarbeitet werden." crumbs={[{ name: 'Datenschutz', path: '/datenschutz/' }]}>
@@ -18,11 +22,11 @@ import { site } from '../data/site';
 
       <h2>2. Das Wichtigste in Kürze</h2>
       <ul>
-        <li>Diese Website setzt <strong>keine Cookies</strong> und speichert nichts in Ihrem Browser.</li>
         <li>Es gibt <strong>kein Tracking</strong> und keine Werbe- oder Analyse-Tools von Drittanbietern.</li>
+        <li>Nur wenn Sie im Banner einwilligen, merkt sich Ihr Browser für die Dauer Ihres Besuchs, <strong>wie Sie zu uns gefunden haben</strong> (siehe Abschnitt 4). Ohne Einwilligung wird dafür nichts gespeichert.</li>
         <li>Schriftarten werden <strong>lokal</strong> von unserem Server geladen, es besteht keine Verbindung zu Google Fonts.</li>
         <li>Es werden keine Inhalte wie YouTube-Videos, Google Maps oder Social-Media-Plugins eingebunden.</li>
-        <li>Personenbezogene Daten erhalten wir nur, wenn Sie uns selbst kontaktieren, etwa über das Anfrageformular.</li>
+        <li>Personenbezogene Daten wie Name oder E-Mail erhalten wir nur, wenn Sie uns selbst kontaktieren, etwa über das Anfrageformular.</li>
       </ul>
 
       <h2>3. Hosting und Server-Logfiles</h2>
@@ -31,19 +35,30 @@ import { site } from '../data/site';
       <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse liegt in einer sicheren, fehlerfreien und schnellen Bereitstellung unserer Website sowie in deren Verbesserung.</p>
       <p>Mit Netlify besteht ein Vertrag über Auftragsverarbeitung nach Art. 28 DSGVO. Netlify, Inc. ist nach dem EU-U.S. Data Privacy Framework zertifiziert. Für die Übermittlung in die USA liegt damit ein Angemessenheitsbeschluss der EU-Kommission vor (Art. 45 DSGVO). Ergänzend setzt Netlify die Standardvertragsklauseln der EU-Kommission ein (Art. 46 Abs. 2 lit. c DSGVO).</p>
 
-      <h2>4. Anfrageformular</h2>
-      <p>Wenn Sie uns über das Anfrageformular kontaktieren, verarbeiten wir die Angaben, die Sie dort machen: Name, Unternehmen, E-Mail-Adresse, optional Telefonnummer und Website, Ihre Antworten zu Vorhaben, Unternehmensgröße, Zielen, Branche, Budget und Zeitraum sowie Ihre Nachricht. Freiwillig können Sie angeben, wie Sie auf uns aufmerksam geworden sind. Zusätzlich wird die Seite unserer Website übermittelt, von der aus Sie das Formular aufgerufen haben.</p>
+      <h2 id="einwilligung">4. Herkunft Ihres Besuchs (nur mit Einwilligung)</h2>
+      <p>Beim ersten Besuch fragt ein Banner, ob wir uns merken dürfen, wie Sie zu uns gefunden haben. Nur wenn Sie auf „Akzeptieren“ klicken, speichert Ihr Browser im Sitzungsspeicher (sessionStorage) folgende Angaben: die Website, von der Sie gekommen sind (zum Beispiel Google, ChatGPT oder LinkedIn), die Seite, auf der Sie eingestiegen sind, gegebenenfalls Kampagnen-Parameter in der Adresse (UTM-Parameter) sowie den Zeitpunkt. Diese Angaben verlassen Ihren Browser nur, wenn Sie das Anfrageformular absenden; dann werden sie zusammen mit Ihrer Anfrage übermittelt. Der Sitzungsspeicher wird automatisch gelöscht, sobald Sie den Browser bzw. Tab schließen.</p>
+      <p>Zweck ist, zu verstehen, über welche Wege Interessenten zu uns finden, um unsere Website und Sichtbarkeit zu verbessern. Rechtsgrundlage ist Ihre Einwilligung nach § 25 Abs. 1 TDDDG und Art. 6 Abs. 1 lit. a DSGVO. Die Einwilligung ist freiwillig; die Website und das Anfrageformular funktionieren ohne Einschränkung auch ohne sie.</p>
+      <p>Ihre Entscheidung (Einwilligung oder Ablehnung) speichern wir im lokalen Speicher Ihres Browsers (localStorage), damit das Banner nicht bei jedem Aufruf erneut erscheint. Diese Speicherung ist technisch erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG) und enthält nur die Entscheidung und deren Zeitpunkt.</p>
+      <p><strong>Widerruf:</strong> Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen oder ändern, über den Link „Cookie-Einstellungen“ im Footer oder hier: <button type="button" class="ds-btn" data-consent-open>Einstellungen öffnen</button></p>
+
+      <h2>5. Anfrageformular</h2>
+      <p>Wenn Sie uns über das Anfrageformular kontaktieren, verarbeiten wir die Angaben, die Sie dort machen: Name, Unternehmen, E-Mail-Adresse, optional Telefonnummer und Website, Ihre Antworten zu Vorhaben, Unternehmensgröße, Zielen, Branche, Budget und Zeitraum sowie Ihre Nachricht. Freiwillig können Sie angeben, wie Sie auf uns aufmerksam geworden sind. Haben Sie im Banner eingewilligt, werden außerdem die in Abschnitt 4 genannten Herkunftsangaben mit übermittelt; andernfalls nur die Seite unserer Website, von der aus Sie das Formular aufgerufen haben.</p>
       <p>Wir verwenden diese Daten ausschließlich, um Ihre Anfrage zu bearbeiten, mit Ihnen Kontakt aufzunehmen und gegebenenfalls ein Angebot zu erstellen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Durchführung vorvertraglicher Maßnahmen auf Ihre Anfrage). Soweit Ihre Anfrage nicht auf einen Vertrag gerichtet ist, ist Rechtsgrundlage Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt in der Beantwortung Ihrer Anfrage. Die Angabe, wie Sie auf uns aufmerksam geworden sind, nutzen wir, um zu verstehen, welche Wege zu uns führen (Art. 6 Abs. 1 lit. f DSGVO).</p>
       <p>Die Formulardaten werden über den Formulardienst unseres Hosters (Netlify Forms, siehe Abschnitt 3) übermittelt und gespeichert. Zum Schutz vor Spam prüft Netlify eingehende Formulardaten automatisch; dafür setzt Netlify den Spam-Filter Akismet der Automattic Inc., 60 29th Street #343, San Francisco, CA 94110, USA, ein, an den die Formularangaben zur Prüfung übermittelt werden können. Akismet wird von Netlify als Unterauftragsverarbeiter im Rahmen des Auftragsverarbeitungsvertrags eingesetzt. Rechtsgrundlage dafür ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt im Schutz vor missbräuchlichen Einsendungen.</p>
       <p>Wir löschen Ihre Anfrage, sobald sie abschließend bearbeitet ist und kein Vertrag zustande kommt, in der Regel spätestens nach zwölf Monaten. Kommt ein Vertrag zustande, gelten die gesetzlichen Aufbewahrungsfristen (insbesondere nach Handels- und Steuerrecht).</p>
 
-      <h2>5. Kontakt per E-Mail oder Telefon</h2>
-      <p>Wenn Sie uns per E-Mail oder telefonisch kontaktieren, verarbeiten wir Ihre Angaben (zum Beispiel Name, Kontaktdaten und Inhalt Ihres Anliegens), um Ihre Anfrage zu beantworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, sofern Ihre Anfrage mit einem Vertrag zusammenhängt, ansonsten Art. 6 Abs. 1 lit. f DSGVO. Für die Löschung gilt Abschnitt 4 entsprechend.</p>
+      <h2>6. Kontakt per E-Mail oder Telefon</h2>
+      <p>Wenn Sie uns per E-Mail oder telefonisch kontaktieren, verarbeiten wir Ihre Angaben (zum Beispiel Name, Kontaktdaten und Inhalt Ihres Anliegens), um Ihre Anfrage zu beantworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, sofern Ihre Anfrage mit einem Vertrag zusammenhängt, ansonsten Art. 6 Abs. 1 lit. f DSGVO. Für die Löschung gilt Abschnitt 5 entsprechend.</p>
 
-      <h2>6. Empfänger</h2>
+      <h2>7. Interne Bearbeitung von Anfragen</h2>
+      <p>Um Anfragen zu bearbeiten und nachzuverfolgen, übernehmen wir sie aus dem Formulardienst in unser internes Verwaltungs-Tool. Dabei werden die in Abschnitt 5 genannten Angaben einschließlich Ihrer Kontaktdaten und, sofern vorhanden, der Herkunftsangaben verarbeitet. Das Tool läuft auf der Plattform von Anthropic (Anthropic Ireland, Limited, South Bank House, Barrow Street, Dublin 4, Irland, und Anthropic, PBC, 548 Market St, PMB 90375, San Francisco, CA 94104, USA). Dabei können Daten in die USA übermittelt werden. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO bzw. Art. 6 Abs. 1 lit. f DSGVO (unser berechtigtes Interesse an einer geordneten Bearbeitung von Anfragen).</p>
+      {anthropicAvv && <p>Mit Anthropic besteht ein Vertrag über Auftragsverarbeitung nach Art. 28 DSGVO. Die Übermittlung in die USA erfolgt auf Grundlage der Standardvertragsklauseln der EU-Kommission (Art. 46 Abs. 2 lit. c DSGVO).</p>}
+      <p>Für die Löschung gilt Abschnitt 5 entsprechend.</p>
+
+      <h2>8. Empfänger</h2>
       <p>Ihre Daten geben wir nicht an Dritte weiter, außer an die oben genannten Dienstleister, die in unserem Auftrag und nach unseren Weisungen tätig sind, oder wenn wir gesetzlich dazu verpflichtet sind. Wir verkaufen keine Daten und nutzen sie nicht für Werbung.</p>
 
-      <h2>7. Ihre Rechte</h2>
+      <h2>9. Ihre Rechte</h2>
       <p>Sie haben jederzeit das Recht auf:</p>
       <ul>
         <li>Auskunft über die zu Ihrer Person gespeicherten Daten (Art. 15 DSGVO),</li>
@@ -56,16 +71,16 @@ import { site } from '../data/site';
       <p>Für die Ausübung Ihrer Rechte genügt eine formlose Nachricht an die oben genannte E-Mail-Adresse.</p>
       <p>Außerdem haben Sie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren (Art. 77 DSGVO). Für uns zuständig ist der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg, Lautenschlagerstraße 20, 70173 Stuttgart.</p>
 
-      <h2>8. Pflicht zur Bereitstellung</h2>
+      <h2>10. Pflicht zur Bereitstellung</h2>
       <p>Die Nutzung dieser Website ist ohne Angabe personenbezogener Daten möglich. Für eine Anfrage benötigen wir die im Formular als Pflichtfeld markierten Angaben, da wir Ihnen sonst nicht antworten können.</p>
 
-      <h2>9. Keine automatisierte Entscheidungsfindung</h2>
+      <h2>11. Keine automatisierte Entscheidungsfindung</h2>
       <p>Eine automatisierte Entscheidungsfindung einschließlich Profiling nach Art. 22 DSGVO findet nicht statt.</p>
 
-      <h2>10. Verschlüsselung</h2>
+      <h2>12. Verschlüsselung</h2>
       <p>Diese Website nutzt aus Sicherheitsgründen eine TLS-Verschlüsselung (erkennbar an „https://“ und dem Schloss-Symbol im Browser). Daten, die Sie über das Formular senden, können dadurch nicht von Dritten mitgelesen werden.</p>
 
-      <h2>11. Änderungen</h2>
+      <h2>13. Änderungen</h2>
       <p>Wir passen diese Datenschutzerklärung an, wenn sich die Website oder die Rechtslage ändert. Es gilt die jeweils hier veröffentlichte Fassung.</p>
 
       <p class="updated">Stand: 10. Dezember 2026</p>
@@ -75,4 +90,5 @@ import { site } from '../data/site';
 
 <style>
   .prose h2 { font-size: var(--step-1); margin-top: 2.2rem; }
+  .ds-btn { font: inherit; font-weight: 600; padding: .35rem .9rem; border-radius: 999px; border: 1px solid var(--ink); background: transparent; cursor: pointer; }
 </style>

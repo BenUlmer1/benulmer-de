@@ -35,6 +35,8 @@ const choice = (name: string, opts: string[], required = true) => opts.map((o, i
         <input type="hidden" name="quelle" value="" />
         <input type="hidden" name="kanal" value="" />
         <input type="hidden" name="einstiegsseite" value="" />
+        <input type="hidden" name="referrer" value="" />
+        <input type="hidden" name="utm" value="" />
         <p class="hp"><label>Nicht ausfüllen: <input name="firma_url" tabindex="-1" autocomplete="off" /></label></p>
 
         <div class="kt__progress" aria-hidden="true"><span id="bar"></span></div>
@@ -121,13 +123,14 @@ const choice = (name: string, opts: string[], required = true) => opts.map((o, i
           <button type="button" class="btn" id="next" hidden>Weiter <span class="arrow" aria-hidden="true">→</span></button>
           <button type="submit" class="btn btn--accent" id="submit">Anfrage absenden <span class="arrow" aria-hidden="true">→</span></button>
         </div>
-        <p class="kt__safe">Kostenlos &amp; unverbindlich. Ihre Daten werden nicht weitergegeben.</p>
+        <p class="kt__safe">Kostenlos &amp; unverbindlich. Ihre Daten werden nicht verkauft und nicht für Werbung genutzt.</p>
       </form>
     </div>
   </section>
 </Base>
 
 <script>
+  import { readSource } from '../scripts/source';
   // Mehrstufiges Formular: ohne JS sind alle Fragen sichtbar (funktioniert trotzdem).
   const form = document.getElementById('lead-form') as HTMLFormElement;
   const steps = Array.from(form.querySelectorAll<HTMLElement>('[data-step]'));
@@ -162,17 +165,18 @@ const choice = (name: string, opts: string[], required = true) => opts.map((o, i
   }));
   show(0);
 
-  // Herkunft: kommt ausschließlich aus der freiwilligen Angabe im Formular (kein Speichern im Browser).
-  // Zusätzlich die zuletzt besuchte Seite dieser Website (vom Browser als Referrer mitgesendet).
+  // Herkunft: mit Einwilligung aus dem Sitzungsspeicher (automatisch), sonst aus der freiwilligen Angabe im Formular.
   const KANAL: Record<string, string> = { 'Google-Suche': 'Suche', 'ChatGPT oder andere KI': 'KI', 'Google Maps': 'Suche', 'Empfehlung': 'Empfehlung', 'LinkedIn / Social Media': 'Social', 'Anderes': 'Sonstiges' };
   const set = (n: string, v: string) => { const el = form.querySelector<HTMLInputElement>(`input[name="${n}"]`); if (el) el.value = v; };
-  try { const r = new URL(document.referrer); if (r.hostname === location.hostname) set('einstiegsseite', r.pathname); } catch { /* kein Referrer */ }
   form.addEventListener('submit', () => {
+    const src = readSource();
     const a = (form.querySelector('input[name="aufmerksam"]:checked') as HTMLInputElement)?.value || '';
-    set('quelle', a || 'Keine Angabe');
-    set('kanal', KANAL[a] || 'Keine Angabe');
+    if (src && src.quelle !== 'Direkt' && src.quelle !== 'Intern') { set('quelle', src.quelle); set('kanal', src.kanal); }
+    else { set('quelle', a || (src ? src.quelle : 'Keine Angabe')); set('kanal', KANAL[a] || (src ? src.kanal : 'Keine Angabe')); }
+    if (src) { set('einstiegsseite', src.einstieg); set('referrer', src.referrer); set('utm', src.utm); }
+    else { try { const r = new URL(document.referrer); if (r.hostname === location.hostname) set('einstiegsseite', r.pathname); } catch { /* kein Referrer */ } }
     const w = window as any;
-    if (typeof w.plausible === 'function') w.plausible('Anfrage', { props: { quelle: a || 'Keine Angabe', leistung: (form.querySelector('input[name="leistung"]:checked') as HTMLInputElement)?.value || '' } });
+    if (typeof w.plausible === 'function') w.plausible('Anfrage', { props: { quelle: src?.quelle || a || 'Keine Angabe', leistung: (form.querySelector('input[name="leistung"]:checked') as HTMLInputElement)?.value || '' } });
   });
 </script>
 
