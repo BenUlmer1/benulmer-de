@@ -24,8 +24,8 @@
   --ink-2: #1f2b45;
   --muted: #5a6479;
   --line: #dde3ee;
-  --line-dark: #22304f;
-  --navy: #0a1430;
+  --line-dark: #263247;
+  --navy: #0f172a;
   --navy-2: #111f42;
   --accent: #3b5bdb;
   --accent-2: #6f8cff;
@@ -93,14 +93,14 @@ em.s, .serif { font-family: var(--serif); font-style: italic; font-weight: 400; 
 .eyebrow::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
 .dark .eyebrow { color: #9fb0d6; }
 .eyebrow { color: var(--accent); }
-.dark .eyebrow::before { box-shadow: 0 0 0 4px rgba(111, 140, 255, 0.18); }
+.dark .eyebrow::before { box-shadow: none; }
 
 /* ───────── Layout ───────── */
 .wrap { width: min(100% - 2 * var(--gutter), var(--wrap)); margin-inline: auto; }
 .wrap--narrow { width: min(100% - 2 * var(--gutter), 780px); margin-inline: auto; }
 .section { padding-block: var(--section); }
 .section--tight { padding-block: calc(var(--section) * 0.6); }
-.dark { background: var(--navy); background-image: var(--glow); color: #eef2fb; }
+.dark { background: var(--navy); color: #eef2fb; }
 .dark .muted, .dark .lead { color: #aab6cf; }
 .white { background: var(--white); }
 .stack > * + * { margin-top: var(--space, 1.25rem); }
@@ -143,7 +143,7 @@ a.card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-co
 .card .num { font-family: var(--serif); font-style: italic; font-size: 1.6rem; color: var(--accent); line-height: 1; }
 .card p { color: var(--muted); }
 .card .more { margin-top: auto; padding-top: 0.5rem; font-weight: 560; display: inline-flex; gap: 0.4rem; }
-.dark .card { background: rgba(255,255,255,.035); border-color: var(--line-dark); backdrop-filter: blur(6px); }
+.dark .card { background: rgba(255,255,255,.03); border-color: var(--line-dark); }
 .dark .card p { color: #aab6cf; }
 
 .pill { display: inline-flex; align-items: center; gap: 0.4rem; font-size: var(--step--1); padding: 0.35rem 0.8rem; border-radius: 999px; border: 1px solid var(--line); background: var(--white); font-weight: 520; }
@@ -247,7 +247,7 @@ td:first-child { font-weight: 560; }
 /* ───────── Premium-Details ───────── */
 .dark em.s, .dark .num, .dark .serif { color: var(--accent-2); }
 .dark .textlink:hover, .dark a.card:hover { color: inherit; }
-.dark .checks li::before { box-shadow: 0 0 0 4px rgba(111, 140, 255, 0.15); }
+.dark .checks li::before { box-shadow: none; }
 h1 em.s, h2 em.s { color: var(--accent); }
 .dark h1 em.s, .dark h2 em.s { color: var(--accent-2); }
 .grad-text { background: linear-gradient(100deg, var(--ink) 20%, var(--accent) 110%); -webkit-background-clip: text; background-clip: text; color: transparent; }

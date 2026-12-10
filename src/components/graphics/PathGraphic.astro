@@ -57,9 +57,9 @@ const steps = [
   @media (min-width: 860px) {
     .pg__line { left: calc(var(--n) / 2); right: calc((100% - 5rem) / 3 - var(--n) / 2); top: calc(var(--n) / 2 - 1px); bottom: auto; width: auto; height: 2px; }
   }
-  .pg__fill { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(111,140,255,.2), var(--accent-2)); transform-origin: top; animation: pg-fillv var(--d) ease-in-out infinite; border-radius: inherit; }
-  @media (min-width: 860px) { .pg__fill { background: linear-gradient(90deg, rgba(111,140,255,.2), var(--accent-2)); transform-origin: left; animation-name: pg-fill; } }
-  .pg__dot { position: absolute; left: 50%; top: 0; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #fff; box-shadow: 0 0 14px 4px rgba(111,140,255,.8); animation: pg-dotv var(--d) ease-in-out infinite; }
+  .pg__fill { position: absolute; inset: 0; background: var(--accent-2); transform-origin: top; animation: pg-fillv var(--d) ease-in-out infinite; border-radius: inherit; }
+  @media (min-width: 860px) { .pg__fill { background: var(--accent-2); transform-origin: left; animation-name: pg-fill; } }
+  .pg__dot { position: absolute; left: 50%; top: 0; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: #fff; animation: pg-dotv var(--d) ease-in-out infinite; }
   @media (min-width: 860px) { .pg__dot { top: 50%; left: 0; animation-name: pg-dot; } }
 
   /* Stationen */
@@ -68,11 +68,11 @@ const steps = [
   .pg__node {
     position: absolute; left: 0; top: 0; width: var(--n); height: var(--n); border-radius: 50%;
     display: grid; place-items: center; color: #c9d4f5;
-    background: #0e1a3d; border: 1px solid rgba(255,255,255,.14);
+    background: #172033; border: 1px solid rgba(255,255,255,.14);
     box-shadow: 0 0 0 8px var(--navy);
     animation: pg-node var(--d) ease-in-out infinite; animation-delay: calc(var(--d) * var(--i) * .3);
   }
-  .pg__s--last .pg__node { background: var(--accent); border-color: var(--accent-2); color: #fff; box-shadow: 0 0 0 8px var(--navy), 0 0 0 14px rgba(59,91,219,.22), 0 12px 40px -6px rgba(59,91,219,.7); animation: pg-glow 2.4s ease-in-out infinite; }
+  .pg__s--last .pg__node { background: var(--accent); border-color: var(--accent-2); color: #fff; box-shadow: 0 0 0 8px var(--navy); animation: none; }
   .pg__k { font-size: .74rem; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); }
   .pg__k b { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1rem; letter-spacing: 0; margin-right: .3rem; color: #fff; opacity: .7; }
   .pg__t { font-size: var(--step-2); font-weight: 650; letter-spacing: -.025em; line-height: 1.15; color: #fff; }
