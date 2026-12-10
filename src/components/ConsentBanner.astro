@@ -5,8 +5,13 @@
 ---
 <div class="cb" id="cb" role="dialog" aria-modal="false" aria-labelledby="cb-t" aria-describedby="cb-d" hidden>
   <div class="cb__in">
-    <p class="cb__t" id="cb-t">Dürfen wir uns merken, wie Sie zu uns gefunden haben?</p>
-    <p class="cb__d" id="cb-d">Mit Ihrer Einwilligung speichern wir für die Dauer Ihres Besuchs in Ihrem Browser, über welche Website oder Suche Sie zu uns gekommen sind und auf welcher Seite Sie eingestiegen sind. Das wird nur übermittelt, wenn Sie eine Anfrage senden. Keine Werbung, keine Weitergabe, kein Tracking über andere Websites. Sie können Ihre Entscheidung jederzeit über „Cookie-Einstellungen“ im Footer ändern. Mehr in der <a href="/datenschutz/#einwilligung">Datenschutzerklärung</a>.</p>
+    <div class="cb__top">
+      <span class="cb__ic" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="22" height="22" fill="none"><path d="M16 3a13 13 0 1 0 13 13 5 5 0 0 1-5-5 5 5 0 0 1-5-5 3 3 0 0 1-3-3z" fill="currentColor" opacity=".16"/><path d="M16 3a13 13 0 1 0 13 13 5 5 0 0 1-5-5 5 5 0 0 1-5-5 3 3 0 0 1-3-3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="11" cy="14" r="1.6" fill="currentColor"/><circle cx="17" cy="21" r="1.6" fill="currentColor"/><circle cx="11.5" cy="21.5" r="1.2" fill="currentColor"/><circle cx="21" cy="15.5" r="1.2" fill="currentColor"/></svg>
+      </span>
+      <p class="cb__t" id="cb-t">Kurz zu Cookies</p>
+    </div>
+    <p class="cb__d" id="cb-d">Wir möchten verstehen, welche Wege zu uns führen, damit wir unsere Website verbessern können. Dafür nutzen wir, nur mit Ihrem Okay, eine kleine Statistik direkt in Ihrem Browser. Ohne Werbung, ohne Weitergabe. <a href="/datenschutz/#einwilligung">Details</a></p>
     <div class="cb__b">
       <button type="button" class="cb__btn" data-cb="nein">Ablehnen</button>
       <button type="button" class="cb__btn" data-cb="ja">Akzeptieren</button>
@@ -26,13 +31,30 @@
 </script>
 
 <style>
-  .cb { position: fixed; z-index: 60; left: 1rem; right: 1rem; bottom: 1rem; display: flex; justify-content: center; pointer-events: none; }
+  .cb { position: fixed; z-index: 60; left: clamp(.75rem, 2vw, 1.5rem); bottom: clamp(.75rem, 2vw, 1.5rem); right: clamp(.75rem, 2vw, 1.5rem); display: flex; pointer-events: none; }
   .cb[hidden] { display: none; }
-  .cb__in { pointer-events: auto; max-width: 720px; width: 100%; background: var(--white); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-lg); padding: 1.3rem 1.4rem; display: grid; gap: .7rem; }
-  .cb__t { font-weight: 650; font-size: 1.05rem; letter-spacing: -.01em; }
-  .cb__d { color: var(--muted); font-size: .88rem; line-height: 1.55; }
-  .cb__d a { color: var(--ink); }
-  .cb__b { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: .2rem; }
-  .cb__btn { font: inherit; font-weight: 600; font-size: .95rem; padding: .8rem 1rem; border-radius: 999px; border: 1px solid var(--ink); background: var(--white); color: var(--ink); cursor: pointer; transition: background .2s, color .2s; }
-  .cb__btn:hover, .cb__btn:focus-visible { background: var(--ink); color: var(--white); }
+  .cb__in {
+    pointer-events: auto; width: 100%; max-width: 390px; display: grid; gap: .8rem;
+    padding: 1.15rem 1.15rem 1.05rem; border-radius: 20px;
+    background: rgba(10, 20, 48, .92); color: #fff;
+    border: 1px solid rgba(255, 255, 255, .09);
+    box-shadow: 0 24px 60px -20px rgba(10, 20, 48, .55), 0 2px 6px rgba(10, 20, 48, .18);
+    backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
+    animation: cb-in .6s cubic-bezier(.2, .8, .2, 1) .6s both;
+  }
+  .cb__top { display: flex; align-items: center; gap: .6rem; }
+  .cb__ic { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: rgba(111, 140, 255, .16); color: #9db0ff; }
+  .cb__t { font-weight: 650; font-size: 1rem; letter-spacing: -.01em; }
+  .cb__d { color: #b9c3da; font-size: .86rem; line-height: 1.55; }
+  .cb__d a { color: #fff; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,.4); }
+  .cb__b { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .cb__btn {
+    font: inherit; font-weight: 600; font-size: .9rem; padding: .7rem 1rem; border-radius: 999px; cursor: pointer;
+    background: rgba(255, 255, 255, .08); color: #fff; border: 1px solid rgba(255, 255, 255, .16);
+    transition: background .2s, border-color .2s, transform .2s;
+  }
+  .cb__btn:hover, .cb__btn:focus-visible { background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .3); transform: translateY(-1px); }
+  .cb__btn:focus-visible { outline: 2px solid #9db0ff; outline-offset: 2px; }
+  @keyframes cb-in { from { opacity: 0; transform: translateY(16px) scale(.98); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .cb__in { animation: none; } }
 </style>
