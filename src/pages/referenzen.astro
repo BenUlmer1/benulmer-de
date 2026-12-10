@@ -10,6 +10,22 @@ import CtaBand from '../components/CtaBand.astro';
 // ──────────────────────────────────────────────────────────────
 const cases = [
   {
+    href: 'https://sander-bauservice.de',
+    ext: true,
+    tag: 'Kundenprojekt · Bauhandwerk',
+    title: 'Sander Bauservice',
+    text: 'Website für einen Sanierungs- und Ausbaubetrieb aus Schwäbisch Hall und dem Großraum Stuttgart: klare Leistungsübersicht, Einsatzgebiet mit Karte, Ablauf in drei Schritten, Kundenstimmen, FAQ und Anfrageformular mit Leistungsauswahl.',
+    cta: 'Website ansehen',
+  },
+  {
+    href: 'https://sima-solutions.onepage.me',
+    ext: true,
+    tag: 'Kundenprojekt · Industrie',
+    title: 'SIMA Solutions',
+    text: 'Website für einen Spezialisten für Spindelreparatur aus Zimmern ob Rottweil: komplexe Technik verständlich erklärt, Leistungen und Lagerbestand übersichtlich, Ablauf in vier Schritten und ein direkter Weg zur Anfrage.',
+    cta: 'Website ansehen',
+  },
+  {
     href: '/referenzen/konzeptstudie-shk/',
     tag: 'Konzeptstudie · fiktiver Betrieb',
     title: 'Website für einen SHK-Betrieb',
@@ -29,16 +45,16 @@ const crumbs = [{ name: 'Referenzen', path: '/referenzen/' }];
 ---
 <Base
   title="Referenzen & Ergebnisse"
-  description="Referenzen von Ben Ulmer Webdesign & Consulting: Konzeptstudie für einen SHK-Betrieb und unsere eigene Website. So arbeiten wir an verkaufspsychologischen Websites für Handwerk und Mittelstand."
+  description="Referenzen von Ben Ulmer Webdesign & Consulting: Websites für Sander Bauservice und SIMA Solutions, Konzeptstudie für einen SHK-Betrieb und unsere eigene Website. So arbeiten wir an verkaufspsychologischen Websites für Handwerk und Mittelstand."
   crumbs={crumbs}
   pageType="CollectionPage"
 >
-  <PageHero eyebrow="Referenzen" title="Wie wir arbeiten, <em>konkret</em> gezeigt." lead="Statt austauschbarer Screenshots zeigen wir hier, wie wir denken und vorgehen: an einem durchgespielten Beispiel und an unserer eigenen Website. Kundenprojekte mit Zahlen ergänzen wir, sobald wir sie zeigen dürfen." crumbs={crumbs} />
+  <PageHero eyebrow="Referenzen" title="Wie wir arbeiten, <em>konkret</em> gezeigt." lead="Statt austauschbarer Screenshots zeigen wir hier, wie wir denken und vorgehen: an echten Kundenprojekten, einem durchgespielten Beispiel und unserer eigenen Website." crumbs={crumbs} />
 
   <section class="section" style="padding-top:0">
     <div class="wrap grid grid--3">
       {cases.map((c) => (
-        <a class="card case" href={c.href} data-reveal>
+        <a class="card case" href={c.href} {...(c.ext ? { target: '_blank', rel: 'noopener' } : {})} data-reveal>
           <p class="pill" style="align-self:flex-start">{c.tag}</p>
           <h2 style="font-size:var(--step-2)">{c.title}</h2>
           <p>{c.text}</p>
@@ -47,7 +63,7 @@ const crumbs = [{ name: 'Referenzen', path: '/referenzen/' }];
       ))}
       <a class="card case case--you" href="/kontakt/" data-reveal>
         <p class="pill" style="align-self:flex-start">Ihr Projekt</p>
-        <h2 style="font-size:var(--step-2)">Ihr Betrieb als erste Fallstudie?</h2>
+        <h2 style="font-size:var(--step-2)">Ihr Betrieb als nächstes Projekt?</h2>
         <p>Im kostenlosen Erstgespräch schauen wir uns Ihre aktuelle Website an und zeigen, was wir konkret ändern würden.</p>
         <span class="more">Erstgespräch anfragen <span aria-hidden="true">→</span></span>
       </a>
