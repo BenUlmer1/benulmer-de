@@ -1,0 +1,191 @@
+---
+// Konzeptstudie mit FIKTIVEM Betrieb. Muss immer klar als Beispiel erkennbar sein.
+// Keine erfundenen Ergebnisse, keine Zahlen als Erfolg ausgeben.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import SiteMock from '../../components/graphics/SiteMock.astro';
+import StructureGraphic from '../../components/graphics/StructureGraphic.astro';
+
+const crumbs = [
+  { name: 'Referenzen', path: '/referenzen/' },
+  { name: 'Konzeptstudie SHK-Betrieb', path: '/referenzen/konzeptstudie-shk/' },
+];
+
+const pages = [
+  { p: 'Startseite', z: 'In drei Sekunden klar: Wärmepumpe, Bad und Heizung in der Region, mit direktem Weg zur passenden Anfrage.' },
+  { p: 'Wärmepumpe', z: 'Für welche Häuser es passt, wie die Prüfung vor Ort läuft, was bei der Förderung zu beachten ist.' },
+  { p: 'Wärmepumpe im Altbau', z: 'Die häufigste Sorge bekommt eine eigene Seite: ehrliche Einordnung statt Werbeversprechen.' },
+  { p: 'Badsanierung', z: 'Stilwelten, Ablauf vom Beratungstermin bis zur Übergabe, Vorher-nachher-Projekte.' },
+  { p: 'Heizungstausch', z: 'Für Kunden mit Zeitdruck: alte Heizung defekt, was jetzt? Klarer Ablauf und schnelle Anfrage.' },
+  { p: 'Kundendienst & Notdienst', z: 'Getrennt von Projektanfragen, damit Notfälle nicht im Formular landen.' },
+  { p: 'Ratgeber Förderung', z: 'Verständlicher Überblick, der bei Google und in KI-Antworten zitiert werden kann.' },
+  { p: 'Karriere', z: 'Echte Einblicke für Anlagenmechaniker und Azubis, Bewerbung per Handy ohne Anschreiben.' },
+];
+
+const steps = [
+  { n: '01', t: 'Vorhaben', d: 'Wärmepumpe, Bad, Heizungstausch oder Kundendienst' },
+  { n: '02', t: 'Gebäude', d: 'Baujahr, Wohnfläche, aktuelle Heizung' },
+  { n: '03', t: 'Zeitraum', d: 'Sofort, in den nächsten Monaten oder nur Information' },
+  { n: '04', t: 'Kontakt & Fotos', d: 'Telefon, Wunschzeit für Rückruf, Fotos vom Heizungsraum' },
+];
+
+const schema = [{
+  '@type': 'CreativeWork',
+  name: 'Konzeptstudie: Website für einen SHK-Betrieb',
+  about: 'Beispielkonzept für die verkaufspsychologische Website eines fiktiven SHK-Betriebs',
+  genre: 'Konzeptstudie',
+  author: { '@type': 'Organization', name: 'Ben Ulmer Webdesign & Consulting' },
+  inLanguage: 'de-DE',
+}];
+---
+<Base
+  title="Konzeptstudie: Website für einen SHK-Betrieb"
+  description="Beispielkonzept von Ben Ulmer Webdesign: So würden wir die Website eines SHK-Betriebs aufbauen, mit Seitenstruktur, Texten, Anfragestrecke und Messplan. Fiktiver Betrieb, kein Kundenprojekt."
+  crumbs={crumbs}
+  schema={schema}
+>
+  <PageHero
+    eyebrow="Konzeptstudie · fiktiver Betrieb"
+    title="So würden wir die Website eines <em>SHK-Betriebs</em> aufbauen."
+    lead="Ein durchgespieltes Beispiel, Schritt für Schritt: von der Ausgangslage über Texte und Seitenstruktur bis zur Anfragestrecke. Damit Sie sehen, wie wir arbeiten, bevor Sie mit uns sprechen."
+    crumbs={crumbs}
+  >
+    <SiteMock slot="visual" trade="Muster Haustechnik" items={['Wärmepumpe', 'Badsanierung', 'Heizungstausch', 'Kundendienst']} url="muster-haustechnik.de" caption="Illustration des Konzepts, kein echter Betrieb" />
+  </PageHero>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="note" data-reveal>
+        <strong>Wichtig:</strong> „Muster Haustechnik“ ist ein erfundener Betrieb. Die Ausgangslage entspricht dem, was wir bei SHK-Betrieben häufig sehen. Es handelt sich um ein Konzept, nicht um ein Kundenprojekt, und es werden daher auch keine Ergebnisse gezeigt.
+      </div>
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="wrap">
+      <div class="head head--split" data-reveal>
+        <div class="stack">
+          <p class="eyebrow">01 · Ausgangslage</p>
+          <h2>Viel zu tun, aber die <em class="s">falschen</em> Anfragen.</h2>
+        </div>
+        <p class="lead">Ein SHK-Betrieb mit rund zwölf Mitarbeitern im Großraum Stuttgart. Die Auftragsbücher sind voll, aber mit den falschen Aufträgen. Die bestehende Website ist ein paar Jahre alt und funktioniert vor allem als Telefonbuch-Eintrag.</p>
+      </div>
+      <div class="grid grid--3">
+        <article class="card" data-reveal><span class="num">a</span><h3>Kleinaufträge statt Projekte</h3><p>Über die Website kommen fast nur Reparaturen und Preisanfragen. Wärmepumpen- und Badprojekte kommen fast ausschließlich über Empfehlung.</p></article>
+        <article class="card" data-reveal><span class="num">b</span><h3>Anfragen ohne Eckdaten</h3><p>„Bitte um Rückruf“ ohne Baujahr, Heizungsart oder Fotos. Jede Anfrage bedeutet erst einmal Hinterhertelefonieren.</p></article>
+        <article class="card" data-reveal><span class="num">c</span><h3>Keine Bewerbungen</h3><p>Zwei Stellen für Anlagenmechaniker sind seit Monaten offen. Die Karriereseite besteht aus einer Stellenanzeige als PDF.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <p class="eyebrow">02 · Ziel und Positionierung</p>
+        <h2>Ein klares Ziel statt „modern aussehen“.</h2>
+        <p class="lead">Vor dem ersten Entwurf legen wir gemeinsam fest, wofür die Website da ist. Im Beispiel: mehr passende Anfragen für Wärmepumpe und Badsanierung aus einem Umkreis von etwa 30 Kilometern, plus Bewerbungen für den Kundendienst.</p>
+      </div>
+      <div class="ba" data-reveal>
+        <div class="ba__col">
+          <p class="ba__k">Vorher</p>
+          <p class="ba__h">Herzlich willkommen bei Muster Haustechnik. Ihr kompetenter Partner für Sanitär, Heizung und Klima.</p>
+          <p class="ba__w">Austauschbar. Sagt nicht, für wen, wo und warum gerade dieser Betrieb.</p>
+        </div>
+        <div class="ba__col ba__col--after">
+          <p class="ba__k">Nachher (Konzept)</p>
+          <p class="ba__h">Wärmepumpe im Altbau? Wir prüfen ehrlich, ob sie sich in Ihrem Haus lohnt.</p>
+          <p class="ba__w">Spricht die größte Sorge der Zielgruppe direkt an, baut Vertrauen auf und führt zur Prüfung vor Ort.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="wrap">
+      <div class="head head--split" data-reveal>
+        <div class="stack">
+          <p class="eyebrow">03 · Seitenstruktur</p>
+          <h2>Eine Seite für jede <em class="s">Frage</em> der Kunden.</h2>
+        </div>
+        <p class="lead">Statt einer Leistungsseite mit Aufzählung bekommt jedes wichtige Thema eine eigene Seite. So kann Google jede Suche der richtigen Seite zuordnen, und KI-Assistenten finden klare, zitierfähige Antworten.</p>
+      </div>
+      <div class="pages" data-reveal>
+        {pages.map((x) => (
+          <div class="pages__r"><strong>{x.p}</strong><span>{x.z}</span></div>
+        ))}
+      </div>
+      <div class="mt-3" data-reveal><StructureGraphic /></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <p class="eyebrow">04 · Anfragestrecke</p>
+        <h2>Vier kurze Schritte statt eines leeren Formulars.</h2>
+        <p class="lead">Ein Klick pro Frage, auf dem Handy in unter zwei Minuten ausgefüllt. Der Betrieb bekommt alles, was er für eine erste Einschätzung braucht, und unpassende Anfragen sortieren sich von selbst aus.</p>
+      </div>
+      <ol class="steps" data-reveal>
+        {steps.map((s) => (
+          <li><span class="steps__n">{s.n}</span><strong>{s.t}</strong><span>{s.d}</span></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="wrap grid grid--2">
+      <div class="stack" data-reveal>
+        <p class="eyebrow">05 · Vertrauen</p>
+        <h2>Beweise genau dort, wo Kunden zögern.</h2>
+        <ul class="checks">
+          <li>Meisterbetrieb und Herstellerzertifizierungen direkt neben dem Anfrage-Button</li>
+          <li>Echte Teamfotos statt Bilddatenbank</li>
+          <li>Google-Bewertungen auf den Leistungsseiten</li>
+          <li>Referenzprojekte mit Haustyp, Ausgangslage und Kundenstimme</li>
+          <li>Klarer Ablauf: was nach der Anfrage passiert und wer sich meldet</li>
+        </ul>
+      </div>
+      <div class="stack" data-reveal>
+        <p class="eyebrow">06 · Messplan</p>
+        <h2>Was ab dem ersten Tag gemessen wird.</h2>
+        <ul class="checks">
+          <li>Anfragen pro Monat, getrennt nach Leistung</li>
+          <li>Über welche Seite und welchen Kanal jede Anfrage kam</li>
+          <li>Sichtbarkeit bei Google für die wichtigsten Suchbegriffe</li>
+          <li>Ob der Betrieb in KI-Antworten genannt wird</li>
+          <li>Bewerbungen über die Karriereseite</li>
+        </ul>
+        <p class="muted">Zahlen sagen wir vorher bewusst nicht zu: Sie hängen auch von Markt, Region und Angebot ab. Zusagen können wir ein klares Ziel und eine ehrliche Messung.</p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="So ein Konzept für Ihren Betrieb?" />
+</Base>
+
+<style>
+  .note { border: 1px solid var(--line); border-left: 4px solid var(--accent); background: var(--white); border-radius: var(--radius-sm); padding: 1.1rem 1.4rem; color: var(--ink-2); max-width: 70ch; }
+  .ba { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+  .ba__col { border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.4rem, 1rem + 1vw, 2rem); background: var(--white); display: grid; gap: .8rem; align-content: start; }
+  .ba__col--after { border-color: var(--accent); box-shadow: var(--shadow); }
+  .ba__k { font-size: .72rem; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .ba__col--after .ba__k { color: var(--accent); }
+  .ba__h { font-size: var(--step-2); font-weight: 650; letter-spacing: -.02em; line-height: 1.2; color: var(--ink); }
+  .ba__col:not(.ba__col--after) .ba__h { color: #8a93a6; text-decoration: line-through; text-decoration-color: #c4cad6; text-decoration-thickness: 1px; }
+  .ba__w { color: var(--muted); }
+  .pages { border-top: 1px solid var(--ink); }
+  .pages__r { display: grid; grid-template-columns: minmax(180px, 260px) 1fr; gap: .4rem 2rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+  .pages__r strong { font-weight: 640; }
+  .pages__r span { color: var(--muted); }
+  @media (max-width: 640px) { .pages__r { grid-template-columns: 1fr; } }
+  .mt-3 { margin-top: 2.5rem; }
+  .steps { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); counter-reset: s; }
+  .steps li { position: relative; display: grid; gap: .35rem; padding: 1.4rem 1.3rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+  .steps li:not(:last-child)::after { content: '→'; position: absolute; right: -0.85rem; top: 50%; translate: 0 -50%; color: var(--accent); font-weight: 600; background: var(--paper); padding: 0 .15rem; }
+  .steps__n { font-family: var(--serif); font-style: italic; color: var(--accent); font-size: 1.4rem; line-height: 1; }
+  .steps strong { font-size: var(--step-1); letter-spacing: -.01em; }
+  .steps li > span:last-child { color: var(--muted); font-size: var(--step--1); }
+  @media (max-width: 900px) { .steps li::after { display: none; } }
+</style>

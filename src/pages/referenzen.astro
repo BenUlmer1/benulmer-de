@@ -4,51 +4,60 @@ import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
 
 // ──────────────────────────────────────────────────────────────
-// TODO Ben: Hier echte Projekte eintragen. Pro Projekt:
-// Kunde, Branche, Ausgangslage, was gemacht wurde, ERGEBNIS IN ZAHLEN, Zitat.
-// Solange `placeholder: true` ist, wird die Karte als "Fallstudie folgt" angezeigt.
-// Konkrete Zahlen + Kundenname + Zitat sind das stärkste Signal für Kunden, Google UND KI.
+// TODO Ben: Sobald es echte Kundenprojekte gibt, hier als Fallstudie ergänzen:
+// Kunde, Branche, Ausgangslage, Umsetzung, Ergebnis (nur echte Zahlen), Zitat.
+// Konzeptstudien IMMER klar als fiktiv kennzeichnen.
 // ──────────────────────────────────────────────────────────────
 const cases = [
-  { placeholder: true, client: 'Projekt 1', branche: 'Handwerk (z. B. SHK)', ausgangslage: 'Ausgangslage in 1–2 Sätzen', massnahme: 'Was wurde umgesetzt?', ergebnis: 'z. B. +X Anfragen pro Monat', zitat: '', url: '' },
-  { placeholder: true, client: 'Projekt 2', branche: 'Mittelstand / Dienstleistung', ausgangslage: '', massnahme: '', ergebnis: '', zitat: '', url: '' },
-  { placeholder: true, client: 'Projekt 3', branche: 'Kundenportal', ausgangslage: '', massnahme: '', ergebnis: '', zitat: '', url: '' },
+  {
+    href: '/referenzen/konzeptstudie-shk/',
+    tag: 'Konzeptstudie · fiktiver Betrieb',
+    title: 'Website für einen SHK-Betrieb',
+    text: 'Durchgespielt von der Ausgangslage bis zur Anfragestrecke: Positionierung, Texte, Seitenstruktur, Vertrauen und Messplan.',
+    cta: 'Konzept ansehen',
+  },
+  {
+    href: '/',
+    tag: 'Eigenes Projekt',
+    title: 'benulmer-webdesign.de',
+    text: 'Unsere eigene Website, gebaut nach genau der Methode, die wir für Kunden einsetzen: statisch und schnell, mit strukturierten Daten für Google und KI-Suche.',
+    cta: 'Zur Startseite',
+  },
 ];
+
 const crumbs = [{ name: 'Referenzen', path: '/referenzen/' }];
 ---
 <Base
   title="Referenzen & Ergebnisse"
-  description="Ausgewählte Projekte von Ben Ulmer Webdesign & Consulting: verkaufspsychologische Websites, Kundenportale und Kampagnen für Handwerk und Mittelstand, mit messbaren Ergebnissen."
+  description="Referenzen von Ben Ulmer Webdesign & Consulting: Konzeptstudie für einen SHK-Betrieb und unsere eigene Website. So arbeiten wir an verkaufspsychologischen Websites für Handwerk und Mittelstand."
   crumbs={crumbs}
   pageType="CollectionPage"
 >
-  <PageHero eyebrow="Referenzen" title="Ergebnisse statt <em>Screenshots</em>." lead="Schöne Bilder zeigt jede Agentur. Hier sehen Sie, was die Projekte gebracht haben: Ausgangslage, Vorgehen und Ergebnis." crumbs={crumbs} />
+  <PageHero eyebrow="Referenzen" title="Wie wir arbeiten, <em>konkret</em> gezeigt." lead="Statt austauschbarer Screenshots zeigen wir hier, wie wir denken und vorgehen: an einem durchgespielten Beispiel und an unserer eigenen Website. Kundenprojekte mit Zahlen ergänzen wir, sobald wir sie zeigen dürfen." crumbs={crumbs} />
 
   <section class="section" style="padding-top:0">
     <div class="wrap grid grid--3">
       {cases.map((c) => (
-        <article class="card case" data-reveal>
-          <div class="case__img" aria-hidden="true"><span>{c.placeholder ? 'Fallstudie folgt' : c.client}</span></div>
-          <p class="pill" style="align-self:flex-start">{c.branche}</p>
-          <h2 style="font-size:var(--step-2)">{c.client}</h2>
-          {!c.placeholder && (
-            <dl class="case__dl">
-              <div><dt>Ausgangslage</dt><dd>{c.ausgangslage}</dd></div>
-              <div><dt>Umsetzung</dt><dd>{c.massnahme}</dd></div>
-              <div><dt>Ergebnis</dt><dd><strong>{c.ergebnis}</strong></dd></div>
-            </dl>
-          )}
-          {c.placeholder && <p>Die ausführliche Fallstudie mit Zahlen wird gerade aufbereitet. Gern zeigen wir Ihnen Projekte im Erstgespräch.</p>}
-          {c.zitat && <blockquote class="case__q">„{c.zitat}“</blockquote>}
-        </article>
+        <a class="card case" href={c.href} data-reveal>
+          <p class="pill" style="align-self:flex-start">{c.tag}</p>
+          <h2 style="font-size:var(--step-2)">{c.title}</h2>
+          <p>{c.text}</p>
+          <span class="more">{c.cta} <span aria-hidden="true">→</span></span>
+        </a>
       ))}
+      <a class="card case case--you" href="/kontakt/" data-reveal>
+        <p class="pill" style="align-self:flex-start">Ihr Projekt</p>
+        <h2 style="font-size:var(--step-2)">Ihr Betrieb als erste Fallstudie?</h2>
+        <p>Im kostenlosen Erstgespräch schauen wir uns Ihre aktuelle Website an und zeigen, was wir konkret ändern würden.</p>
+        <span class="more">Erstgespräch anfragen <span aria-hidden="true">→</span></span>
+      </a>
     </div>
   </section>
 
   <section class="section white">
     <div class="wrap--narrow stack">
       <p class="eyebrow">Wie wir Erfolg messen</p>
-      <h2>Was in jeder Fallstudie steht.</h2>
+      <h2>Was in unseren Fallstudien stehen wird.</h2>
       <ul class="checks">
         <li>Anfragen pro Monat vorher und nachher</li>
         <li>Conversion-Rate (Anteil der Besucher, die anfragen)</li>
@@ -59,10 +68,11 @@ const crumbs = [{ name: 'Referenzen', path: '/referenzen/' }];
     </div>
   </section>
 
-  <CtaBand title="Ihr Betrieb als nächste Erfolgsgeschichte?" />
+  <CtaBand title="Lassen Sie uns über Ihre Website sprechen." />
 </Base>
 
 <style>
+  .case--you { border-style: dashed; background: transparent; }
   .case__img { aspect-ratio: 16 / 10; border-radius: var(--radius-sm); background: linear-gradient(135deg, var(--paper-2), var(--paper)); border: 1px dashed var(--line); display: grid; place-items: center; color: var(--muted); font-size: var(--step--1); margin-bottom: 0.5rem; }
   .case__dl { display: grid; gap: 0.75rem; }
   .case__dl dt { font-size: var(--step--1); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
