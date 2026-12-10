@@ -37,4 +37,4 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
-Sitemap: https://www.benulmer-webdesign.de/sitemap-index.xml
+Sitemap: https://benulmer-webdesign.de/sitemap-index.xml

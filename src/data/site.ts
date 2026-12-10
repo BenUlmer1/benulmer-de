@@ -5,7 +5,7 @@
 // ─────────────────────────────────────────────────────────────
 
 export const site = {
-  url: 'https://www.benulmer-webdesign.de',
+  url: 'https://benulmer-webdesign.de',
   brand: 'Ben Ulmer Webdesign & Consulting',
   brandShort: 'Ben Ulmer',
   person: 'Ben Ulmer',

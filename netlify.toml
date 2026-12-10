@@ -29,11 +29,6 @@
   [headers.values]
     Content-Type = "text/plain; charset=utf-8"
 
-[[redirects]]
-  from = "https://benulmer-webdesign.de/*"
-  to = "https://www.benulmer-webdesign.de/:splat"
-  status = 301
-  force = true
 
 [[redirects]]
   from = "/ueber-mich/*"
