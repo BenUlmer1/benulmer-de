@@ -13,6 +13,8 @@ const BOTS = [
 ];
 const BOT_RX = /bot|crawl|spider|slurp|headless|lighthouse|python|curl|wget|httpclient|java\/|go-http|axios|node-fetch|scan|monitor|preview|uptime|semrush|ahrefs|mj12|dataforseo|petal/i;
 
+const DC_RX = /amazon|aws|google cloud|google llc|microsoft|azure|digitalocean|hetzner|ovh|linode|akamai connected cloud|vultr|oracle|alibaba|tencent|contabo|scaleway|ionos|strato|leaseweb|choopa|m247|datacamp|cdn77|hostinger|netcup|zscaler|censys|shadowserver|internet measurement|colocrossing|psychz|g-core|gcore/i;
+
 const SRC = [
   ['ki', /(^|\.)(chatgpt\.com|chat\.openai\.com|openai\.com|perplexity\.ai|gemini\.google\.com|copilot\.microsoft\.com|claude\.ai|you\.com|phind\.com|meta\.ai|grok\.com|mistral\.ai)$/],
   ['suche', /(^|\.)(google\.[a-z.]+|bing\.com|duckduckgo\.com|ecosia\.org|yahoo\.[a-z.]+|startpage\.com|qwant\.com|search\.brave\.com|yandex\.[a-z]+|baidu\.com|web\.de|gmx\.net|t-online\.de)$/],
@@ -74,7 +76,16 @@ export async function recordHit(request, env) {
   const ts = now.toISOString();
   const day = new Date(now.getTime() + 3600e3).toISOString().slice(0, 10); // Tag nach deutscher Zeit (ungefähr)
   await init(env.DB);
-  const bot = botName(ua);
+  let bot = botName(ua);
+  // Echte Browser senden beim Seitenaufruf immer Accept-Language und Sec-Fetch-Dest: document.
+  // Scanner/Skripte meist nicht. Aufrufe aus Rechenzentren (Cloud-Hoster) sind fast immer automatisiert.
+  if (!bot) {
+    const h = request.headers;
+    const org = (request.cf && request.cf.asOrganization) || '';
+    if (!h.get('accept-language') || (h.get('sec-fetch-dest') && h.get('sec-fetch-dest') !== 'document')) bot = 'Skript/Scanner';
+    else if (!h.get('sec-fetch-dest') && !/Safari|Firefox|Chrome/.test(ua)) bot = 'Skript/Scanner';
+    else if (DC_RX.test(org)) bot = 'Rechenzentrum';
+  }
   if (bot) {
     await env.DB.prepare('INSERT INTO hits (ts, day, path, src, bot) VALUES (?, ?, ?, ?, ?)').bind(ts, day, url.pathname, 'bot', bot).run();
     return;
