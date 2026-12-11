@@ -16,12 +16,45 @@ export async function handleAnfrage(request, env) {
     await env.DB.prepare('INSERT INTO anfragen (id, created_at, data) VALUES (?, ?, ?)').bind(id, created, JSON.stringify(data)).run();
   }
   if (env.MAIL && env.MAIL_TO) {
-    try {
-      const { EmailMessage } = await import('cloudflare:email');
-      const body = Object.entries(data).map(([k, v]) => `${k}: ${Array.isArray(v) ? v.join(', ') : v}`).join('\n');
-      const raw = [`From: Website <anfrage@benulmer-webdesign.de>`, `To: ${env.MAIL_TO}`, `Subject: Neue Anfrage über die Website`, `Content-Type: text/plain; charset=utf-8`, '', body].join('\r\n');
-      await env.MAIL.send(new EmailMessage('anfrage@benulmer-webdesign.de', env.MAIL_TO, raw));
-    } catch (e) { /* Mailversand optional */ }
+    try { await sendeBenachrichtigung(env, data, created); } catch (e) { console.log('Mailversand fehlgeschlagen', e && e.message); }
   }
   return Response.redirect(new URL('/danke/', request.url), 303);
+}
+
+// E-Mail an das eigene Postfach (Cloudflare Email Routing, verifizierte Zieladresse = kostenlos).
+// MAIL_TO ist ein Secret im Cloudflare-Dashboard, damit die private Adresse nicht im Repo steht.
+const LABELS = [
+  ['name', 'Name'], ['firma', 'Firma'], ['email', 'E-Mail'], ['telefon', 'Telefon'], ['website', 'Website'],
+  ['leistung', 'Worum geht es'], ['branche', 'Branche'], ['mitarbeiter', 'Mitarbeiter'], ['budget', 'Budget'],
+  ['zeitraum', 'Zeitraum'], ['nachricht', 'Nachricht'], ['aufmerksam', 'Aufmerksam geworden durch'],
+  ['quelle', 'Quelle'], ['kanal', 'Kanal'], ['einstiegsseite', 'Einstiegsseite'], ['referrer', 'Verweis'], ['utm', 'Kampagne'],
+];
+const fmt = (v) => (Array.isArray(v) ? v.join(', ') : String(v || '')).trim();
+
+async function sendeBenachrichtigung(env, data, created) {
+  const from = 'anfrage@benulmer-webdesign.de';
+  const wer = fmt(data.firma) || fmt(data.name) || 'Unbekannt';
+  const subject = `Neue Anfrage: ${fmt(data.leistung) || 'Website'} – ${wer}`.replace(/[\r\n]+/g, ' ').slice(0, 180);
+  const zeit = new Date(created).toLocaleString('de-DE', { timeZone: 'Europe/Berlin' });
+  const known = new Set(LABELS.map(([k]) => k).concat('datenschutz'));
+  const zeilen = LABELS.filter(([k]) => fmt(data[k])).map(([k, l]) => `${l}: ${fmt(data[k])}`)
+    .concat(Object.keys(data).filter((k) => !known.has(k) && fmt(data[k])).map((k) => `${k}: ${fmt(data[k])}`));
+  const text = `Neue Anfrage über benulmer-webdesign.de (${zeit} Uhr)\n\n${zeilen.join('\n')}\n\nDie Anfrage steht auch im Cockpit. Antworten Sie einfach auf diese E-Mail, um dem Kunden zu schreiben.`;
+  const replyTo = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(fmt(data.email)) ? fmt(data.email) : undefined;
+  // Neue strukturierte API; Fallback auf die alte EmailMessage-API.
+  try {
+    await env.MAIL.send({ from: { email: from, name: 'Website-Anfrage' }, to: env.MAIL_TO, subject, text, ...(replyTo ? { replyTo } : {}) });
+    return;
+  } catch (e) {
+    if (!/not a function|EmailMessage|Invalid|TypeError/i.test(String(e && (e.message || e)))) throw e;
+  }
+  const { EmailMessage } = await import('cloudflare:email');
+  const enc = (t) => '=?UTF-8?B?' + btoa(String.fromCharCode(...new TextEncoder().encode(t))) + '?=';
+  const raw = [
+    `From: ${enc('Website-Anfrage')} <${from}>`, `To: ${env.MAIL_TO}`, `Subject: ${enc(subject)}`,
+    ...(replyTo ? [`Reply-To: ${replyTo}`] : []),
+    `Date: ${new Date().toUTCString()}`, `Message-ID: <${crypto.randomUUID()}@benulmer-webdesign.de>`,
+    'MIME-Version: 1.0', 'Content-Type: text/plain; charset=utf-8', 'Content-Transfer-Encoding: 8bit', '', text,
+  ].join('\r\n');
+  await env.MAIL.send(new EmailMessage(from, env.MAIL_TO, raw));
 }
