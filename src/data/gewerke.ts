@@ -280,7 +280,7 @@ export const gewerke: Gewerk[] = [
     h1: 'Websites für <em>Bauunternehmen</em>, die verkaufen.',
     lead: 'Für Bau- und Sanierungsbetriebe, bei denen jede Anfrage ein großes Projekt sein kann und Vertrauen alles entscheidet.',
     tldr:
-      'Ben Ulmer entwickelt Websites für Bauunternehmen und Sanierungsbetriebe. Schwerpunkte sind Seiten für Neubau, Umbau, Kernsanierung und Gewerbebau, ein transparenter Ablauf vom Erstgespräch bis zur Übergabe, Referenzprojekte mit Fakten, eine Anfragestrecke mit Projektdaten und ein Recruiting-Bereich für Bauarbeiter, Poliere und Azubis.',
+      'Ben Ulmer entwickelt Websites für Bauunternehmen und Sanierungsbetriebe. Schwerpunkte sind Seiten für Neubau, Umbau, Kernsanierung und Gewerbebau, ein transparenter Ablauf vom Vertriebs-Check bis zur Übergabe, Referenzprojekte mit Fakten, eine Anfragestrecke mit Projektdaten und ein Recruiting-Bereich für Bauarbeiter, Poliere und Azubis.',
     problems: [
       'Bauherren haben Angst vor Kostenexplosion und Verzögerung',
       'Referenzen zeigen Bilder, aber keine Fakten zum Projekt',
@@ -290,7 +290,7 @@ export const gewerke: Gewerk[] = [
     ],
     solutions: [
       'Eigene Seiten für Neubau, Umbau, Sanierung und Gewerbebau',
-      'Transparenter Ablauf vom Erstgespräch bis zur Übergabe',
+      'Transparenter Ablauf vom Vertriebs-Check bis zur Übergabe',
       'Referenzprojekte mit Fakten, Bildern und Kundenstimme',
       'Anfragestrecke mit Projektart, Ort, Plänen und Zeitraum',
       'Recruiting-Seite für Baustelle, Bauleitung und Ausbildung',

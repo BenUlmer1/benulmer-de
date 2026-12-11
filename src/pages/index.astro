@@ -16,31 +16,32 @@ import { faqSchema } from '../data/schema';
 
 const faqsAll = [
   { q: 'Was ist eine verkaufspsychologische Website?', a: 'Eine verkaufspsychologische Website ist so aufgebaut, dass sie Besucher Schritt für Schritt zu einer Entscheidung führt, meist zu einer Anfrage oder einem Anruf. Grundlage sind Erkenntnisse aus Kaufpsychologie und Conversion-Optimierung: ein klares Nutzenversprechen, glaubwürdige Vertrauensbeweise, das Auflösen typischer Einwände und ein einfacher nächster Schritt. Design und Technik folgen dieser Logik, nicht umgekehrt.' },
-  { q: 'Was kostet eine Website bei Ben Ulmer Webdesign & Consulting?', a: 'Der Preis richtet sich nach Umfang, Seitenanzahl und Funktionen. Nach einem kostenlosen Erstgespräch erhalten Sie von uns ein verbindliches Festpreisangebot, ohne Abrechnung nach Stunden und ohne versteckte Nachträge.' },
-  { q: 'Für welche Unternehmen arbeiten Sie?', a: 'Wir arbeiten für kleine und mittelständische Unternehmen mit etwa 5 bis 100 Mitarbeitern, mit Schwerpunkt auf Handwerksbetrieben (SHK, Elektro, Dach, Maler, Schreiner, Bau) und regionalen Dienstleistern. Unser Sitz ist in der Region Stuttgart, Projekte betreuen wir deutschlandweit.' },
+  { q: 'Was kostet das Anfrage-System?', a: 'Der Preis richtet sich nach Umfang, Seitenanzahl, Automatisierungen und Funktionen. Nach einem kostenlosen Vertriebs-Check erhalten Sie von uns ein verbindliches Festpreisangebot, ohne Abrechnung nach Stunden und ohne versteckte Nachträge.' },
+  { q: 'Für welche Unternehmen arbeiten Sie?', a: 'Wir arbeiten für Unternehmen mit etwa 10 bis 100 Mitarbeitern, die von Kundenanfragen leben, besonders Handwerks- und Baubetriebe (SHK, Elektro, Dach, Maler, Schreiner, Bau), technische Betriebe und regionale Dienstleister. Unser Sitz ist in der Region Stuttgart, Projekte betreuen wir deutschlandweit.' },
   { q: 'Wie unterscheidet sich das von einer normalen Webagentur?', a: 'Klassische Webagenturen starten mit Design und Vorlagen. Wir starten mit Ihren Kunden: Was wollen sie wirklich, was hält sie ab, warum entscheiden sie sich für Sie? Erst daraus entstehen Texte, Struktur und Design. Dazu kommen ein klar vereinbartes Ziel, Tracking ab dem ersten Tag und gezielte Optimierung nach dem Livegang.' },
   { q: 'Können Sie garantieren, dass meine Website mehr Anfragen bringt?', a: 'Nein, und bei jedem Anbieter, der das verspricht, sollten Sie vorsichtig sein. Wie viele Anfragen kommen, hängt auch von Ihrem Markt, Ihrem Angebot und Ihrer Region ab. Was wir zusagen: eine Website, die konsequent auf Anfragen ausgelegt ist, ein klar vereinbartes Ziel und Messung ab dem ersten Tag, damit wir sehen, was wirkt, und gezielt nachbessern können.' },
   { q: 'Wie lange dauert ein Website-Projekt?', a: 'In der Regel nur wenige Wochen vom Kick-off bis zum Livegang. Schnelle Umsetzung ist fester Teil unseres Ansatzes: Strategie, Texte, Design und Technik kommen aus einer Hand, deshalb entfallen lange Abstimmungsschleifen. Den konkreten Zeitplan erhalten Sie mit dem Angebot.' },
   { q: 'Wird die Website auch bei Google und in KI-Suchen wie ChatGPT gefunden?', a: 'Jede Website wird von uns technisch für Suchmaschinen (SEO) und für KI-Suchsysteme wie ChatGPT, Perplexity und Google AI Overviews (GEO) aufgebaut: strukturierte Daten nach Schema.org, schnelle Ladezeiten, klare Antworten auf echte Kundenfragen, eine llms.txt-Datei und saubere lokale Signale. Das schafft die Voraussetzungen, gefunden und genannt zu werden. Platzierungen selbst kann niemand seriös zusagen.' },
 ];
-const faqs = [faqsAll[1], faqsAll[2], faqsAll[4], faqsAll[5], faqsAll[6]];
+const faqSystem = { q: 'Was genau ist das Anfrage-System?', a: 'Das Anfrage-System verbindet vier Bausteine, die sonst einzeln eingekauft werden: eine verkaufspsychologische Website, Sichtbarkeit bei Google und in KI-Suchen (SEO und GEO), eine Anfragestrecke, deren Anfragen vorsortiert und vollständig direkt in Ihr E-Mail-Postfach kommen, und ein Cockpit, das jede Anfrage mit Quelle und Status zeigt. Ihr Kunde erhält dabei sofort eine Bestätigung. Alles kommt aus einer Hand und wird nach dem Start laufend betreut.' };
+const faqs = [faqSystem, faqsAll[1], faqsAll[2], faqsAll[4], faqsAll[6]];
 const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', dachdecker: 'Dach', maler: 'Maler', schreiner: 'Schreiner', bau: 'Bau', fliesenleger: 'Fliesen', zimmerei: 'Zimmerei', 'garten-und-landschaftsbau': 'GaLaBau', metallbau: 'Metallbau' };
 ---
 <Base
-  title="Ben Ulmer Webdesign – Verkaufspsychologische Websites für Handwerk & Mittelstand"
-  description="Websites, die Anfragen bringen sollen: verkaufspsychologisches Webdesign für Handwerksbetriebe und KMU (5–100 Mitarbeiter). Strategie, Texte, Design, SEO & GEO aus einer Hand. Region Stuttgart & deutschlandweit."
+  title="Ben Ulmer Webdesign & Consulting – Anfrage-Systeme für Handwerk & Mittelstand"
+  description="Das Anfrage-System für Betriebe mit 10–100 Mitarbeitern: verkaufspsychologische Website, SEO & GEO, Anfragen direkt ins E-Mail-Postfach und ein Cockpit, das alles zeigt. Aus einer Hand. Region Stuttgart & deutschlandweit."
   schema={[faqSchema(faqs)]}
 >
   <!-- HERO -->
   <section class="hero grain">
     <div class="wrap hero__grid">
       <div class="hero__copy">
-        <p class="eyebrow">Webdesign &amp; Consulting · Region Stuttgart · deutschlandweit</p>
-        <h1>Websites, die <em class="s">verkaufen</em>. Für das Handwerk.</h1>
-        <p class="lead">Verkaufspsychologische Websites für Handwerk und Mittelstand mit 5 bis 100 Mitarbeitern. Strategie, Text, Design und Technik aus einer Hand, mit einem Ziel: passende Anfragen.</p>
+        <p class="eyebrow">Das Anfrage-System für Handwerk &amp; Mittelstand</p>
+        <h1>Ein System, das für Sie <em class="s">verkauft</em>.</h1>
+        <p class="lead">Verkaufspsychologische Website, gefunden bei Google und in KI-Suchen. Jede Anfrage direkt in Ihrem Postfach, alles im Blick im Cockpit. Für Betriebe mit 10 bis 100 Mitarbeitern.</p>
         <div class="btn-row">
-          <a href="/kontakt/" class="btn btn--accent">Kostenloses Erstgespräch <span class="arrow" aria-hidden="true">→</span></a>
-          <a href="/methode/" class="btn btn--ghost">Unsere Methode</a>
+          <a href="/kontakt/" class="btn btn--accent">Kostenloser Vertriebs-Check <span class="arrow" aria-hidden="true">→</span></a>
+          <a href="/leistungen/anfrage-system/" class="btn btn--ghost">So funktioniert das System</a>
         </div>
       </div>
       <div class="hero__visual">
@@ -50,12 +51,12 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
     <div class="wrap">
       <div class="hbar" data-reveal>
         <ul class="hbar__facts" aria-label="Eckdaten">
-          <li><span class="hbar__i" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><rect x="3.5" y="3.5" width="17" height="17" rx="4"/></svg></span><strong>Festpreis</strong><small>Verbindlich vor dem Start, ohne Nachträge.</small></li>
+          <li><span class="hbar__i" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><rect x="3.5" y="3.5" width="17" height="17" rx="4"/></svg></span><strong>Komplett aus einer Hand</strong><small>Website, SEO, GEO, Automatik und Cockpit.</small></li>
           <li><span class="hbar__i" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><strong>In wenigen Wochen live</strong><small>Alles aus einer Hand, ohne lange Schleifen.</small></li>
-          <li><span class="hbar__i" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></span><strong>Für Google &amp; KI gebaut</strong><small>SEO und GEO von Anfang an eingebaut.</small></li>
+          <li><span class="hbar__i" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></span><strong>Festpreis</strong><small>Verbindlich nach dem Vertriebs-Check.</small></li>
         </ul>
         <p class="hbar__trades">
-          <span class="hbar__l">Spezialisiert auf</span>
+          <span class="hbar__l">Stark im Handwerk</span>
           {gewerke.map((g) => <a href={`/webdesign-handwerker/${g.slug}/`} title={`Webdesign für ${g.name}`}>{shortName[g.slug] ?? g.name}</a>)}
         </p>
       </div>
@@ -68,25 +69,25 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
       <div class="head head--split" data-reveal>
         <div class="stack">
           <p class="eyebrow">Die Ausgangslage</p>
-          <h2>Die meisten Firmen-Websites sind <em class="s">teure Visitenkarten</em>.</h2>
+          <h2>Wo heute <em class="s">Aufträge</em> verloren gehen.</h2>
         </div>
-        <p class="lead">Sie sehen ordentlich aus, aber das Telefon klingelt nur, wenn man Sie schon kennt. Der Grund: Niemand hat die Website als Verkäufer geplant.</p>
+        <p class="lead">Selten an der Arbeit selbst. Fast immer auf dem Weg vom ersten Klick bis zur Anfrage.</p>
       </div>
       <div class="grid grid--3">
         <article class="card" data-reveal>
           <span class="num">01</span>
-          <h3>Austauschbare Botschaften</h3>
-          <p>„Qualität und Zuverlässigkeit“ schreibt jeder. Kein Grund, gerade Sie anzurufen.</p>
+          <h3>Nicht gefunden</h3>
+          <p>Google und ChatGPT zeigen andere Betriebe. Sie kommen gar nicht erst in die engere Wahl.</p>
         </article>
         <article class="card" data-reveal>
           <span class="num">02</span>
-          <h3>Keine Führung</h3>
-          <p>Besucher wissen nicht, was sie tun sollen, und sind nach Sekunden beim nächsten Anbieter.</p>
+          <h3>Nicht überzeugt</h3>
+          <p>Die Website sieht ordentlich aus, gibt aber keinen Grund, gerade Sie anzufragen.</p>
         </article>
         <article class="card" data-reveal>
           <span class="num">03</span>
-          <h3>Kein Messpunkt</h3>
-          <p>Ohne Ziel und Messung weiß niemand, ob die Website arbeitet.</p>
+          <h3>Untergegangen</h3>
+          <p>Anfragen kommen verstreut per Telefon, Mail und WhatsApp. Manche bleiben liegen, und niemand weiß, was wirkt.</p>
         </article>
       </div>
     </div>
@@ -96,39 +97,36 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
   <section class="section dark">
     <div class="wrap">
       <div class="head" data-reveal>
-        <p class="eyebrow">Der Unterschied</p>
-        <h2>Nicht einfach eine Website, sondern ein <em class="s">System für Anfragen</em>.</h2>
-        <p class="lead">Erst verstehen wir, was Ihre Kunden überzeugt. Dann wird gestaltet.</p>
+        <p class="eyebrow">Das Anfrage-System</p>
+        <h2>Nicht nur eine Website. Ein <em class="s">System</em>, das verkauft.</h2>
+        <p class="lead">Vier Bausteine, perfekt aufeinander abgestimmt. Komplett aus einer Hand. <a href="/leistungen/anfrage-system/" class="textlink">Mehr dazu →</a></p>
       </div>
-      <div class="vs" data-reveal>
-        <div class="vs__col">
-          <p class="vs__h">Typische Webagentur</p>
-          <ul class="crosses">
-            <li>Startet mit Design und Vorlagen</li>
-            <li>Sie liefern die Texte selbst</li>
-            <li>Ziel: „modern aussehen“</li>
-            <li>Nach dem Launch endet das Projekt</li>
-          </ul>
-        </div>
-        <div class="vs__col vs__col--me">
-          <p class="vs__h">Ben Ulmer Webdesign &amp; Consulting</p>
-          <ul class="checks">
-            <li>Startet mit Ihren Kunden und deren Kaufgründen</li>
-            <li>Texte nach Verkaufspsychologie, von uns geschrieben</li>
-            <li>Ziel: mehr passende Anfragen, messbar gemacht</li>
-            <li>Messung und Optimierung nach dem Livegang</li>
-          </ul>
-        </div>
-      </div>
+      <div data-reveal><PathGraphic /></div>
       <div class="path">
-        <div class="head head--split" data-reveal>
-          <div class="stack">
-            <p class="eyebrow">Verkaufspsychologie, systematisch</p>
-            <h3 class="h-lg">Der Weg vom Besucher zur Anfrage.</h3>
-          </div>
-          <p class="lead">Für jeden Schritt planen wir die passenden Inhalte. So arbeitet Ihre Website wie Ihr bester Verkäufer. <a href="/leistungen/verkaufspsychologische-website/" class="textlink">Mehr dazu →</a></p>
+        <div class="head" data-reveal>
+          <p class="eyebrow">Der Unterschied</p>
+          <h3 class="h-lg">Mehr als eine Website.</h3>
         </div>
-        <div data-reveal><PathGraphic /></div>
+        <div class="vs" data-reveal>
+          <div class="vs__col">
+            <p class="vs__h">Website vom Webdesigner</p>
+            <ul class="crosses">
+              <li>Endet beim Kontaktformular</li>
+              <li>Anfragen landen irgendwo</li>
+              <li>Kein Überblick, was wirkt</li>
+              <li>Nach dem Launch ist Schluss</li>
+            </ul>
+          </div>
+          <div class="vs__col vs__col--me">
+            <p class="vs__h">Anfrage-System von Ben Ulmer</p>
+            <ul class="checks">
+              <li>Geht bis in Ihr Postfach</li>
+              <li>Jede Anfrage vorsortiert und vollständig</li>
+              <li>Cockpit mit Quelle und Status</li>
+              <li>Laufende Betreuung und Optimierung</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -139,14 +137,14 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
       <div class="head head--split" data-reveal>
         <div class="stack">
           <p class="eyebrow">Leistungen</p>
-          <h2>Alles, was aus Besuchern <em class="s">Kunden</em> macht.</h2>
+          <h2>Das System und seine <em class="s">Erweiterungen</em>.</h2>
         </div>
-        <p class="lead">Vier Leistungen, ein Ziel: aus Sichtbarkeit werden Anfragen, aus Anfragen Aufträge.</p>
+        <p class="lead">Im Zentrum steht das Anfrage-System. Alles andere baut darauf auf.</p>
       </div>
       <div class="grid grid--2">
         {services.map((s) => (
-          <a class="card svc" href={(s as any).href ?? `/leistungen/${s.slug}/`} data-reveal>
-            <div class="svc__top"><ServiceIcon name={s.slug} /><h3>{s.title}</h3></div>
+          <a class={`card svc${(s as any).tag ? ' svc--main' : ''}`} href={(s as any).href ?? `/leistungen/${s.slug}/`} data-reveal>
+            <div class="svc__top"><ServiceIcon name={s.slug} />{(s as any).tag && <span class="svc__tag">{(s as any).tag}</span>}<h3>{s.title}</h3></div>
             <p>{s.short}</p>
             <span class="more">Mehr erfahren <span aria-hidden="true">→</span></span>
           </a>
@@ -212,12 +210,13 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
     <div class="wrap split">
       <div data-reveal><MeasureGraphic /></div>
       <div class="stack" data-reveal>
-        <p class="eyebrow">Messbar statt Bauchgefühl</p>
-        <h2>Sie sehen, was Ihre Website <em class="s">leistet</em>.</h2>
-        <p class="lead">Ab Tag eins sehen Sie, woher Anfragen kommen. Datenschutzfreundlich und ohne Statistik-Studium.</p>
+        <p class="eyebrow">Postfach &amp; Cockpit</p>
+        <h2>Jede Anfrage im Postfach. Und alles im <em class="s">Cockpit</em>.</h2>
+        <p class="lead">Anfragen kommen sofort per E-Mail zu Ihnen. Im Cockpit sehen Sie dazu, woher sie kommen und was daraus wird.</p>
         <ul class="checks">
-          <li>Jede Anfrage mit Quelle und Einstiegsseite</li>
-          <li>Klare Grundlage für jede Optimierung</li>
+          <li>Sofort per E-Mail, mit allen Infos und Fotos</li>
+          <li>Automatische Bestätigung an Ihren Kunden</li>
+          <li>Quelle und Status jeder Anfrage, datenschutzfreundlich</li>
         </ul>
       </div>
     </div>
@@ -229,22 +228,20 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
       <div class="head head--split" data-reveal>
         <div class="stack">
           <p class="eyebrow">Die Methode</p>
-          <h2>Fünf Schritte von der Visitenkarte zum <em class="s">Vertriebskanal</em>.</h2>
+          <h2>In drei Schritten zu Ihrem <em class="s">System</em>.</h2>
         </div>
-        <p class="lead">Jedes Projekt folgt derselben Struktur. Sie wissen immer, wo wir stehen.</p>
+        <p class="lead">Klarer Ablauf, fester Preis. Sie wissen immer, wo wir stehen.</p>
       </div>
       <ol class="steps">
         {[
-          ['Verstehen', 'Markt, Wettbewerb und Ihre besten Kunden.'],
-          ['Positionieren', 'Ein Angebot, das sich klar abhebt.'],
-          ['Texten', 'Struktur und Texte nach Kaufpsychologie.'],
-          ['Gestalten & Bauen', 'Hochwertiges Design, schnelle Technik.'],
-          ['Messen & Optimieren', 'Messen ab Tag eins, gezielt verbessern.'],
+          ['Vertriebs-Check', 'Kostenlos: Wir finden gemeinsam, wo heute Anfragen verloren gehen.'],
+          ['Umsetzung', 'Website, SEO, GEO, Automatik und Cockpit. Festpreis, in wenigen Wochen.'],
+          ['Betreuung', 'Wir halten alles am Laufen und verbessern anhand echter Zahlen.'],
         ].map(([t, d], i) => (
           <li data-reveal><span class="steps__n">0{i + 1}</span><h3>{t}</h3><p>{d}</p></li>
         ))}
       </ol>
-      <p class="mt-2"><a href="/methode/" class="textlink">Die Methode im Detail →</a></p>
+      <p class="mt-2"><a href="/methode/" class="textlink">Unsere Methode im Detail →</a></p>
     </div>
   </section>
 
@@ -344,6 +341,9 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
 
   .svc__top { display: flex; justify-content: space-between; gap: 1rem; align-items: start; flex-wrap: wrap; }
   .svc__top { flex-direction: column; gap: 1.1rem; }
+  .svc--main { border-top: 3px solid var(--accent); background: linear-gradient(180deg, var(--accent-soft), var(--white) 70%); }
+  @media (min-width: 720px) { .svc--main { grid-column: 1 / -1; } .svc--main p { max-width: 60ch; font-size: var(--step-1); } .svc--main h3 { font-size: var(--step-3); } }
+  .svc__tag { align-self: start; font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); background: var(--white); border: 1px solid rgba(59,91,219,.35); padding: .3rem .7rem; border-radius: 99px; }
   .svc__top :global(svg) { box-sizing: content-box; padding: 10px; border-radius: 12px; background: var(--paper); border: 1px solid var(--line); }
   .trades2 { display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
   .trade { position: relative; display: grid; grid-template-columns: 56px 1fr; gap: 0.2rem 1.1rem; align-items: center; padding: 1.3rem 1.4rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); text-decoration: none; transition: border-color .25s, transform .25s, box-shadow .25s; }

@@ -1,0 +1,69 @@
+---
+import Service from '../../layouts/Service.astro';
+import PathGraphic from '../../components/graphics/PathGraphic.astro';
+---
+<Service
+  seoTitle="Anfrage-System für Handwerk & Mittelstand – Website, SEO, GEO, Automatisierung, Cockpit"
+  description="Das Anfrage-System von Ben Ulmer Webdesign & Consulting: verkaufspsychologische Website mit SEO und GEO, vorsortierte Anfragen direkt ins E-Mail-Postfach, automatische Bestätigung und ein Cockpit mit Quelle und Status jeder Anfrage. Für Betriebe mit 10–100 Mitarbeitern."
+  path="/leistungen/anfrage-system/"
+  crumbs={[{ name: 'Leistungen', path: '/leistungen/' }, { name: 'Anfrage-System', path: '/leistungen/anfrage-system/' }]}
+  eyebrow="Das Komplettsystem"
+  h1="Ihr bester <em>Vertriebs&shy;mitarbeiter</em>."
+  lead="Eine Website allein reicht heute nicht mehr. Wir bauen Ihnen den ganzen Weg: gefunden werden, überzeugen, Anfrage direkt ins Postfach, alles im Cockpit."
+  tldr="Das Anfrage-System von Ben Ulmer Webdesign &amp; Consulting verbindet vier Bausteine: eine verkaufspsychologische Website, Sichtbarkeit bei Google und in KI-Suchen (SEO und GEO), eine Anfragestrecke mit automatischer E-Mail an Sie und Bestätigung an den Kunden sowie ein Cockpit, das jede Anfrage mit Quelle und Status zeigt. Umsetzung in wenigen Wochen, danach laufende Betreuung."
+  serviceName="Anfrage-System (Website, SEO, GEO, Automatisierung, Cockpit)"
+  serviceType="Digitaler Vertrieb / Lead-Management"
+  problemTitle="Wo heute Aufträge verloren gehen."
+  problems={[
+    'Kunden finden Sie nicht, weil Google und KI andere Betriebe zeigen',
+    'Die Website überzeugt nicht, Besucher gehen zum Nächsten',
+    'Anfragen kommen verstreut per Telefon, Mail und WhatsApp und bleiben liegen',
+    'Niemand weiß, woher die guten Aufträge eigentlich kommen',
+  ]}
+  solutionTitle="Ein System, das für Sie verkauft."
+  solutions={[
+    'Gefunden bei Google, in Maps und in KI-Antworten',
+    'Eine Website, die in Sekunden überzeugt',
+    'Jede Anfrage vorsortiert und sofort in Ihrem Postfach',
+    'Alles auf einen Blick im Cockpit',
+  ]}
+  blocksTitle="Vier Bausteine, <em class='s'>ein</em> System."
+  blocks={[
+    { t: 'Gefunden werden', d: 'Eigene Seiten für jede Leistung und Region, technisch sauber für Google (SEO) und KI-Suchen wie ChatGPT (GEO), dazu Ihr Google-Profil.' },
+    { t: 'Überzeugen', d: 'Eine verkaufspsychologische Website: klare Botschaft, echte Projekte, Bewertungen und Antworten auf jedes Bedenken. Schnell auf jedem Handy.' },
+    { t: 'Anfrage ins Postfach', d: 'Eine geführte Anfragestrecke statt leerem Formular. Die Anfrage kommt mit allen Infos per E-Mail zu Ihnen, Ihr Kunde erhält sofort eine Bestätigung.' },
+    { t: 'Cockpit', d: 'Jede Anfrage mit Quelle, Einstiegsseite und Status. Dazu Besucher und Kanäle, datenschutzfreundlich gemessen. So sehen Sie, was funktioniert.' },
+    { t: 'Automatisierungen', d: 'Je nach Betrieb: Erinnerungen ans Nachfassen von Angeboten, Terminbuchung, Bitte um Google-Bewertung nach Projektende.' },
+    { t: 'Betreuung', d: 'Technik, Sicherheit und laufende Verbesserungen anhand echter Zahlen. Ein kurzer Blick auf die Zahlen jeden Monat.' },
+  ]}
+  includes={[
+    'Kostenloser Vertriebs-Check vorab',
+    'Strategie und Texte nach Verkaufspsychologie',
+    'Individuelles Design, schnelle Technik',
+    'SEO und GEO, strukturierte Daten, llms.txt',
+    'Geführte Anfragestrecke',
+    'Anfrage per E-Mail an Sie',
+    'Automatische Bestätigung an Ihren Kunden',
+    'Cockpit mit Quelle und Status jeder Anfrage',
+    'Datenschutzfreundliche Besucherstatistik',
+    'Laufende Betreuung und Optimierung',
+  ]}
+  faqs={[
+    { q: 'Was ist der Unterschied zu einer normalen Website?', a: 'Eine normale Website endet beim Kontaktformular. Das Anfrage-System geht weiter: Anfragen kommen vorsortiert und vollständig in Ihr Postfach, Ihr Kunde bekommt sofort eine Bestätigung, und im Cockpit sehen Sie, woher jede Anfrage kommt und was daraus wird.' },
+    { q: 'Können Sie eine bestimmte Zahl an Anfragen zusagen?', a: 'Nein. Wie viele Anfragen kommen, hängt auch von Ihrem Markt, Ihrem Angebot und Ihrer Region ab. Was wir zusagen: Jede Anfrage, die kommt, landet sofort und vollständig bei Ihnen, und Sie sehen, welcher Kanal wirkt.' },
+    { q: 'Muss ich neue Software lernen?', a: 'Nein. Anfragen kommen wie gewohnt per E-Mail. Das Cockpit ist eine einfache Übersicht im Browser, die Sie nutzen können, aber nicht müssen.' },
+    { q: 'Wie lange dauert die Umsetzung?', a: 'In der Regel wenige Wochen. Den genauen Zeitplan und einen Festpreis erhalten Sie nach dem kostenlosen Vertriebs-Check.' },
+  ]}
+  cta={{ title: 'Wo verliert Ihr Betrieb heute Anfragen?', text: 'Im kostenlosen Vertriebs-Check gehen wir gemeinsam den Weg einer Anfrage durch, von der Suche bis zum Auftrag. Sie sehen, wo es hakt. Ehrlich und ohne Verkaufsdruck.', button: 'Vertriebs-Check anfragen' }}
+
+>
+  <section class="section dark">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <p class="eyebrow">So arbeitet das System</p>
+        <h2>Vom ersten Klick bis in Ihr <em class="s">Postfach</em>.</h2>
+      </div>
+      <div data-reveal><PathGraphic /></div>
+    </div>
+  </section>
+</Service>

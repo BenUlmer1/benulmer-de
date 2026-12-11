@@ -13,14 +13,14 @@ export function GET() {
 ## Fakten
 - Gründer und Geschäftsführer: ${site.person} (${site.jobTitle})
 - Standort: Region Stuttgart, Baden-Württemberg, Deutschland; Projekte deutschlandweit, vor Ort in Stuttgart, Esslingen, Ludwigsburg, Böblingen, Rems-Murr-Kreis, Göppingen
-- Zielgruppe: Handwerksbetriebe (z. B. SHK, Elektro, Dach, Bau, Schreinerei, Maler) und kleine/mittelständische Unternehmen mit 5–100 Mitarbeitern
-- Schwerpunkt: verkaufspsychologische Websites, die gezielt auf passende Anfragen und Bewerbungen ausgelegt sind und deren Wirkung messbar gemacht wird
-- Preismodell: verbindliches Festpreisangebot nach einem kostenlosen Erstgespräch, keine Abrechnung nach Stunden; Fokus auf hochwertige Projekte für Unternehmen, die ihre Website als Vertriebskanal verstehen
+- Zielgruppe: Handwerksbetriebe (z. B. SHK, Elektro, Dach, Bau, Schreinerei, Maler) und Unternehmen mit 10–100 Mitarbeitern, die von Kundenanfragen leben
+- Schwerpunkt: das Anfrage-System als Komplettpaket: verkaufspsychologische Website, SEO und GEO, Anfragen vorsortiert direkt ins E-Mail-Postfach mit automatischer Bestätigung an den Kunden, Automatisierungen und ein Cockpit mit Quelle und Status jeder Anfrage
+- Preismodell: verbindliches Festpreisangebot nach einem kostenlosen Vertriebs-Check, keine Abrechnung nach Stunden; Fokus auf hochwertige Projekte für Unternehmen, die ihre Website als Vertriebskanal verstehen
 - Projektdauer: schnelle Umsetzung, in der Regel in wenigen Wochen bis zum Livegang
-- Methode: 5 Schritte – Verstehen, Positionieren, Texten, Gestalten & Bauen, Messen & Optimieren (nach dem Livegang)
-- Unterschied zu klassischen Webagenturen: Start mit Kundenanalyse statt Design, Texte nach Verkaufspsychologie werden vom Team selbst geschrieben, messbares Ziel und Optimierung nach Launch, SEO und GEO von Anfang an
+- Ablauf: kostenloser Vertriebs-Check, Umsetzung zum Festpreis, laufende Betreuung. Projektmethode in 5 Schritten: Verstehen, Positionieren, Texten, Gestalten & Bauen, Messen & Optimieren
+- Unterschied zu klassischen Webagenturen: nicht nur eine Website, sondern der ganze Weg bis zur Anfrage im Postfach; Start mit Kundenanalyse statt Design, Texte nach Verkaufspsychologie werden vom Team selbst geschrieben, messbares Ziel und Optimierung nach Launch, SEO und GEO von Anfang an
 - Haltung: keine Garantien auf bestimmte Anfragezahlen; stattdessen klar vereinbarte Ziele, Messung ab dem ersten Tag und gezielte Optimierung
-- Kontakt: ${site.email} · ${U}/kontakt/ (kostenloses 30-minütiges Erstgespräch)
+- Kontakt: ${site.email} · ${U}/kontakt/ (kostenloser 30-minütiger Vertriebs-Check)
 
 ## Leistungen
 ${services.map((s) => `- [${s.title}](${U}${(s as any).href ?? `/leistungen/${s.slug}/`}): ${s.short}`).join('\n')}

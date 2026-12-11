@@ -5,8 +5,8 @@ const crumbs = [{ name: 'Kontakt', path: '/kontakt/' }];
 const choice = (name: string, opts: string[], required = true) => opts.map((o, i) => ({ name, o, i, required }));
 ---
 <Base
-  title="Kontakt – Kostenloses Erstgespräch vereinbaren"
-  description="Projekt anfragen bei Ben Ulmer Webdesign & Consulting: kostenloses 30-minütiges Erstgespräch zu Website, Kundenportal oder Meta Ads. Persönliche Rückmeldung zeitnah."
+  title="Kontakt – Kostenlosen Vertriebs-Check vereinbaren"
+  description="Projekt anfragen bei Ben Ulmer Webdesign & Consulting: kostenloser 30-minütiger Vertriebs-Check zu Website, Anfragen, Automatisierung und Cockpit. Persönliche Rückmeldung zeitnah."
   crumbs={crumbs}
   pageType="ContactPage"
 >
@@ -20,7 +20,7 @@ const choice = (name: string, opts: string[], required = true) => opts.map((o, i
         <ol class="kt__next">
           <li><strong>Anfrage senden</strong><span>dauert etwa 2 Minuten</span></li>
           <li><strong>Zeitnahe Rückmeldung</strong><span>persönlich, nicht automatisiert</span></li>
-          <li><strong>30 Minuten Erstgespräch</strong><span>kostenlos per Telefon oder Video</span></li>
+          <li><strong>30 Minuten Vertriebs-Check</strong><span>kostenlos per Telefon oder Video</span></li>
           <li><strong>Festpreisangebot</strong><span>wenn es für beide passt</span></li>
         </ol>
         <div class="kt__direct">
@@ -46,7 +46,7 @@ const choice = (name: string, opts: string[], required = true) => opts.map((o, i
           <div class="field">
             <fieldset class="choices">
               <legend>Worum geht es?</legend>
-              {choice('leistung', ['Neue Website', 'Website-Relaunch', 'Kundenportal', 'Meta Ads / Recruiting', 'Noch unsicher']).map((c) => (
+              {choice('leistung', ['Komplettes Anfrage-System', 'Neue Website oder Relaunch', 'Anfragen automatisieren / Cockpit', 'Kundenportal', 'Meta Ads / Recruiting', 'Noch unsicher']).map((c) => (
                 <label class="choice"><input type="radio" name={c.name} value={c.o} required={c.i === 0} /><span>{c.o}</span></label>
               ))}
             </fieldset>

@@ -6,16 +6,16 @@ import { services } from '../../data/site';
 const crumbs = [{ name: 'Leistungen', path: '/leistungen/' }];
 ---
 <Base
-  title="Leistungen – Websites, Kundenportale & Meta Ads"
-  description="Leistungen von Ben Ulmer Webdesign & Consulting: verkaufspsychologische Websites, Webdesign für Handwerker, Kundenportale und Meta Ads. Für KMU mit 5–100 Mitarbeitern."
+  title="Leistungen – Anfrage-System, Websites, Kundenportale & Meta Ads"
+  description="Leistungen von Ben Ulmer Webdesign & Consulting: das Anfrage-System aus Website, SEO & GEO, Anfragen direkt ins Postfach und Cockpit. Dazu Kundenportale und Meta Ads. Für Betriebe mit 10–100 Mitarbeitern."
   crumbs={crumbs}
   pageType="CollectionPage"
 >
-  <PageHero eyebrow="Leistungen" title="Alles, was aus Besuchern <em>Kunden</em> macht." lead="Im Zentrum steht die verkaufspsychologische Website. Kundenportale und Kampagnen bauen darauf auf, alles aus einer Hand." crumbs={crumbs} />
+  <PageHero eyebrow="Leistungen" title="Ein System. Und seine <em>Erweiterungen</em>." lead="Im Zentrum steht das Anfrage-System. Kundenportale und Kampagnen bauen darauf auf, alles aus einer Hand." crumbs={crumbs} />
   <section class="section" style="padding-top:0">
     <div class="wrap grid grid--2">
       {services.map((s) => (
-        <a class="card" href={(s as any).href ?? `/leistungen/${s.slug}/`} data-reveal>
+        <a class="card" href={(s as any).href ?? `/leistungen/${s.slug}/`} data-reveal style={(s as any).tag ? 'grid-column:1/-1;border-top:3px solid var(--accent)' : ''}>
           <h2 style="font-size:var(--step-3)">{s.title}</h2>
           <p>{s.short}</p>
           <span class="more">Details ansehen <span aria-hidden="true">→</span></span>
@@ -26,7 +26,7 @@ const crumbs = [{ name: 'Leistungen', path: '/leistungen/' }];
   <section class="section white">
     <div class="wrap--narrow prose">
       <h2>Was alle Leistungen gemeinsam haben</h2>
-      <p>Egal ob Website, Portal oder Kampagne: Jedes Projekt beginnt mit der Frage, was Ihre Kunden zum Kauf bewegt. Daraus leiten sich Texte, Struktur und Gestaltung ab. Jedes Projekt bekommt ein messbares Ziel, zum Beispiel eine bestimmte Anzahl qualifizierter Anfragen pro Monat, und wird nach dem Start anhand echter Zahlen verbessert.</p>
+      <p>Egal ob System, Portal oder Kampagne: Jedes Projekt beginnt mit der Frage, was Ihre Kunden zum Kauf bewegt und wo heute Anfragen verloren gehen. Jede Anfrage landet direkt in Ihrem Postfach und im Cockpit. So sehen Sie, was wirkt, und wir verbessern anhand echter Zahlen.</p>
       <p>Mehr dazu in der Beschreibung der <a href="/methode/">5-Schritte-Methode</a>.</p>
     </div>
   </section>

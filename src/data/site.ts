@@ -8,10 +8,10 @@ export const site = {
   brand: 'Ben Ulmer Webdesign & Consulting',
   brandShort: 'Ben Ulmer',
   person: 'Ben Ulmer',
-  jobTitle: 'Webdesigner & Conversion-Berater',
-  tagline: 'Verkaufspsychologische Websites für Handwerk und Mittelstand',
+  jobTitle: 'Berater für digitalen Vertrieb & Webdesign',
+  tagline: 'Anfrage-Systeme für Handwerk und Mittelstand: Website, SEO & GEO, Automatisierung und Cockpit',
   description:
-    'Ben Ulmer Webdesign & Consulting entwickelt verkaufspsychologische Websites für Handwerksbetriebe und mittelständische Unternehmen (5–100 Mitarbeiter), mit Fokus auf passende Anfragen statt hübscher Visitenkarten. Strategie, Texte, Design, SEO und GEO aus einer Hand. Sitz in der Region Stuttgart, Projekte in ganz Deutschland.',
+    'Ben Ulmer Webdesign & Consulting baut Anfrage-Systeme für Handwerksbetriebe und mittelständische Unternehmen (10–100 Mitarbeiter): eine verkaufspsychologische Website mit SEO und GEO, Anfragen, die vorsortiert direkt ins E-Mail-Postfach kommen, Automatisierungen und ein Cockpit, das zeigt, woher Anfragen kommen. Alles aus einer Hand. Sitz in der Region Stuttgart, Projekte in ganz Deutschland.',
 
   // Kontakt
   email: 'kontakt@benulmer-webdesign.de',
@@ -56,24 +56,30 @@ export const nav = [
 
 export const services = [
   {
+    slug: 'anfrage-system',
+    title: 'Das Anfrage-System',
+    short: 'Das Komplettpaket: Website, SEO und GEO, Anfragen direkt ins Postfach und ein Cockpit für den Überblick.',
+    tag: 'Komplettsystem',
+  },
+  {
     slug: 'verkaufspsychologische-website',
     title: 'Verkaufspsychologische Website',
-    short: 'Websites, die Besucher gezielt zur Anfrage führen. Mit Texten nach Kaufpsychologie.',
+    short: 'Das Herzstück des Systems: eine Website, die Besucher gezielt zur Anfrage führt.',
   },
   {
     slug: 'webdesign-handwerker',
-    title: 'Webdesign für Handwerker',
-    short: 'Lokal sichtbar, mit Anfragestrecke statt leerem Kontaktformular. Für Aufträge und Bewerbungen.',
+    title: 'Für Handwerksbetriebe',
+    short: 'Das Anfrage-System, zugeschnitten auf Ihr Gewerk. Für Aufträge und Bewerbungen.',
     href: '/webdesign-handwerker/',
   },
   {
     slug: 'kundenportal',
     title: 'Kundenportale',
-    short: 'Dokumente, Projektstatus und Freigaben für Ihre Kunden an einem sicheren Ort.',
+    short: 'Die Erweiterung nach dem Auftrag: Dokumente, Status und Freigaben an einem Ort.',
   },
   {
     slug: 'meta-ads',
     title: 'Meta Ads & Lead-Kampagnen',
-    short: 'Facebook- und Instagram-Kampagnen mit passender Landingpage. Für Aufträge oder Fachkräfte.',
+    short: 'Mehr Tempo für das System: Kampagnen auf Facebook und Instagram, die direkt in Ihre Anfragestrecke laufen.',
   },
 ];
