@@ -13,6 +13,10 @@ const path = `/ratgeber/${slug}/`;
 const crumbs = [{ name: 'Ratgeber', path: '/ratgeber/' }, { name: a.title, path }];
 const fmt = (d: string) => new Date(d).toLocaleDateString('de-DE', { day: '2-digit', month: 'long', year: 'numeric' });
 const others = articles.filter((x) => x.slug !== slug).slice(0, 3);
+// Überschrift max. 3 Zeilen: Haupttitel groß, Zusatz (nach ':' bzw. '?') kleiner darunter.
+const _m0 = a.title.match(/^(.+?[?:])\s+(.+)$/); const _m = _m0 && _m0[1].length >= 12 ? _m0 : null;
+const tMain = _m ? (_m[1].endsWith(':') ? _m[1].slice(0, -1) : _m[1]) : a.title;
+const tSub = _m ? _m[2] : '';
 ---
 <Base
   title={a.title}
@@ -25,7 +29,7 @@ const others = articles.filter((x) => x.slug !== slug).slice(0, 3);
     <header class="ah">
       <div class="wrap--narrow">
         <nav class="crumbs" aria-label="Brotkrümelnavigation"><ol><li><a href="/">Start</a></li><li><a href="/ratgeber/">Ratgeber</a></li></ol></nav>
-        <h1>{a.title}</h1>
+        <h1>{tMain}{tSub && <span class="ah__sub">{tSub}</span>}</h1>
         <p class="lead">{a.description}</p>
         <div class="ah__meta">
           <span class="ah__av" aria-hidden="true">BU</span>
@@ -65,7 +69,8 @@ const others = articles.filter((x) => x.slug !== slug).slice(0, 3);
 </Base>
 <style>
   .ah { padding-block: clamp(2rem, 1.5rem + 2vw, 3rem) 3rem; }
-  .ah h1 { font-size: var(--step-4); margin-top: 3rem; }
+  .ah h1 { font-size: clamp(2rem, 1.5rem + 2.4vw, 3.6rem); margin-top: 3rem; }
+  .ah__sub { display: block; margin-top: .5rem; font-size: .5em; font-weight: 560; letter-spacing: -.015em; line-height: 1.25; color: var(--muted); }
   .ah .lead { margin-top: 1.5rem; max-width: none; }
   .ah__meta { display: flex; gap: 0.9rem; align-items: center; margin-top: 2rem; font-size: var(--step--1); color: var(--muted); }
   .ah__meta a { text-decoration: none; color: var(--ink); }

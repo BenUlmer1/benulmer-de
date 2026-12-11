@@ -26,7 +26,7 @@ export const articles = [
   },
   {
     slug: 'geo-sichtbar-in-chatgpt-und-ki-suche',
-    title: 'GEO: So wird Ihr Unternehmen in ChatGPT & KI-Suchen empfohlen',
+    title: 'GEO: So empfehlen ChatGPT & Co. Ihr Unternehmen',
     description: 'Was Generative Engine Optimization (GEO) ist, wie ChatGPT, Perplexity und Google AI Overviews Anbieter auswählen und was KMU konkret tun können, um dort genannt zu werden.',
     published: '2026-12-08',
     modified: '2026-12-08',

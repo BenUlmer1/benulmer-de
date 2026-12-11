@@ -14,7 +14,7 @@ import ServiceIcon from '../components/graphics/ServiceIcon.astro';
 import TradeIcon from '../components/graphics/TradeIcon.astro';
 import { faqSchema } from '../data/schema';
 
-const faqs = [
+const faqsAll = [
   { q: 'Was ist eine verkaufspsychologische Website?', a: 'Eine verkaufspsychologische Website ist so aufgebaut, dass sie Besucher Schritt für Schritt zu einer Entscheidung führt, meist zu einer Anfrage oder einem Anruf. Grundlage sind Erkenntnisse aus Kaufpsychologie und Conversion-Optimierung: ein klares Nutzenversprechen, glaubwürdige Vertrauensbeweise, das Auflösen typischer Einwände und ein einfacher nächster Schritt. Design und Technik folgen dieser Logik, nicht umgekehrt.' },
   { q: 'Was kostet eine Website bei Ben Ulmer Webdesign & Consulting?', a: 'Der Preis richtet sich nach Umfang, Seitenanzahl und Funktionen. Nach einem kostenlosen Erstgespräch erhalten Sie von uns ein verbindliches Festpreisangebot, ohne Abrechnung nach Stunden und ohne versteckte Nachträge.' },
   { q: 'Für welche Unternehmen arbeiten Sie?', a: 'Wir arbeiten für kleine und mittelständische Unternehmen mit etwa 5 bis 100 Mitarbeitern, mit Schwerpunkt auf Handwerksbetrieben (SHK, Elektro, Dach, Maler, Schreiner, Bau) und regionalen Dienstleistern. Unser Sitz ist in der Region Stuttgart, Projekte betreuen wir deutschlandweit.' },
@@ -23,6 +23,7 @@ const faqs = [
   { q: 'Wie lange dauert ein Website-Projekt?', a: 'In der Regel nur wenige Wochen vom Kick-off bis zum Livegang. Schnelle Umsetzung ist fester Teil unseres Ansatzes: Strategie, Texte, Design und Technik kommen aus einer Hand, deshalb entfallen lange Abstimmungsschleifen. Den konkreten Zeitplan erhalten Sie mit dem Angebot.' },
   { q: 'Wird die Website auch bei Google und in KI-Suchen wie ChatGPT gefunden?', a: 'Jede Website wird von uns technisch für Suchmaschinen (SEO) und für KI-Suchsysteme wie ChatGPT, Perplexity und Google AI Overviews (GEO) aufgebaut: strukturierte Daten nach Schema.org, schnelle Ladezeiten, klare Antworten auf echte Kundenfragen, eine llms.txt-Datei und saubere lokale Signale. Das schafft die Voraussetzungen, gefunden und genannt zu werden. Platzierungen selbst kann niemand seriös zusagen.' },
 ];
+const faqs = [faqsAll[1], faqsAll[2], faqsAll[4], faqsAll[5], faqsAll[6]];
 const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', dachdecker: 'Dach', maler: 'Maler', schreiner: 'Schreiner', bau: 'Bau', fliesenleger: 'Fliesen', zimmerei: 'Zimmerei', 'garten-und-landschaftsbau': 'GaLaBau', metallbau: 'Metallbau' };
 ---
 <Base
@@ -35,8 +36,8 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
     <div class="wrap hero__grid">
       <div class="hero__copy">
         <p class="eyebrow">Webdesign &amp; Consulting · Region Stuttgart · deutschlandweit</p>
-        <h1>Websites, die <em class="s">verkaufen</em>. Für Handwerk und Mittelstand.</h1>
-        <p class="lead">Wir entwickeln verkaufspsychologische Websites für Handwerksbetriebe und Unternehmen mit 5 bis 100 Mitarbeitern. Strategie, Texte, Design und Technik aus einer Hand, ausgerichtet auf ein einziges Ziel: passende Anfragen.</p>
+        <h1>Websites, die <em class="s">verkaufen</em>. Für das Handwerk.</h1>
+        <p class="lead">Verkaufspsychologische Websites für Handwerk und Mittelstand mit 5 bis 100 Mitarbeitern. Strategie, Text, Design und Technik aus einer Hand, mit einem Ziel: passende Anfragen.</p>
         <div class="btn-row">
           <a href="/kontakt/" class="btn btn--accent">Kostenloses Erstgespräch <span class="arrow" aria-hidden="true">→</span></a>
           <a href="/methode/" class="btn btn--ghost">Unsere Methode</a>
@@ -49,9 +50,9 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
     <div class="wrap">
       <div class="hbar" data-reveal>
         <ul class="hbar__facts" aria-label="Eckdaten">
-          <li><span class="hbar__i" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><rect x="3.5" y="3.5" width="17" height="17" rx="4"/></svg></span><strong>Festpreis</strong><small>Verbindlich vor dem Start. Keine Stundenzettel, keine Nachträge.</small></li>
-          <li><span class="hbar__i" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><strong>In wenigen Wochen live</strong><small>Strategie, Text, Design und Technik aus einer Hand.</small></li>
-          <li><span class="hbar__i" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></span><strong>Für Google &amp; KI gebaut</strong><small>SEO und GEO von der ersten Zeile an, nicht nachträglich.</small></li>
+          <li><span class="hbar__i" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><rect x="3.5" y="3.5" width="17" height="17" rx="4"/></svg></span><strong>Festpreis</strong><small>Verbindlich vor dem Start, ohne Nachträge.</small></li>
+          <li><span class="hbar__i" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><strong>In wenigen Wochen live</strong><small>Alles aus einer Hand, ohne lange Schleifen.</small></li>
+          <li><span class="hbar__i" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></span><strong>Für Google &amp; KI gebaut</strong><small>SEO und GEO von Anfang an eingebaut.</small></li>
         </ul>
         <p class="hbar__trades">
           <span class="hbar__l">Spezialisiert auf</span>
@@ -69,23 +70,23 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
           <p class="eyebrow">Die Ausgangslage</p>
           <h2>Die meisten Firmen-Websites sind <em class="s">teure Visitenkarten</em>.</h2>
         </div>
-        <p class="lead">Sie sehen ordentlich aus, doch das Telefon klingelt nur, wenn jemand Sie ohnehin schon kennt. Das liegt selten am Design. Es liegt daran, dass niemand die Website als Verkäufer geplant hat.</p>
+        <p class="lead">Sie sehen ordentlich aus, aber das Telefon klingelt nur, wenn man Sie schon kennt. Der Grund: Niemand hat die Website als Verkäufer geplant.</p>
       </div>
       <div class="grid grid--3">
         <article class="card" data-reveal>
           <span class="num">01</span>
           <h3>Austauschbare Botschaften</h3>
-          <p>„Qualität, Zuverlässigkeit, Kundenzufriedenheit“ steht bei jedem Wettbewerber. Interessenten finden keinen Grund, gerade Sie anzurufen.</p>
+          <p>„Qualität und Zuverlässigkeit“ schreibt jeder. Kein Grund, gerade Sie anzurufen.</p>
         </article>
         <article class="card" data-reveal>
           <span class="num">02</span>
           <h3>Keine Führung</h3>
-          <p>Besucher wissen nicht, was sie als Nächstes tun sollen. Nach wenigen Sekunden sind sie zurück bei Google, beim nächsten Anbieter.</p>
+          <p>Besucher wissen nicht, was sie tun sollen, und sind nach Sekunden beim nächsten Anbieter.</p>
         </article>
         <article class="card" data-reveal>
           <span class="num">03</span>
           <h3>Kein Messpunkt</h3>
-          <p>Ohne Ziel und Tracking weiß niemand, ob die Website arbeitet. Entscheidungen fallen nach Bauchgefühl, Potenzial bleibt liegen.</p>
+          <p>Ohne Ziel und Messung weiß niemand, ob die Website arbeitet.</p>
         </article>
       </div>
     </div>
@@ -97,7 +98,7 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
       <div class="head" data-reveal>
         <p class="eyebrow">Der Unterschied</p>
         <h2>Nicht einfach eine Website, sondern ein <em class="s">System für Anfragen</em>.</h2>
-        <p class="lead">Der Unterschied zu einer klassischen Webagentur liegt in der Reihenfolge: Zuerst verstehen wir, was Ihre Kunden zur Entscheidung bringt. Erst dann wird gestaltet.</p>
+        <p class="lead">Erst verstehen wir, was Ihre Kunden überzeugt. Dann wird gestaltet.</p>
       </div>
       <div class="vs" data-reveal>
         <div class="vs__col">
@@ -106,18 +107,16 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
             <li>Startet mit Design und Vorlagen</li>
             <li>Sie liefern die Texte selbst</li>
             <li>Ziel: „modern aussehen“</li>
-            <li>SEO als Plugin am Ende</li>
             <li>Nach dem Launch endet das Projekt</li>
           </ul>
         </div>
         <div class="vs__col vs__col--me">
-          <p class="vs__h">Ben Ulmer Webdesign</p>
+          <p class="vs__h">Ben Ulmer Webdesign &amp; Consulting</p>
           <ul class="checks">
             <li>Startet mit Ihren Kunden und deren Kaufgründen</li>
             <li>Texte nach Verkaufspsychologie, von uns geschrieben</li>
             <li>Ziel: mehr passende Anfragen, messbar gemacht</li>
-            <li>SEO &amp; KI-Sichtbarkeit von Anfang an eingebaut</li>
-            <li>Tracking und Optimierung nach dem Livegang</li>
+            <li>Messung und Optimierung nach dem Livegang</li>
           </ul>
         </div>
       </div>
@@ -127,7 +126,7 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
             <p class="eyebrow">Verkaufspsychologie, systematisch</p>
             <h3 class="h-lg">Der Weg vom Besucher zur Anfrage.</h3>
           </div>
-          <p class="lead">Jede Anfrage durchläuft denselben Weg. Wir planen für jeden Schritt die passenden Inhalte, damit Ihre Website wie Ihr bester Verkäufer arbeitet, rund um die Uhr. <a href="/leistungen/verkaufspsychologische-website/" class="textlink">Mehr dazu →</a></p>
+          <p class="lead">Für jeden Schritt planen wir die passenden Inhalte. So arbeitet Ihre Website wie Ihr bester Verkäufer. <a href="/leistungen/verkaufspsychologische-website/" class="textlink">Mehr dazu →</a></p>
         </div>
         <div data-reveal><PathGraphic /></div>
       </div>
@@ -142,7 +141,7 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
           <p class="eyebrow">Leistungen</p>
           <h2>Alles, was aus Besuchern <em class="s">Kunden</em> macht.</h2>
         </div>
-        <p class="lead">Vier Leistungen, ein gemeinsames Ziel. Alles greift ineinander, damit aus Sichtbarkeit Anfragen werden und aus Anfragen Aufträge.</p>
+        <p class="lead">Vier Leistungen, ein Ziel: aus Sichtbarkeit werden Anfragen, aus Anfragen Aufträge.</p>
       </div>
       <div class="grid grid--2">
         {services.map((s) => (
@@ -164,7 +163,7 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
           <p class="eyebrow">Schwerpunkt Handwerk</p>
           <h2>Für Betriebe, die <em class="s">bessere</em> Aufträge wollen. Nicht nur mehr.</h2>
         </div>
-        <p class="lead">Viele Handwerksbetriebe haben genug zu tun, aber die falschen Anfragen: Kleinstaufträge, Preisvergleicher, Anfragen aus 80 km Entfernung. Eine gute Website filtert vor und spricht genau die Kunden an, die zu Ihnen passen. Jedes Gewerk hat dabei eigene Kaufgründe.</p>
+        <p class="lead">Weniger Preisvergleicher und Kleinstaufträge, mehr passende Kunden aus Ihrer Region. Mit den Kaufgründen Ihres Gewerks.</p>
       </div>
       <div class="trades2">
         {gewerke.map((g) => (
@@ -187,12 +186,11 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
         <div class="stack" data-reveal>
           <p class="eyebrow">Gefunden werden</p>
           <h2>Sichtbar bei Google. Und dort, wo Kunden <em class="s">heute</em> fragen.</h2>
-          <p class="lead">Immer mehr Menschen fragen nicht nur Google, sondern ChatGPT, Perplexity oder die KI-Antworten direkt in der Suche. Ihre Website wird von Anfang an für beides gebaut.</p>
+          <p class="lead">Kunden fragen heute Google und ChatGPT. Ihre Website wird für beides gebaut.</p>
           <ul class="checks">
-            <li><b>SEO:</b> eigene Seiten für Leistungen und Orte, schnelle Technik, saubere Struktur</li>
-            <li><b>GEO:</b> klare Fakten und Antworten, die KI-Systeme verstehen und zitieren können</li>
-            <li><b>Lokal:</b> Google-Unternehmensprofil, Bewertungen und einheitliche Firmendaten</li>
-            <li><b>Messbar:</b> Sie sehen, über welche Quelle jede Anfrage kam</li>
+            <li><b>SEO:</b> eigene Seiten für Leistungen und Orte</li>
+            <li><b>GEO:</b> klare Antworten, die KI-Systeme zitieren</li>
+            <li><b>Lokal:</b> Google-Profil und Bewertungen</li>
           </ul>
           <div><a href="/ratgeber/geo-sichtbar-in-chatgpt-und-ki-suche/" class="textlink">Wie GEO funktioniert →</a></div>
         </div>
@@ -202,7 +200,7 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
         <div class="struct__copy stack">
           <p class="eyebrow">Seitenstruktur</p>
           <h3 class="h-lg">Für jede Suche Ihrer Kunden die passende Seite.</h3>
-          <p class="muted">Kunden suchen sehr konkret: nach einer Leistung, in ihrem Ort, mit einer bestimmten Frage. Google und KI-Systeme zeigen dann die Seite, die genau darauf antwortet. Deshalb bekommt bei uns jede wichtige Leistung, jeder Ort und jede typische Kundenfrage eine eigene Seite, sauber miteinander verlinkt.</p>
+          <p class="muted">Kunden suchen sehr konkret. Google und KI zeigen die Seite, die genau darauf antwortet. Darum bekommt jede wichtige Leistung, jeder Ort und jede Kundenfrage eine eigene Seite.</p>
         </div>
         <StructureGraphic />
       </div>
@@ -216,10 +214,9 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
       <div class="stack" data-reveal>
         <p class="eyebrow">Messbar statt Bauchgefühl</p>
         <h2>Sie sehen, was Ihre Website <em class="s">leistet</em>.</h2>
-        <p class="lead">Ab dem ersten Tag erfassen wir, woher Besucher kommen und welche Seiten zu Anfragen führen. Datenschutzfreundlich und verständlich aufbereitet, ohne Statistik-Studium.</p>
+        <p class="lead">Ab Tag eins sehen Sie, woher Anfragen kommen. Datenschutzfreundlich und ohne Statistik-Studium.</p>
         <ul class="checks">
           <li>Jede Anfrage mit Quelle und Einstiegsseite</li>
-          <li>Suchbegriffe und Sichtbarkeit im Blick</li>
           <li>Klare Grundlage für jede Optimierung</li>
         </ul>
       </div>
@@ -234,39 +231,20 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
           <p class="eyebrow">Die Methode</p>
           <h2>Fünf Schritte von der Visitenkarte zum <em class="s">Vertriebskanal</em>.</h2>
         </div>
-        <p class="lead">Jedes Projekt folgt derselben erprobten Struktur. So wissen Sie jederzeit, wo wir stehen, und nichts bleibt dem Zufall überlassen.</p>
+        <p class="lead">Jedes Projekt folgt derselben Struktur. Sie wissen immer, wo wir stehen.</p>
       </div>
       <ol class="steps">
         {[
-          ['Verstehen', 'Wir analysieren Markt, Wettbewerb und Ihre besten Kunden. Warum kaufen sie bei Ihnen?'],
-          ['Positionieren', 'Wir schärfen Angebot und Nutzenversprechen, bis sie sich klar vom Wettbewerb abheben.'],
-          ['Texten', 'Seitenstruktur und Texte nach Kaufpsychologie. Bei uns kommt der Text vor dem Design.'],
-          ['Gestalten & Bauen', 'Hochwertiges Design, schnelle Technik, SEO und GEO von Grund auf.'],
-          ['Messen & Optimieren', 'Tracking ab Tag eins und gezielte Verbesserungen nach dem Livegang.'],
+          ['Verstehen', 'Markt, Wettbewerb und Ihre besten Kunden.'],
+          ['Positionieren', 'Ein Angebot, das sich klar abhebt.'],
+          ['Texten', 'Struktur und Texte nach Kaufpsychologie.'],
+          ['Gestalten & Bauen', 'Hochwertiges Design, schnelle Technik.'],
+          ['Messen & Optimieren', 'Messen ab Tag eins, gezielt verbessern.'],
         ].map(([t, d], i) => (
           <li data-reveal><span class="steps__n">0{i + 1}</span><h3>{t}</h3><p>{d}</p></li>
         ))}
       </ol>
       <p class="mt-2"><a href="/methode/" class="textlink">Die Methode im Detail →</a></p>
-    </div>
-  </section>
-
-  <!-- PREISE TEASER -->
-  <section class="section--tight">
-    <div class="wrap">
-      <div class="price-teaser" data-reveal>
-        <div class="stack">
-          <p class="eyebrow">Klare Verhältnisse</p>
-          <h2>Festpreis statt Stundenzettel.</h2>
-          <p class="lead">Sie wissen vor dem Start, was Ihre Website kostet und was Sie dafür bekommen. Keine Nachträge, keine Überraschungen.</p>
-        </div>
-        <ul class="price-teaser__nums">
-          <li><strong>Verbindlicher Festpreis</strong><span>nach dem kostenlosen Erstgespräch</span></li>
-          <li><strong>Keine Stundenzettel</strong><span>und keine Nachträge ohne Ihre Freigabe</span></li>
-          <li><strong>Klares Ziel</strong><span>gemeinsam festgelegt vor Projektstart</span></li>
-          <li class="nb"><a href="/kontakt/" class="textlink">Erstgespräch vereinbaren →</a></li>
-        </ul>
-      </div>
     </div>
   </section>
 
@@ -278,14 +256,13 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
           <p class="eyebrow">Ratgeber</p>
           <h2>Wissen, das Ihnen <em class="s">vor</em> dem Gespräch hilft.</h2>
         </div>
-        <p class="lead">Ehrliche Antworten auf die Fragen, die Unternehmer zu Website, Anfragen und KI-Sichtbarkeit stellen.</p>
+        <p class="lead">Ehrliche Antworten auf die häufigsten Fragen von Unternehmern.</p>
       </div>
       <div class="grid grid--2 rg">
         {articles.slice(0, 4).map((a) => (
           <a class="card rg__c" href={`/ratgeber/${a.slug}/`} data-reveal>
             <span class="rg__m">{a.readingTime} Min. Lesezeit</span>
             <h3>{a.title}</h3>
-            <p>{a.description}</p>
             <span class="more">Artikel lesen <span aria-hidden="true">→</span></span>
           </a>
         ))}
@@ -367,6 +344,7 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
 
   .svc__top { display: flex; justify-content: space-between; gap: 1rem; align-items: start; flex-wrap: wrap; }
   .svc__top { flex-direction: column; gap: 1.1rem; }
+  .svc__top :global(svg) { box-sizing: content-box; padding: 10px; border-radius: 12px; background: var(--paper); border: 1px solid var(--line); }
   .trades2 { display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
   .trade { position: relative; display: grid; grid-template-columns: 56px 1fr; gap: 0.2rem 1.1rem; align-items: center; padding: 1.3rem 1.4rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); text-decoration: none; transition: border-color .25s, transform .25s, box-shadow .25s; }
   .trade:hover { border-color: var(--ink); transform: translateY(-3px); box-shadow: var(--shadow); }

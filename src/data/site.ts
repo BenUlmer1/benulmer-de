@@ -58,22 +58,22 @@ export const services = [
   {
     slug: 'verkaufspsychologische-website',
     title: 'Verkaufspsychologische Website',
-    short: 'Websites, die Besucher gezielt zur Anfrage führen – mit Texten nach Kaufpsychologie, klarer Nutzerführung und messbaren Zielen.',
+    short: 'Websites, die Besucher gezielt zur Anfrage führen. Mit Texten nach Kaufpsychologie.',
   },
   {
     slug: 'webdesign-handwerker',
     title: 'Webdesign für Handwerker',
-    short: 'Mehr passende Aufträge und Bewerbungen für Handwerksbetriebe – lokal sichtbar und mit Anfragestrecke statt Kontaktformular-Friedhof.',
+    short: 'Lokal sichtbar, mit Anfragestrecke statt leerem Kontaktformular. Für Aufträge und Bewerbungen.',
     href: '/webdesign-handwerker/',
   },
   {
     slug: 'kundenportal',
     title: 'Kundenportale',
-    short: 'Geschützte Bereiche für Kunden, Partner oder Mitarbeiter: Dokumente, Status, Anfragen und Freigaben an einem Ort.',
+    short: 'Dokumente, Projektstatus und Freigaben für Ihre Kunden an einem sicheren Ort.',
   },
   {
     slug: 'meta-ads',
     title: 'Meta Ads & Lead-Kampagnen',
-    short: 'Facebook- und Instagram-Kampagnen, die auf eine konvertierende Seite führen – für Aufträge oder Fachkräfte.',
+    short: 'Facebook- und Instagram-Kampagnen mit passender Landingpage. Für Aufträge oder Fachkräfte.',
   },
 ];

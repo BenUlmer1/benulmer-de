@@ -37,7 +37,7 @@ export const gewerke: Gewerk[] = [
     seoTitle: 'Website für SHK-Betriebe – Webdesign für Sanitär, Heizung & Klima',
     description:
       'Webdesign für SHK-Betriebe: Websites für Wärmepumpe, Badsanierung und Heizungstausch, die passende Anfragen vorqualifizieren und Fachkräfte ansprechen. Stuttgart & deutschlandweit.',
-    h1: 'Websites für <em>SHK-Betriebe</em>, die Wärmepumpe, Bad und Heizung verkaufen.',
+    h1: 'Websites für <em>SHK-Betriebe</em>, die verkaufen.',
     lead: 'Für Sanitär-, Heizungs- und Klimabetriebe, die mehr passende Projekte statt Preisvergleicher wollen und dringend Anlagenmechaniker suchen.',
     tldr:
       'Ben Ulmer entwickelt Websites für SHK-Betriebe (Sanitär, Heizung, Klima). Im Fokus stehen eigene Seiten für lukrative Leistungen wie Wärmepumpe, Badsanierung und Heizungstausch, ein Anfrageformular, das Gebäudedaten und Fotos abfragt, verständliche Infos zu Förderung und Ablauf sowie ein Recruiting-Bereich für Anlagenmechaniker und Azubis.',
@@ -85,7 +85,7 @@ export const gewerke: Gewerk[] = [
     seoTitle: 'Website für Elektriker – Webdesign für Elektrobetriebe',
     description:
       'Webdesign für Elektriker und Elektrobetriebe: Websites für Photovoltaik, Wallbox, Smart Home und Gebäudetechnik, die passende Anfragen bringen und Elektroniker ansprechen.',
-    h1: 'Websites für <em>Elektriker</em>, die PV, Wallbox und Gebäudetechnik verkaufen.',
+    h1: 'Websites für <em>Elektriker</em>, die verkaufen.',
     lead: 'Für Elektrobetriebe, die von Privatkunden und Gewerbe gezielt für ihre lukrativen Leistungen angefragt werden wollen, nicht nur für die defekte Steckdose.',
     tldr:
       'Ben Ulmer entwickelt Websites für Elektriker und Elektrobetriebe. Schwerpunkte sind Leistungsseiten für Photovoltaik, Speicher, Wallbox, Smart Home und E-Check, getrennte Wege für Privat- und Gewerbekunden, eine Anfragestrecke mit den wichtigsten technischen Eckdaten und ein Recruiting-Bereich für Elektroniker.',
@@ -133,7 +133,7 @@ export const gewerke: Gewerk[] = [
     seoTitle: 'Website für Dachdecker – Webdesign für Dach & Zimmerei',
     description:
       'Webdesign für Dachdecker und Zimmereien: Websites für Dachsanierung, Dämmung, Dachfenster und Reparatur, die vorqualifizierte Anfragen und Bewerbungen bringen.',
-    h1: 'Websites für <em>Dachdecker</em>, die Sanierungen statt nur Reparaturen bringen.',
+    h1: 'Websites für <em>Dachdecker</em>, die verkaufen.',
     lead: 'Für Dachdecker und Zimmereien, die bei großen Projekten wie Dachsanierung und Dämmung gezielt angefragt werden wollen.',
     tldr:
       'Ben Ulmer entwickelt Websites für Dachdecker und Zimmereien. Schwerpunkte sind Leistungsseiten für Dachsanierung, Dämmung, Dachfenster, Flachdach und Reparatur, ausdrucksstarke Projektgalerien, verständliche Infos zu Ablauf und Förderung, eine Anfragestrecke mit Fotos sowie ein Recruiting-Bereich.',
@@ -181,7 +181,7 @@ export const gewerke: Gewerk[] = [
     seoTitle: 'Website für Maler & Stuckateure – Webdesign für Malerbetriebe',
     description:
       'Webdesign für Malerbetriebe und Stuckateure: Websites für Fassade, Innenraum, Wärmedämmung und Gewerbe, die hochwertige Anfragen bringen statt reiner Preisvergleiche.',
-    h1: 'Websites für <em>Maler und Stuckateure</em>, die Qualität sichtbar machen.',
+    h1: 'Websites für <em>Malerbetriebe</em>, die verkaufen.',
     lead: 'Für Maler- und Stuckateurbetriebe, die nicht über den Quadratmeterpreis verglichen, sondern für Qualität und Zuverlässigkeit gewählt werden wollen.',
     tldr:
       'Ben Ulmer entwickelt Websites für Malerbetriebe und Stuckateure. Schwerpunkte sind Seiten für Fassade, Innenraumgestaltung, Wärmedämmverbundsysteme und Gewerbeobjekte, eine starke Projektgalerie, ein klarer Ablauf, der Sorgen um Schmutz und Termine nimmt, und eine Anfragestrecke mit Fotos und Flächenangaben.',
@@ -229,7 +229,7 @@ export const gewerke: Gewerk[] = [
     seoTitle: 'Website für Schreiner & Tischler – Webdesign für Schreinereien',
     description:
       'Webdesign für Schreinereien und Tischlereien: Websites für Küchen, Einbaumöbel, Innenausbau und Objektbau, die Kunden mit Anspruch ansprechen und passende Anfragen bringen.',
-    h1: 'Websites für <em>Schreinereien</em>, die Maßarbeit verkaufen.',
+    h1: 'Websites für <em>Schreinereien</em>, die verkaufen.',
     lead: 'Für Schreinereien und Tischlereien, deren Arbeit für sich spricht, deren Website das aber noch nicht tut.',
     tldr:
       'Ben Ulmer entwickelt Websites für Schreinereien und Tischlereien. Schwerpunkte sind Seiten für Küchen, Einbaumöbel, Innenausbau, Türen und Objektbau, eine hochwertige Projektdarstellung, ein klarer Weg von der Idee zum Möbel und eine Anfragestrecke mit Maßen, Fotos und Inspirationen.',
@@ -277,7 +277,7 @@ export const gewerke: Gewerk[] = [
     seoTitle: 'Website für Bauunternehmen – Webdesign für Bau & Sanierung',
     description:
       'Webdesign für Bauunternehmen und Sanierungsbetriebe: Websites für Neubau, Umbau, Sanierung und Gewerbebau, die Bauherren Vertrauen geben und Fachkräfte gewinnen.',
-    h1: 'Websites für <em>Bauunternehmen</em>, die Bauherren Sicherheit geben.',
+    h1: 'Websites für <em>Bauunternehmen</em>, die verkaufen.',
     lead: 'Für Bau- und Sanierungsbetriebe, bei denen jede Anfrage ein großes Projekt sein kann und Vertrauen alles entscheidet.',
     tldr:
       'Ben Ulmer entwickelt Websites für Bauunternehmen und Sanierungsbetriebe. Schwerpunkte sind Seiten für Neubau, Umbau, Kernsanierung und Gewerbebau, ein transparenter Ablauf vom Erstgespräch bis zur Übergabe, Referenzprojekte mit Fakten, eine Anfragestrecke mit Projektdaten und ein Recruiting-Bereich für Bauarbeiter, Poliere und Azubis.',
@@ -325,7 +325,7 @@ export const gewerke: Gewerk[] = [
     seoTitle: 'Website für Fliesenleger – Webdesign für Fliesen, Naturstein & Bad',
     description:
       'Webdesign für Fliesenleger: Websites für Badsanierung, Großformat, Naturstein und Terrassen, die mit Bildern überzeugen und vorqualifizierte Anfragen bringen. Stuttgart & deutschlandweit.',
-    h1: 'Websites für <em>Fliesenleger</em>, deren Arbeit man sehen will.',
+    h1: 'Websites für <em>Fliesenleger</em>, die verkaufen.',
     lead: 'Für Fliesen- und Natursteinbetriebe, deren Qualität sich erst im Detail zeigt und die mehr Badprojekte statt Kleinstaufträge wollen.',
     tldr:
       'Ben Ulmer Webdesign entwickelt Websites für Fliesenleger und Natursteinbetriebe. Im Fokus stehen große Projektbilder mit Details, eigene Seiten für Badsanierung, Großformatfliesen, Naturstein und Terrassen, eine Anfragestrecke mit Raumgröße, Wunschmaterial und Fotos sowie ein Recruiting-Bereich für Fliesenleger und Azubis.',
@@ -373,7 +373,7 @@ export const gewerke: Gewerk[] = [
     seoTitle: 'Website für Zimmereien – Webdesign für Holzbau, Dachstuhl & Aufstockung',
     description:
       'Webdesign für Zimmereien und Holzbaubetriebe: Websites für Holzhaus, Aufstockung, Carport und Dachstuhl, die Bauherren überzeugen und Zimmerer gewinnen. Stuttgart & deutschlandweit.',
-    h1: 'Websites für <em>Zimmereien</em>, die Holzbau greifbar machen.',
+    h1: 'Websites für <em>Zimmereien</em>, die verkaufen.',
     lead: 'Für Zimmerei- und Holzbaubetriebe, die mehr anspruchsvolle Projekte wie Aufstockung, Anbau oder Holzhaus gewinnen und Zimmerer begeistern wollen.',
     tldr:
       'Ben Ulmer Webdesign entwickelt Websites für Zimmereien und Holzbaubetriebe. Schwerpunkte sind eigene Seiten für Holzhaus, Aufstockung, Anbau, Dachstuhl und Carport, Projektreferenzen mit Bauablauf, verständliche Infos zu Holz als Baustoff, eine Anfragestrecke mit Projektdaten und ein Recruiting-Bereich für Zimmerer und Azubis.',
@@ -421,7 +421,7 @@ export const gewerke: Gewerk[] = [
     seoTitle: 'Website für Garten- und Landschaftsbau – Webdesign für GaLaBau-Betriebe',
     description:
       'Webdesign für Garten- und Landschaftsbau: Websites für Gartengestaltung, Pflasterarbeiten, Teichbau und Pflege, die mit Bildern verkaufen und passende Anfragen bringen. Stuttgart & deutschlandweit.',
-    h1: 'Websites für <em>Garten- und Landschaftsbauer</em>, die Lust auf den Garten machen.',
+    h1: 'Websites für den <em>GaLaBau</em>, die verkaufen.',
     lead: 'Für GaLaBau-Betriebe, die mehr Gestaltungsprojekte statt reiner Pflegeaufträge wollen und Mitarbeiter für die Saison suchen.',
     tldr:
       'Ben Ulmer Webdesign entwickelt Websites für Betriebe im Garten- und Landschaftsbau. Im Fokus stehen Vorher-nachher-Projekte, eigene Seiten für Gartengestaltung, Pflaster- und Natursteinarbeiten, Teich, Zaun und Pflege, eine Anfragestrecke mit Grundstücksgröße, Wünschen und Fotos sowie ein Recruiting-Bereich für Landschaftsgärtner und Azubis.',
@@ -469,7 +469,7 @@ export const gewerke: Gewerk[] = [
     seoTitle: 'Website für Metallbauer – Webdesign für Metallbau & Schlosserei',
     description:
       'Webdesign für Metallbauer und Schlossereien: Websites für Treppen, Geländer, Balkone, Tore und Stahlbau, die Privat- und Gewerbekunden überzeugen. Stuttgart & deutschlandweit.',
-    h1: 'Websites für <em>Metallbauer</em>, die Maßarbeit zeigen.',
+    h1: 'Websites für <em>Metallbauer</em>, die verkaufen.',
     lead: 'Für Metallbau- und Schlossereibetriebe, die mehr Projekte wie Treppen, Balkone und Tore gewinnen und Privat- und Gewerbekunden getrennt ansprechen wollen.',
     tldr:
       'Ben Ulmer Webdesign entwickelt Websites für Metallbauer und Schlossereien. Schwerpunkte sind eigene Seiten für Treppen, Geländer, Balkone, Tore und Stahlbau, Referenzen mit Detailbildern, getrennte Bereiche für Privat- und Gewerbekunden, eine Anfragestrecke mit Maßen und Fotos sowie ein Recruiting-Bereich für Metallbauer und Azubis.',
