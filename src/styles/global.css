@@ -90,8 +90,8 @@ em.s, .serif { font-family: var(--serif); font-style: italic; font-weight: 400; 
   display: inline-flex; align-items: center; gap: 0.6rem;
   font-size: var(--step--1); font-weight: 560; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
 }
-.eyebrow::before { content: ''; width: 18px; height: 1.5px; background: currentColor; opacity: .6; }
-.dark .eyebrow { color: #9fb0d6; }
+.eyebrow::before { content: ''; width: 18px; height: 1.5px; background: var(--accent); }
+.dark .eyebrow { color: #9fb0d6; } .dark .eyebrow::before { background: var(--accent-2); }
 .eyebrow { color: var(--muted); }
 .dark .eyebrow::before { box-shadow: none; }
 
@@ -245,15 +245,15 @@ td:first-child { font-weight: 560; }
 .js [data-reveal].in { opacity: 1; transform: none; }
 
 /* ───────── Premium-Details ───────── */
-.dark em.s, .dark .serif { color: inherit; } .dark .num { color: #9fb0d6; }
+.dark em.s, .dark .serif { color: var(--accent-2); } .dark .num { color: var(--accent-2); }
 .dark .textlink:hover, .dark a.card:hover { color: inherit; }
 .dark .checks li::before { box-shadow: none; }
-h1 em.s, h2 em.s { color: inherit; }
-.dark h1 em.s, .dark h2 em.s { color: inherit; }
+em.s, h1 em.s, h2 em.s, h3 em.s { color: var(--accent); }
+.dark h1 em.s, .dark h2 em.s, .dark h3 em.s { color: var(--accent-2); }
 .grad-text { background: linear-gradient(100deg, var(--ink) 20%, var(--accent) 110%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .kicker-line { display: block; width: 56px; height: 2px; background: linear-gradient(90deg, var(--accent), transparent); }
 .grain { position: relative; }
 .grain::before { content: none; }
 .grain > * { position: relative; }
 
-.card .num { color: var(--muted); }
+.card .num { color: var(--accent); }
