@@ -17,19 +17,20 @@ const {
       <p class="sm__k">{trade}</p>
       <p class="sm__h">Ihr Meisterbetrieb für <b>{items[0]}</b> in der Region.</p>
       <div class="sm__lines"><span></span><span></span></div>
-      <div class="sm__tiles">{items.slice(0, 4).map((t, i) => <span class={`sm__tile sm__tile--${i}`}>{t}</span>)}</div>
-      <div class="sm__ctarow"><span class="sm__cta">Anfrage starten <b>→</b><span class="sm__ring"></span><svg class="sm__cur" viewBox="0 0 24 24" width="26" height="26"><path d="M4 2l15 10-7 1.4L8.4 21z" fill="#0b1630" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round" /></svg></span><span class="sm__stars">★★★★★</span></div>
+      <div class="sm__tiles">{items.slice(0, 4).map((t, i) => <span class={`sm__tile sm__tile--${i}`}>{i === 0 && <i class="sm__n sm__n--1">1</i>}{t}</span>)}</div>
+      <div class="sm__ctarow"><span class="sm__cta"><i class="sm__n sm__n--2">2</i>Anfrage starten <b>→</b><span class="sm__ring"></span><svg class="sm__cur" viewBox="0 0 24 24" width="26" height="26"><path d="M4 2l15 10-7 1.4L8.4 21z" fill="#0b1630" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round" /></svg></span><span class="sm__stars">★★★★★</span></div>
     </div>
   </div>
   <div class="sm__toast" aria-hidden="true">
+    <i class="sm__n sm__n--3">3</i>
     <span class="sm__dot"></span>
-    <span><b>Neue Anfrage</b><small>{items[0]} · Fotos und Eckdaten dabei</small></span>
+    <span><b>Neue Anfrage: {items[0]}</b><small>Mit Ort, Fotos und Eckdaten</small></span>
   </div>
-  <figcaption>{caption}</figcaption>
+  <figcaption><span><i>1</i>Leistung wählen</span><span><i>2</i>Anfrage starten</span><span><i>3</i>Anfrage landet bei Ihnen</span></figcaption>
 </figure>
 
 <style>
-  .sm { --d: 9s; position: relative; margin: 0; padding: 0 0 1.6rem; }
+  .sm { --d: 9s; position: relative; margin: 0 0 1.6rem; padding: 0 0 1.6rem; }
   .sm__win { background: var(--white); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-lg); overflow: hidden; }
   .sm__bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--paper); }
   .sm__bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
@@ -46,7 +47,7 @@ const {
   .sm__lines span { height: 6px; border-radius: 3px; background: var(--paper-2); width: 80%; }
   .sm__lines span + span { width: 58%; }
   .sm__tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
-  .sm__tile { font-size: 0.78rem; font-weight: 560; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--paper); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sm__tile { position: relative; font-size: 0.78rem; font-weight: 560; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--paper); white-space: nowrap; text-overflow: ellipsis; }
   .sm__tile--0 { animation: tile var(--d) ease-in-out infinite; }
   .sm__ctarow { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; }
   .sm__cta { position: relative; display: inline-flex; gap: 6px; font-size: 0.8rem; font-weight: 600; background: var(--accent); color: #fff; padding: 9px 16px; border-radius: 99px; animation: cta var(--d) ease-in-out infinite; }
@@ -57,7 +58,13 @@ const {
   .sm__toast b { display: block; font-size: 0.86rem; }
   .sm__toast small { display: block; font-size: 0.74rem; color: #aab6cf; line-height: 1.3; }
   .sm__dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(59,91,219,.25); }
-  .sm figcaption { position: absolute; left: 0; bottom: -0.6rem; font-size: 0.75rem; color: var(--muted); }
+  .sm figcaption { position: absolute; left: 0; right: 0; bottom: -1.4rem; display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; font-size: 0.78rem; font-weight: 550; color: var(--ink-2); }
+  .sm figcaption span { display: inline-flex; align-items: center; gap: .4rem; }
+  .sm figcaption i, .sm__n { font-style: normal; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); color: #fff; font-size: .66rem; font-weight: 700; line-height: 1; }
+  .sm__n { position: absolute; top: -9px; left: -9px; z-index: 3; box-shadow: 0 0 0 3px var(--white); }
+  .sm__tile--0 { position: relative; overflow: visible; }
+  .sm__n--2 { box-shadow: 0 0 0 3px var(--white); }
+  .sm__n--3 { box-shadow: 0 0 0 3px var(--navy); top: -8px; left: -8px; background: var(--accent-2); }
 
   /* Ablauf in 9 s: Cursor fährt über die Leistung, dann zum Button, Klick, Anfrage kommt an. */
   @keyframes cur {
@@ -74,7 +81,7 @@ const {
   @keyframes tile { 0%, 20% { border-color: var(--line); background: var(--paper) } 26%, 40% { border-color: var(--ink); background: var(--white) } 48%, 100% { border-color: var(--line); background: var(--paper) } }
   @keyframes cta { 0%, 50% { transform: none } 54% { transform: scale(.95) } 58%, 100% { transform: none } }
   @keyframes ring { 0%, 53% { opacity: 0; transform: scale(.4) } 56% { opacity: 1 } 68%, 100% { opacity: 0; transform: scale(1.6) } }
-  @keyframes toast { 0%, 58% { opacity: 0; transform: translateY(16px) scale(.97) } 64%, 92% { opacity: 1; transform: none } 100% { opacity: 0; transform: translateY(-6px) } }
-  @media (max-width: 520px) { .sm__toast { right: 6px; left: 6px; max-width: none; } }
+  @keyframes toast { 0%, 4% { opacity: 1; transform: none } 9%, 56% { opacity: .0; transform: translateY(12px) scale(.98) } 62%, 100% { opacity: 1; transform: none } }
+  @media (max-width: 640px) { .sm { margin-bottom: 0; padding-bottom: 0; } .sm__toast { position: relative; right: auto; bottom: auto; margin: 12px 0 0 auto; width: fit-content; max-width: 100%; } .sm figcaption { position: static; margin-top: 14px; } }
   @media (prefers-reduced-motion: reduce) { .sm__toast { opacity: 1; transform: none; } .sm__cur, .sm__ring { display: none; } }
 </style>

@@ -8,7 +8,7 @@ const rows = [
 ];
 ---
 <figure class="stg" aria-labelledby="stg-cap">
-  <div class="stg__head" aria-hidden="true"><span>Das sucht Ihr Kunde</span><span>Diese Seite antwortet</span></div>
+  <div class="stg__head" aria-hidden="true"><span><i>1</i>Ihr Kunde sucht</span><span><i>2</i>Ihre passende Seite antwortet</span></div>
   <ol class="stg__rows">
     {rows.map((r, i) => (
       <li class="stg__row" style={`--i:${i}`}>
@@ -17,36 +17,39 @@ const rows = [
         <span class="stg__page">
           <small>{r.url}</small>
           <strong>{r.t}</strong>
-          <em>{r.tag}</em>
+          <em><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Passt genau · {r.tag}</em>
         </span>
       </li>
     ))}
   </ol>
-  <p class="stg__vs"><b>Statt:</b> eine einzige Seite „Leistungen“, auf der alles steht und die zu keiner Suche richtig passt.</p>
+  <p class="stg__vs"><span class="stg__x" aria-hidden="true">✕</span><span><b>Statt:</b> eine einzige Seite „Leistungen“, auf der alles steht und die zu keiner Suche richtig passt.</span></p>
   <figcaption id="stg-cap">Beispiel: Für jede wichtige Suche gibt es eine eigene, passende Seite. So erkennen Google und KI-Systeme genau, wofür Ihr Betrieb die richtige Antwort ist.</figcaption>
 </figure>
 
 <style>
   .stg { --d: 7.5s; margin: 0; display: grid; gap: 1rem; }
-  .stg__head { display: grid; grid-template-columns: 1fr 3rem 1.25fr; gap: .75rem; font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .stg__head { display: grid; grid-template-columns: 1fr 3rem 1.25fr; gap: .75rem; font-size: .72rem; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+  .stg__head span { display: inline-flex; align-items: center; gap: .45rem; }
+  .stg__head i { font-style: normal; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); color: #fff; font-size: .66rem; letter-spacing: 0; }
   .stg__head span:last-child { grid-column: 3; }
   .stg__rows { list-style: none; padding: 0; display: grid; gap: .75rem; }
   .stg__row { display: grid; grid-template-columns: 1fr 3rem 1.25fr; gap: .75rem; align-items: center; }
-  .stg__q { display: flex; align-items: center; gap: .55rem; padding: .8rem 1rem; border-radius: 10px; border: 1px solid var(--line); background: var(--white); font-size: .85rem; color: var(--ink-2); animation: stgQ var(--d) ease-in-out infinite; animation-delay: calc(var(--i) * 2.2s); }
+  .stg__q { display: flex; align-items: center; gap: .55rem; padding: .8rem 1rem; border-radius: 99px; border: 1px solid var(--line); background: var(--white); box-shadow: var(--shadow); font-size: .85rem; color: var(--ink-2); animation: stgQ var(--d) ease-in-out infinite; animation-delay: calc(var(--i) * 2.2s); }
   .stg__q svg { flex: none; color: var(--muted); }
-  .stg__arrow { position: relative; height: 2px; background: var(--line); border-radius: 2px; }
-  .stg__arrow::after { content: ''; position: absolute; right: -2px; top: 50%; width: 8px; height: 8px; border-top: 2px solid var(--line); border-right: 2px solid var(--line); transform: translateY(-50%) rotate(45deg); animation: stgH var(--d) ease-in-out infinite; animation-delay: calc(var(--i) * 2.2s); }
+  .stg__arrow { position: relative; height: 2px; background: #b9c5ea; border-radius: 2px; }
+  .stg__arrow::after { content: ''; position: absolute; right: -2px; top: 50%; width: 8px; height: 8px; border-top: 2px solid #b9c5ea; border-right: 2px solid #b9c5ea; transform: translateY(-50%) rotate(45deg); animation: stgH var(--d) ease-in-out infinite; animation-delay: calc(var(--i) * 2.2s); }
   .stg__arrow span { position: absolute; inset: 0; background: var(--accent); border-radius: inherit; transform: scaleX(0); transform-origin: left; animation: stgA var(--d) ease-in-out infinite; animation-delay: calc(var(--i) * 2.2s); }
-  .stg__page { display: grid; gap: 2px; padding: .85rem 1.1rem; border-radius: 10px; border: 1px solid var(--line); background: var(--white); animation: stgP var(--d) ease-in-out infinite; animation-delay: calc(var(--i) * 2.2s); }
+  .stg__page { display: grid; gap: 2px; padding: .85rem 1.1rem; border-radius: 14px; border: 1px solid var(--line); background: var(--white); box-shadow: var(--shadow); animation: stgP var(--d) ease-in-out infinite; animation-delay: calc(var(--i) * 2.2s); }
   .stg__page small { font-size: .72rem; color: var(--muted); }
   .stg__page strong { font-size: .95rem; letter-spacing: -0.01em; color: var(--ink); }
-  .stg__page em { justify-self: start; margin-top: 4px; font-style: normal; font-size: .68rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); background: none; padding: 0; border-radius: 0; }
-  .stg__vs { font-size: .85rem; color: var(--muted); padding: .75rem 1rem; border-radius: 12px; border: 1px dashed #c6cfe0; }
+  .stg__page em { justify-self: start; display: inline-flex; align-items: center; gap: 4px; margin-top: 5px; font-style: normal; font-size: .66rem; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; color: var(--ok); background: #e7f4ec; padding: 3px 8px; border-radius: 99px; }
+  .stg__vs { display: flex; gap: .7rem; align-items: center; font-size: .85rem; color: var(--muted); padding: .75rem 1rem; border-radius: 12px; border: 1px dashed #c6cfe0; }
+  .stg__x { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #fbe9e9; color: #b42318; font-size: .7rem; font-weight: 700; }
   .stg__vs b { color: var(--ink-2); }
   .stg figcaption { font-size: .78rem; color: var(--muted); }
   @keyframes stgQ { 0%, 100% { border-color: var(--line); } 5%, 25% { border-color: var(--accent); } 32% { border-color: var(--line); } }
   @keyframes stgA { 0% { transform: scaleX(0); } 10%, 28% { transform: scaleX(1); } 34%, 100% { transform: scaleX(0); } }
-  @keyframes stgH { 0%, 7% { border-color: var(--line); } 10%, 28% { border-color: var(--accent); } 34%, 100% { border-color: var(--line); } }
+  @keyframes stgH { 0%, 7% { border-color: #b9c5ea; } 10%, 28% { border-color: var(--accent); } 34%, 100% { border-color: #b9c5ea; } }
   @keyframes stgAv { 0% { transform: scaleY(0); } 10%, 28% { transform: scaleY(1); } 34%, 100% { transform: scaleY(0); } }
   @keyframes stgP { 0%, 8%, 34%, 100% { border-color: var(--line); transform: none; } 14%, 28% { border-color: rgba(59,91,219,.6); transform: none; } }
   @media (max-width: 640px) {

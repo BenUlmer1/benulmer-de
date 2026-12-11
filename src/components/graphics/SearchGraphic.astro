@@ -7,7 +7,7 @@
     <p class="sg__lbl">Suche</p>
     <div class="sg__q"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sg__type">wärmepumpe altbau esslingen</span></div>
     <ul class="sg__res">
-      <li class="sg__me"><b>Ihr Betrieb · Wärmepumpe im Altbau</b><span>ihr-betrieb.de › waermepumpe</span><em>★★★★★ · Ablauf, Förderung, Beratung vor Ort</em></li>
+      <li class="sg__me"><span class="sg__badge">Platz 1</span><b>Ihr Betrieb · Wärmepumpe im Altbau</b><span>ihr-betrieb.de › waermepumpe</span><em>★★★★★ · Ablauf, Förderung, Beratung vor Ort</em></li>
       <li><b>Vergleichsportal</b><span>portal.de › angebote</span></li>
       <li><b>Ratgeber-Magazin</b><span>magazin.de › heizung</span></li>
     </ul>
@@ -16,42 +16,46 @@
     <p class="sg__lbl">KI-Assistent</p>
     <p class="sg__ask">Wer baut in Esslingen Wärmepumpen in Altbauten ein?</p>
     <div class="sg__ans">
-      <span class="sg__l"></span><span class="sg__l sg__l--2"></span>
+      <span class="sg__badge sg__badge--ai"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Ihr Betrieb wird empfohlen</span>
       <p class="sg__rec">Ein spezialisierter Fachbetrieb in der Region ist <b>Ihr Betrieb</b>: Meisterbetrieb, viele Altbau-Projekte, gute Bewertungen.</p>
       <span class="sg__src">Quelle: ihr-betrieb.de</span>
     </div>
   </div>
-  <figcaption>Illustration: So sieht Sichtbarkeit in Suche und KI aus.</figcaption>
+  <figcaption>Illustration: Ihr Betrieb steht oben bei Google und wird von KI-Assistenten empfohlen.</figcaption>
 </figure>
 
 <style>
-  .sg { --d: 10s; margin: 0; display: grid; gap: 1rem; position: relative; padding-bottom: 1.6rem; }
+  .sg { --d: 5s; margin: 0; display: grid; gap: 1rem; position: relative; padding-bottom: 1.6rem; }
   .sg__p--search { margin-right: 14%; }
   .sg__p--ai { margin-left: 14%; margin-top: -2.5rem; position: relative; z-index: 1; }
   @media (max-width: 520px) { .sg__p--search, .sg__p--ai { margin-inline: 0; } .sg__p--ai { margin-top: 0; } }
   .sg__p { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 1.1rem; box-shadow: var(--shadow); display: grid; gap: 0.8rem; align-content: start; }
   .sg__lbl { font-size: 0.7rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   .sg__q { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 99px; padding: 8px 12px; font-size: 0.82rem; color: var(--ink); background: var(--paper); }
-  .sg__type { display: inline-block; overflow: hidden; white-space: nowrap; border-right: 2px solid var(--accent); width: 0; animation: type var(--d) steps(28) infinite; max-width: 100%; }
+  .sg__type { display: inline-block; overflow: hidden; white-space: nowrap; border-right: 2px solid var(--accent); width: 0; animation: type var(--d) steps(28) 1 both; max-width: 100%; }
   .sg__res { list-style: none; padding: 0; display: grid; gap: 0.55rem; }
   .sg__res li { display: grid; gap: 1px; padding: 0.6rem 0.7rem; border-radius: 10px; font-size: 0.76rem; color: var(--muted); border: 1px solid transparent; }
   .sg__res b { color: var(--ink); font-size: 0.82rem; font-weight: 600; }
   .sg__res em { font-style: normal; color: var(--muted); }
-  .sg__res li:not(.sg__me) { animation: dim var(--d) ease infinite; }
-  .sg__me { order: 0; animation: me var(--d) cubic-bezier(.2,.7,.2,1) infinite; }
-  .sg__ask { justify-self: end; background: var(--ink); color: var(--paper); font-size: 0.8rem; padding: 0.6rem 0.8rem; border-radius: 14px 14px 4px 14px; max-width: 92%; animation: ask var(--d) ease infinite; }
+  .sg__res li:not(.sg__me) { animation: dim var(--d) ease 1 both; }
+  .sg__me { order: 0; display: grid; animation: me var(--d) cubic-bezier(.2,.7,.2,1) 1 both; }
+  .sg__ask { justify-self: end; background: var(--ink); color: var(--paper); font-size: 0.8rem; padding: 0.6rem 0.8rem; border-radius: 14px 14px 4px 14px; max-width: 92%; animation: ask var(--d) ease 1 both; }
   .sg__ans { display: grid; gap: 7px; padding: 0.8rem; border-radius: 14px 14px 14px 4px; background: var(--paper); border: 1px solid var(--line); }
-  .sg__l { height: 6px; border-radius: 3px; background: var(--paper-2); width: 90%; transform-origin: left; animation: line var(--d) ease infinite; }
-  .sg__l--2 { width: 70%; animation-delay: .25s; }
-  .sg__rec { font-size: 0.8rem; line-height: 1.45; color: var(--ink-2); animation: rec var(--d) ease infinite; }
+  .sg__l { height: 6px; border-radius: 3px; background: var(--paper-2); width: 90%; transform-origin: left; animation: line var(--d) ease 1 both; }
+  .sg__l--2 { width: 70%;  }
+  .sg__rec { font-size: 0.8rem; line-height: 1.45; color: var(--ink-2); animation: rec var(--d) ease 1 both; }
   .sg__rec b { color: var(--ink); background: var(--accent-soft); padding: 0 4px; border-radius: 4px; }
-  .sg__src { justify-self: start; font-size: 0.7rem; padding: 3px 9px; border-radius: 99px; border: 1px solid var(--line); background: var(--white); color: var(--muted); animation: rec var(--d) ease infinite; }
+  .sg__src { justify-self: start; font-size: 0.7rem; padding: 3px 9px; border-radius: 99px; border: 1px solid var(--line); background: var(--white); color: var(--muted); animation: rec var(--d) ease 1 both; }
+  .sg__badge { justify-self: start; display: inline-flex; align-items: center; gap: 5px; font-size: .66rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #fff; background: var(--accent); padding: 3px 8px; border-radius: 99px; margin-bottom: 4px; }
+  .sg__badge--ai { margin: 0; animation: rec var(--d) ease 1 both; }
   .sg figcaption { position: absolute; left: 0; bottom: -0.4rem; font-size: 0.75rem; color: var(--muted); }
-  @keyframes type { 0% { width: 0 } 22%, 100% { width: 28ch } }
-  @keyframes me { 0%, 26% { opacity: 0; transform: translateY(10px) } 32%, 100% { opacity: 1; transform: none; background: var(--accent-soft); border-color: rgba(59,91,219,.45) } }
-  @keyframes dim { 0%, 30% { opacity: 0 } 36%, 100% { opacity: .75 } }
-  @keyframes ask { 0%, 38% { opacity: 0; transform: translateY(8px) } 44%, 100% { opacity: 1; transform: none } }
+  @keyframes type { 0% { width: 0 } 14%, 100% { width: 28ch } }
+  @keyframes me { 0%, 15% { opacity: .35; transform: translateY(6px); background: transparent; border-color: transparent } 21%, 100% { opacity: 1; transform: none; background: var(--accent-soft); border-color: rgba(59,91,219,.45) } }
+  @keyframes dim { 0%, 15% { opacity: .35 } 21%, 100% { opacity: .7 } }
+  @keyframes ask { 0%, 22% { opacity: 0; transform: translateY(8px) } 28%, 100% { opacity: 1; transform: none } }
   @keyframes line { 0%, 46% { transform: scaleX(0) } 54%, 100% { transform: scaleX(1) } }
-  @keyframes rec { 0%, 58% { opacity: 0; transform: translateY(6px) } 66%, 100% { opacity: 1; transform: none } }
-  @media (prefers-reduced-motion: reduce) { .sg__type { width: auto; border: 0; } }
+  @keyframes rec { 0%, 32% { opacity: 0; transform: translateY(6px) } 40%, 100% { opacity: 1; transform: none } }
+  /* Läuft einmal ab, sobald die Grafik sichtbar wird, und bleibt dann im Endzustand stehen. */
+  :global(.js [data-reveal]:not(.in)) .sg * { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) { .sg * { animation: none !important; } .sg__type { width: auto; border: 0; } .sg__me { background: var(--accent-soft); border-color: rgba(59,91,219,.45); } }
 </style>

@@ -1,91 +1,91 @@
 ---
-// Drei klare Stationen vom Besucher zur Anfrage, verbunden durch eine animierte Linie.
-// Für dunkle Sektionen gebaut. Reines HTML/CSS/SVG.
+// Drei Stationen vom Besucher zur Anfrage. Jede Station zeigt eine kleine, klare
+// Bildschirm-Szene (gleicher Stil wie die übrigen Illustrationen), darunter die Erklärung.
+// Für dunkle Sektionen gebaut. Reines HTML/CSS.
 const steps = [
-  {
-    k: 'Gefunden',
-    t: 'Sichtbar, wo gesucht wird',
-    d: 'Bei Google, in Google Maps und in KI-Antworten wie ChatGPT, mit einer eigenen Seite für jede Leistung und Region.',
-    tags: ['SEO', 'Google Maps', 'KI-Suche'],
-    icon: 'search',
-  },
-  {
-    k: 'Überzeugt',
-    t: 'Verstanden und vertraut',
-    d: 'In Sekunden klar, was Sie anbieten und warum Sie. Echte Projekte, Bewertungen und Antworten auf alle Bedenken.',
-    tags: ['Klare Texte', 'Beweise', 'FAQ'],
-    icon: 'shield',
-  },
-  {
-    k: 'Angefragt',
-    t: 'Einfach anzufragen',
-    d: 'Eine kurze Anfragestrecke statt eines leeren Formulars. Sie bekommen passende Anfragen mit allen wichtigen Infos.',
-    tags: ['Anfragestrecke', 'Vorqualifiziert', 'Messbar'],
-    icon: 'send',
-  },
+  { k: 'Gefunden', t: 'Sichtbar, wo gesucht wird', d: 'Bei Google, in Google Maps und in KI-Antworten wie ChatGPT, mit einer eigenen Seite für jede Leistung und Region.' },
+  { k: 'Überzeugt', t: 'Verstanden und vertraut', d: 'In Sekunden klar, was Sie anbieten und warum Sie. Echte Projekte, Bewertungen und Antworten auf alle Bedenken.' },
+  { k: 'Angefragt', t: 'Einfach anzufragen', d: 'Eine kurze Anfragestrecke statt eines leeren Formulars. Sie bekommen passende Anfragen mit allen wichtigen Infos.' },
 ];
 ---
-<figure class="pg" aria-label="Der Weg vom Besucher zur Anfrage in drei Schritten">
-  <div class="pg__line" aria-hidden="true">
-    <span class="pg__fill"></span>
-    <i class="pg__dot"></i>
-  </div>
+<figure class="pg" aria-label="Der Weg vom Besucher zur Anfrage in drei Schritten: gefunden, überzeugt, angefragt">
   <ol class="pg__list">
     {steps.map((s, i) => (
-      <li class:list={['pg__s', { 'pg__s--last': i === steps.length - 1 }]} style={`--i:${i}`}>
-        <span class="pg__node" aria-hidden="true">
-          {s.icon === 'search' && (<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>)}
-          {s.icon === 'shield' && (<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>)}
-          {s.icon === 'send' && (<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14"/><path d="m21 3-7 18-4-7-7-4z"/></svg>)}
-        </span>
+      <li class="pg__s" style={`--i:${i}`}>
+        <div class="pg__card" aria-hidden="true">
+          {i === 0 && (
+            <div class="pg__scene">
+              <span class="pg__q"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>badsanierung esslingen</span>
+              <span class="pg__res pg__res--me"><em>Platz 1</em><b>Ihr Betrieb · Badsanierung</b><small>ihr-betrieb.de › bad</small></span>
+              <span class="pg__res"><b>Vergleichsportal</b><small>portal.de</small></span>
+            </div>
+          )}
+          {i === 1 && (
+            <div class="pg__scene">
+              <span class="pg__rate"><b>4,9</b><span class="pg__stars">★★★★★</span><small>Google-Bewertungen</small></span>
+              <span class="pg__proof"><i></i><span><b>Referenz: Bad in Esslingen</b><small>Vorher / Nachher, 3 Wochen</small></span></span>
+              <span class="pg__checks"><span>✓ Meisterbetrieb</span><span>✓ Festpreis-Angebot</span></span>
+            </div>
+          )}
+          {i === 2 && (
+            <div class="pg__scene">
+              <span class="pg__form"><small>Ihr Vorhaben</small><span class="pg__chips"><em class="on">Badsanierung</em><em>Heizung</em></span></span>
+              <span class="pg__note"><i></i><span><b>Neue Anfrage</b><small>Badsanierung · Esslingen · Fotos dabei</small></span></span>
+            </div>
+          )}
+        </div>
+        {i < steps.length - 1 && <span class="pg__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>}
         <span class="pg__k"><b>{String(i + 1).padStart(2, '0')}</b> {s.k}</span>
         <strong class="pg__t">{s.t}</strong>
         <span class="pg__d">{s.d}</span>
-        <span class="pg__tags">{s.tags.map((t) => <em>{t}</em>)}</span>
       </li>
     ))}
   </ol>
 </figure>
 
 <style>
-  .pg { --d: 5.5s; --n: 64px; position: relative; margin: clamp(2.5rem, 2rem + 2vw, 4rem) 0 0; }
-  .pg__list { list-style: none; padding: 0; margin: 0; display: grid; gap: 2.4rem; position: relative; }
-  @media (min-width: 860px) { .pg__list { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; } }
+  .pg { --d: 9s; margin: clamp(2.5rem, 2rem + 2vw, 4rem) 0 0; }
+  .pg__list { list-style: none; padding: 0; margin: 0; display: grid; gap: 2.6rem; }
+  @media (min-width: 860px) { .pg__list { grid-template-columns: repeat(3, 1fr); gap: 3rem; } }
+  .pg__s { position: relative; display: grid; gap: .55rem; align-content: start; }
 
-  /* Verbindungslinie */
-  .pg__line { position: absolute; left: calc(var(--n) / 2 - 1px); top: calc(var(--n) / 2); bottom: calc(var(--n) / 2); width: 2px; background: rgba(255,255,255,.1); border-radius: 2px; overflow: visible; }
+  /* Bildschirm-Szene */
+  .pg__card { background: var(--white); color: var(--ink); border-radius: 16px; padding: 14px; height: 172px; margin-bottom: 1rem; box-shadow: 0 20px 40px -24px rgba(0,0,0,.6); border: 1px solid rgba(255,255,255,.08); overflow: hidden; animation: pgOn var(--d) ease-in-out infinite; animation-delay: calc(var(--d) / 3 * var(--i)); }
+  .pg__scene { display: grid; gap: 8px; font-size: .74rem; }
+  .pg__scene small { display: block; color: var(--muted); font-size: .68rem; }
+  .pg__scene b { font-weight: 650; }
+  .pg__q { display: flex; align-items: center; gap: 7px; padding: 7px 11px; border-radius: 99px; background: var(--paper); border: 1px solid var(--line); color: var(--ink-2); }
+  .pg__q svg { color: var(--muted); }
+  .pg__res { display: grid; gap: 1px; padding: 7px 10px; border-radius: 10px; border: 1px solid transparent; opacity: .55; }
+  .pg__res--me { opacity: 1; background: var(--accent-soft); border-color: rgba(59,91,219,.45); }
+  .pg__res em, .pg__chips em.on { justify-self: start; font-style: normal; font-size: .6rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #fff; background: var(--accent); padding: 2px 7px; border-radius: 99px; margin-bottom: 2px; }
+  .pg__rate { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; }
+  .pg__rate b { font-size: 1.35rem; letter-spacing: -.02em; }
+  .pg__stars { color: #e7a400; letter-spacing: 1px; }
+  .pg__rate small { flex-basis: 100%; margin-top: -4px; }
+  .pg__proof { display: flex; gap: 9px; align-items: center; padding: 7px; border-radius: 10px; background: var(--paper); border: 1px solid var(--line); }
+  .pg__proof i { flex: none; width: 38px; height: 30px; border-radius: 6px; background: linear-gradient(90deg, #cfd6e4 50%, #a9b8ee 50%); }
+  .pg__checks { display: flex; gap: 10px; flex-wrap: wrap; color: var(--ok); font-weight: 600; font-size: .7rem; }
+  .pg__form { display: grid; gap: 6px; padding: 9px 10px; border-radius: 10px; background: var(--paper); border: 1px solid var(--line); }
+  .pg__chips { display: flex; gap: 6px; }
+  .pg__chips em { font-style: normal; font-size: .68rem; padding: 4px 9px; border-radius: 99px; border: 1px solid var(--line); background: var(--white); }
+  .pg__chips em.on { font-size: .66rem; padding: 4px 9px; margin: 0; text-transform: none; letter-spacing: 0; }
+  .pg__note { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; background: var(--navy); color: #fff; }
+  .pg__note small { color: #aab6cf; }
+  .pg__note i { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 0 4px rgba(111,140,255,.25); }
+
+  /* Pfeil zwischen den Stationen */
+  .pg__arrow { display: none; }
   @media (min-width: 860px) {
-    .pg__line { left: calc(var(--n) / 2); right: calc((100% - 5rem) / 3 - var(--n) / 2); top: calc(var(--n) / 2 - 1px); bottom: auto; width: auto; height: 2px; }
+    .pg__arrow { display: grid; place-items: center; position: absolute; top: 86px; right: -1.5rem; transform: translate(50%, -50%); width: 30px; height: 30px; border-radius: 50%; background: var(--navy); border: 1px solid rgba(255,255,255,.16); color: var(--accent-2); z-index: 2; }
   }
-  .pg__fill { position: absolute; inset: 0; background: var(--accent-2); transform-origin: top; animation: pg-fillv var(--d) ease-in-out infinite; border-radius: inherit; }
-  @media (min-width: 860px) { .pg__fill { background: var(--accent-2); transform-origin: left; animation-name: pg-fill; } }
-  .pg__dot { position: absolute; left: 50%; top: 0; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: #fff; animation: pg-dotv var(--d) ease-in-out infinite; }
-  @media (min-width: 860px) { .pg__dot { top: 50%; left: 0; animation-name: pg-dot; } }
 
-  /* Stationen */
-  .pg__s { position: relative; display: grid; gap: .55rem; padding-left: calc(var(--n) + 1.25rem); align-content: start; }
-  @media (min-width: 860px) { .pg__s { padding: calc(var(--n) + 1.6rem) 0 0; } }
-  .pg__node {
-    position: absolute; left: 0; top: 0; width: var(--n); height: var(--n); border-radius: 50%;
-    display: grid; place-items: center; color: #c9d4f5;
-    background: #172033; border: 1px solid rgba(255,255,255,.14);
-    box-shadow: 0 0 0 8px var(--navy);
-    animation: pg-node var(--d) ease-in-out infinite; animation-delay: calc(var(--d) * var(--i) * .3);
-  }
-  .pg__s--last .pg__node { background: var(--accent); border-color: var(--accent-2); color: #fff; box-shadow: 0 0 0 8px var(--navy); animation: none; }
   .pg__k { font-size: .74rem; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; color: #9fb0d6; }
-  .pg__k b { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1rem; letter-spacing: 0; margin-right: .3rem; color: #fff; opacity: .7; }
+  .pg__k b { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1rem; letter-spacing: 0; margin-right: .3rem; color: var(--accent-2); }
   .pg__t { font-size: var(--step-2); font-weight: 650; letter-spacing: -.025em; line-height: 1.15; color: #fff; }
   .pg__d { color: #aab6cf; line-height: 1.6; max-width: 38ch; }
-  .pg__tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .35rem; }
-  .pg__tags em { font-style: normal; font-size: .74rem; font-weight: 600; letter-spacing: .02em; padding: .3rem .7rem; border-radius: 999px; color: #aab6cf; border: 1px solid rgba(255,255,255,.12); background: transparent; }
-  
 
-  @keyframes pg-fill { 0% { transform: scaleX(0) } 65%, 100% { transform: scaleX(1) } }
-  @keyframes pg-fillv { 0% { transform: scaleY(0) } 65%, 100% { transform: scaleY(1) } }
-  @keyframes pg-dot { 0% { left: 0; opacity: 0 } 8% { opacity: 1 } 65% { left: 100%; opacity: 1 } 75%, 100% { left: 100%; opacity: 0 } }
-  @keyframes pg-dotv { 0% { top: 0; opacity: 0 } 8% { opacity: 1 } 65% { top: 100%; opacity: 1 } 75%, 100% { top: 100%; opacity: 0 } }
-  @keyframes pg-node { 0%, 100% { border-color: rgba(255,255,255,.14); color: #c9d4f5 } 8%, 22% { border-color: var(--accent-2); color: #fff } }
-  @keyframes pg-glow { 0%, 100% { box-shadow: 0 0 0 8px var(--navy), 0 0 0 14px rgba(59,91,219,.22), 0 12px 40px -6px rgba(59,91,219,.7) } 50% { box-shadow: 0 0 0 8px var(--navy), 0 0 0 20px rgba(59,91,219,.1), 0 12px 48px -4px rgba(59,91,219,.9) } }
-  @media (prefers-reduced-motion: reduce) { .pg__fill, .pg__dot, .pg__node { animation: none !important; } .pg__fill { transform: none; } .pg__dot { display: none; } }
+  /* Die Stationen leuchten nacheinander dezent auf: so liest man die Reihenfolge. */
+  @keyframes pgOn { 0%, 100% { box-shadow: 0 20px 40px -24px rgba(0,0,0,.6), 0 0 0 0 rgba(111,140,255,0); } 6%, 26% { box-shadow: 0 20px 40px -24px rgba(0,0,0,.6), 0 0 0 3px rgba(111,140,255,.55); } 34% { box-shadow: 0 20px 40px -24px rgba(0,0,0,.6), 0 0 0 0 rgba(111,140,255,0); } }
+  @media (prefers-reduced-motion: reduce) { .pg__card { animation: none; } }
 </style>
