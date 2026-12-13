@@ -38,7 +38,7 @@ export const gewerke: Gewerk[] = [
     description:
       'Webdesign für SHK-Betriebe: Websites für Wärmepumpe, Badsanierung und Heizungstausch, die passende Anfragen vorqualifizieren und Fachkräfte ansprechen. Stuttgart & deutschlandweit.',
     h1: 'Websites für <em>SHK-Betriebe</em>, die verkaufen.',
-    lead: 'Für Sanitär-, Heizungs- und Klimabetriebe, die mehr passende Projekte statt Preisvergleicher wollen und dringend Anlagenmechaniker suchen.',
+    lead: 'Für Sanitär-, Heizungs- und Klimabetriebe, die mehr passende Projekte wie Wärmepumpe oder Komplettbad wollen und dringend Anlagenmechaniker suchen.',
     tldr:
       'Ben Ulmer entwickelt Websites für SHK-Betriebe (Sanitär, Heizung, Klima). Im Fokus stehen eigene Seiten für lukrative Leistungen wie Wärmepumpe, Badsanierung und Heizungstausch, ein Anfrageformular, das Gebäudedaten und Fotos abfragt, verständliche Infos zu Förderung und Ablauf sowie ein Recruiting-Bereich für Anlagenmechaniker und Azubis.',
     problems: [
@@ -64,14 +64,14 @@ export const gewerke: Gewerk[] = [
       { t: 'Vertrauen bei großen Investitionen', d: 'Herstellerzertifizierungen, Meisterbetrieb, Bewertungen und Referenzprojekte stehen genau dort, wo Kunden vor einer fünfstelligen Entscheidung zögern.' },
     ],
     questions: [
-      { q: 'Lohnt sich eine Wärmepumpe in meinem Altbau?', need: 'Ehrliche Einordnung, Voraussetzungen, Ablauf der Vor-Ort-Prüfung' },
+      { q: 'Lohnt sich eine Wärmepumpe in meinem Altbau?', need: 'Realistische Einordnung, Voraussetzungen, Ablauf der Vor-Ort-Prüfung' },
       { q: 'Welche Förderung bekomme ich für den Heizungstausch?', need: 'Verständlicher Überblick und Hinweis, dass Sie den Antrag begleiten' },
       { q: 'Was kostet ungefähr ein neues Bad?', need: 'Faktoren, die den Preis bestimmen, und ein einfacher Weg zur Einschätzung' },
       { q: 'Wer macht bei mir in der Nähe Heizungswartung?', need: 'Einzugsgebiet, Wartungsangebot, direkte Terminanfrage' },
     ],
     leistungen: ['Wärmepumpe', 'Heizungstausch', 'Badsanierung', 'Barrierefreies Bad', 'Heizungswartung', 'Klimaanlage'],
     faqs: [
-      { q: 'Lohnt sich eine eigene Seite für die Wärmepumpe?', a: 'Ja. Wer eine Wärmepumpe sucht, sucht gezielt danach und hat viele Fragen. Eine eigene Seite kann diese Fragen beantworten, bei Google und in KI-Suchen für genau diese Suche gefunden werden und Interessenten direkt in eine passende Anfrage führen.' },
+      { q: 'Lohnt sich eine eigene Seite für die Wärmepumpe?', a: 'Ja. Wer eine Wärmepumpe sucht, hat viele Fragen zu Haus, Kosten und Förderung. Eine eigene Seite kann diese Fragen beantworten, bei Google und in KI-Suchen für genau diese Suche gefunden werden und Interessenten direkt in eine passende Anfrage führen.' },
       { q: 'Können Anfragen nach Leistung getrennt ankommen?', a: 'Ja. Das Formular fragt die Leistung ab, und jede Anfrage zeigt, worum es geht und über welche Seite sie kam. So sehen Sie auch, welche Leistungsseiten wirklich Anfragen bringen.' },
       { q: 'Wie bekomme ich mehr Bewerbungen von Anlagenmechanikern?', a: 'Mit einer Recruiting-Seite, die echte Einblicke zeigt und eine Bewerbung per Handy in wenigen Minuten ermöglicht. Kombiniert mit Meta Ads erreichen Sie auch Fachkräfte, die gerade nicht aktiv suchen.' },
       { q: 'Können Sie garantieren, dass mehr Wärmepumpen-Anfragen kommen?', a: common.noPromise },
@@ -86,7 +86,7 @@ export const gewerke: Gewerk[] = [
     description:
       'Webdesign für Elektriker und Elektrobetriebe: Websites für Photovoltaik, Wallbox, Smart Home und Gebäudetechnik, die passende Anfragen bringen und Elektroniker ansprechen.',
     h1: 'Websites für <em>Elektriker</em>, die verkaufen.',
-    lead: 'Für Elektrobetriebe, die von Privatkunden und Gewerbe gezielt für ihre lukrativen Leistungen angefragt werden wollen, nicht nur für die defekte Steckdose.',
+    lead: 'Für Elektrobetriebe, die von Privatkunden und Gewerbe für PV, Speicher, Wallbox und Smart Home angefragt werden wollen.',
     tldr:
       'Ben Ulmer entwickelt Websites für Elektriker und Elektrobetriebe. Schwerpunkte sind Leistungsseiten für Photovoltaik, Speicher, Wallbox, Smart Home und E-Check, getrennte Wege für Privat- und Gewerbekunden, eine Anfragestrecke mit den wichtigsten technischen Eckdaten und ein Recruiting-Bereich für Elektroniker.',
     problems: [
@@ -108,11 +108,11 @@ export const gewerke: Gewerk[] = [
       { t: 'Wallbox und E-Mobilität', d: 'Eine kompakte Seite für alle, die eine Wallbox brauchen: Voraussetzungen, Ablauf, typische Fragen und ein kurzer Weg zum Termin.' },
       { t: 'Gewerbe & Prüfungen', d: 'E-Check, DGUV-Prüfungen, Wartungsverträge: Für Gewerbekunden zählen Verlässlichkeit und klare Abläufe. Dafür gibt es einen eigenen, sachlichen Bereich.' },
       { t: 'Technische Eckdaten vorab', d: 'Dachausrichtung, Jahresverbrauch, Fotos vom Zählerschrank: Das Formular holt ab, was Sie für eine erste Einschätzung brauchen.' },
-      { t: 'Recruiting für Elektroniker', d: 'Moderne Projekte, Weiterbildung, Firmenwagen, Teamkultur: zeigen statt behaupten und Bewerbung ohne Anschreiben.' },
+      { t: 'Recruiting für Elektroniker', d: 'Moderne Projekte, Weiterbildung, Firmenwagen, Teamkultur: echte Einblicke und eine Bewerbung ohne Anschreiben.' },
       { t: 'Sichtbar bei konkreten Suchen', d: 'Ob „Wallbox installieren lassen“ oder „Elektriker für Gewerbe“: Jede Leistung bekommt Inhalte für die Fragen, die Kunden wirklich stellen.' },
     ],
     questions: [
-      { q: 'Lohnt sich ein Stromspeicher zu meiner PV-Anlage?', need: 'Ehrliche Einordnung und Beratungstermin statt Pauschalversprechen' },
+      { q: 'Lohnt sich ein Stromspeicher zu meiner PV-Anlage?', need: 'Einordnung für die eigene Anlage und ein Beratungstermin' },
       { q: 'Was brauche ich für eine Wallbox in der Garage?', need: 'Voraussetzungen, Ablauf, Anfrage mit Foto vom Zählerschrank' },
       { q: 'Wer macht DGUV-Prüfungen für meinen Betrieb?', need: 'Gewerbebereich, Prüfumfang, direkter Ansprechpartner' },
       { q: 'Elektriker für Smart Home in meiner Nähe?', need: 'Beispiele, Einzugsgebiet, unkomplizierte Anfrage' },
@@ -134,7 +134,7 @@ export const gewerke: Gewerk[] = [
     description:
       'Webdesign für Dachdecker und Zimmereien: Websites für Dachsanierung, Dämmung, Dachfenster und Reparatur, die vorqualifizierte Anfragen und Bewerbungen bringen.',
     h1: 'Websites für <em>Dachdecker</em>, die verkaufen.',
-    lead: 'Für Dachdecker und Zimmereien, die bei großen Projekten wie Dachsanierung und Dämmung gezielt angefragt werden wollen.',
+    lead: 'Für Dachdecker und Zimmereien, die für große Projekte wie Dachsanierung und Dämmung angefragt werden wollen.',
     tldr:
       'Ben Ulmer entwickelt Websites für Dachdecker und Zimmereien. Schwerpunkte sind Leistungsseiten für Dachsanierung, Dämmung, Dachfenster, Flachdach und Reparatur, ausdrucksstarke Projektgalerien, verständliche Infos zu Ablauf und Förderung, eine Anfragestrecke mit Fotos sowie ein Recruiting-Bereich.',
     problems: [
@@ -168,7 +168,7 @@ export const gewerke: Gewerk[] = [
     leistungen: ['Dachsanierung', 'Dachdämmung', 'Dachfenster', 'Flachdach', 'Reparatur & Sturmschaden', 'Zimmerei & Holzbau'],
     faqs: [
       { q: 'Wie bekomme ich mehr Anfragen für Sanierungen statt Reparaturen?', a: 'Indem Sanierung und Dämmung eigene, ausführliche Seiten bekommen, die Ablauf, Nutzen und Förderung erklären und mit Projekten belegen. Reparaturen bekommen einen eigenen, kurzen Weg. So landen die Anfragen dort, wo sie hingehören.' },
-      { q: 'Brauche ich professionelle Fotos?', a: 'Gute Fotos machen bei Dachprojekten viel aus. Oft reichen gezielt geplante Aufnahmen von Baustellen und Team. Auf Wunsch organisieren wir einen Fotografen oder Drohnenaufnahmen.' },
+      { q: 'Brauche ich professionelle Fotos?', a: 'Gute Fotos machen bei Dachprojekten viel aus. Oft reichen gut geplante Aufnahmen von Baustellen und Team. Auf Wunsch organisieren wir einen Fotografen oder Drohnenaufnahmen.' },
       { q: 'Kann ich Projekte später selbst ergänzen?', a: 'Ja. Auf Wunsch bekommt die Website einen einfachen Bereich, in dem Sie neue Projekte mit Bildern selbst einstellen können.' },
       { q: 'Können Sie garantieren, dass mehr Sanierungsanfragen kommen?', a: common.noPromise },
     ],
@@ -180,9 +180,9 @@ export const gewerke: Gewerk[] = [
     icon: 'maler',
     seoTitle: 'Website für Maler & Stuckateure – Webdesign für Malerbetriebe',
     description:
-      'Webdesign für Malerbetriebe und Stuckateure: Websites für Fassade, Innenraum, Wärmedämmung und Gewerbe, die hochwertige Anfragen bringen statt reiner Preisvergleiche.',
+      'Webdesign für Malerbetriebe und Stuckateure: Websites für Fassade, Innenraum, Wärmedämmung und Gewerbe, die Kunden mit Anspruch an Qualität ansprechen.',
     h1: 'Websites für <em>Malerbetriebe</em>, die verkaufen.',
-    lead: 'Für Maler- und Stuckateurbetriebe, die nicht über den Quadratmeterpreis verglichen, sondern für Qualität und Zuverlässigkeit gewählt werden wollen.',
+    lead: 'Für Maler- und Stuckateurbetriebe, die für Qualität und Zuverlässigkeit gewählt werden wollen.',
     tldr:
       'Ben Ulmer entwickelt Websites für Malerbetriebe und Stuckateure. Schwerpunkte sind Seiten für Fassade, Innenraumgestaltung, Wärmedämmverbundsysteme und Gewerbeobjekte, eine starke Projektgalerie, ein klarer Ablauf, der Sorgen um Schmutz und Termine nimmt, und eine Anfragestrecke mit Fotos und Flächenangaben.',
     problems: [
@@ -201,7 +201,7 @@ export const gewerke: Gewerk[] = [
     ],
     blocks: [
       { t: 'Fassade als Aushängeschild', d: 'Eine Fassade ist eine große Entscheidung. Farbwirkung, Materialien, Ablauf und Beispiele aus der Region helfen Kunden, sich sicher zu entscheiden.' },
-      { t: 'Sauber, pünktlich, ordentlich', d: 'Die größte Sorge vieler Kunden ist nicht der Preis, sondern Dreck und Chaos. Ein klar beschriebener Ablauf mit Abdecken, Zeitplan und Endreinigung nimmt genau diese Sorge.' },
+      { t: 'Sauber, pünktlich, ordentlich', d: 'Viele Kunden sorgen sich vor allem um Dreck und Chaos in der Wohnung. Ein klar beschriebener Ablauf mit Abdecken, Zeitplan und Endreinigung nimmt genau diese Sorge.' },
       { t: 'Gewerbe & Hausverwaltung', d: 'Treppenhäuser, Büros, Wohnanlagen: Ein eigener Bereich mit Referenzen und Ansprechpartner spricht Auftraggeber an, die regelmäßig vergeben.' },
       { t: 'Gestaltung und Technik', d: 'Kreative Techniken, Stuck, Spachtelputz oder Dämmung: Wer zeigt, was er kann, wird für die besonderen Projekte angefragt.' },
       { t: 'Anfragen mit allen Infos', d: 'Räume oder Fläche, Fotos, gewünschter Zeitraum, bewohnt oder leer: So können Sie schnell einschätzen, ob und wann das Projekt passt.' },
@@ -210,12 +210,12 @@ export const gewerke: Gewerk[] = [
     questions: [
       { q: 'Was sollte ich bei einem Fassadenanstrich beachten?', need: 'Beratung zu Farbe, Material, Zeitpunkt und Ablauf' },
       { q: 'Wie lange ist meine Wohnung beim Streichen belegt?', need: 'Klarer Ablauf, Schutzmaßnahmen, Planung mit dem Kunden' },
-      { q: 'Lohnt sich eine Fassadendämmung?', need: 'Ehrliche Einordnung und Hinweis auf Fördermöglichkeiten' },
+      { q: 'Lohnt sich eine Fassadendämmung?', need: 'Einordnung und Hinweis auf Fördermöglichkeiten' },
       { q: 'Malerbetrieb für Hausverwaltungen in der Region?', need: 'Gewerbebereich, Referenzen, direkter Ansprechpartner' },
     ],
     leistungen: ['Fassade', 'Innenräume', 'Wärmedämmung', 'Stuck & Putz', 'Kreativtechniken', 'Gewerbe & Hausverwaltungen'],
     faqs: [
-      { q: 'Wie komme ich weg vom Preisvergleich pro Quadratmeter?', a: 'Indem die Website zeigt, was Sie anders machen: Beratung, Sorgfalt, Ablauf und Ergebnis. Wer das überzeugend sieht, fragt nicht zuerst nach dem billigsten Angebot, sondern nach einem Termin.' },
+      { q: 'Wie komme ich weg vom Preisvergleich pro Quadratmeter?', a: 'Indem die Website zeigt, was Sie anders machen: Beratung, Sorgfalt, Ablauf und Ergebnis. Wer das überzeugend sieht, fragt eher nach einem Termin als nach dem billigsten Angebot.' },
       { q: 'Lohnt sich ein eigener Bereich für Hausverwaltungen?', a: 'Wenn Sie gerne für Wohnanlagen und Gewerbe arbeiten, ja. Diese Auftraggeber vergeben regelmäßig und suchen Verlässlichkeit, Referenzen und einen festen Ansprechpartner.' },
       { q: 'Kann ich neue Projekte selbst einstellen?', a: 'Ja, auf Wunsch mit einem einfachen Bereich, in dem Sie Bilder und kurze Beschreibungen selbst ergänzen.' },
       { q: 'Können Sie mehr Aufträge garantieren?', a: common.noPromise },
@@ -296,7 +296,7 @@ export const gewerke: Gewerk[] = [
       'Recruiting-Seite für Baustelle, Bauleitung und Ausbildung',
     ],
     blocks: [
-      { t: 'Sicherheit statt Bauchschmerzen', d: 'Die größte Angst von Bauherren sind Kosten und Termine. Ein klarer Ablauf, feste Ansprechpartner und offene Kommunikation stehen deshalb ganz vorne.' },
+      { t: 'Sicherheit bei Kosten und Terminen', d: 'Die größte Angst von Bauherren sind Kosten und Termine. Ein klarer Ablauf, feste Ansprechpartner und offene Kommunikation stehen deshalb ganz vorne.' },
       { t: 'Referenzen mit Fakten', d: 'Projektart, Umfang, Besonderheiten, Ergebnis und eine Stimme des Bauherrn: So werden Referenzen zum stärksten Verkaufsargument.' },
       { t: 'Sanierung im Bestand', d: 'Kernsanierung, Umbau, Anbau: Eigene Seiten beantworten die typischen Fragen und zeigen, dass Sie Altbau und Bestand beherrschen.' },
       { t: 'Gewerbe und öffentliche Auftraggeber', d: 'Kapazitäten, Zertifizierungen, Referenzen und Ansprechpartner: ein sachlicher Bereich für Auftraggeber, die nach klaren Kriterien vergeben.' },
@@ -311,7 +311,7 @@ export const gewerke: Gewerk[] = [
     ],
     leistungen: ['Neubau', 'Umbau & Anbau', 'Kernsanierung', 'Rohbau', 'Gewerbebau', 'Außenanlagen'],
     faqs: [
-      { q: 'Wie nehme ich Bauherren die Angst vor Kosten und Verzögerungen?', a: 'Mit Transparenz: ein klar beschriebener Ablauf, feste Ansprechpartner, ehrliche Kommunikation und Referenzen, in denen Bauherren selbst zu Wort kommen. Das wirkt stärker als jedes Werbeversprechen.' },
+      { q: 'Wie nehme ich Bauherren die Angst vor Kosten und Verzögerungen?', a: 'Mit Transparenz: ein klar beschriebener Ablauf, feste Ansprechpartner, offene Kommunikation und Referenzen, in denen Bauherren selbst zu Wort kommen. Das wirkt stärker als jedes Werbeversprechen.' },
       { q: 'Brauche ich getrennte Bereiche für Privat und Gewerbe?', a: 'Wenn Sie beide Zielgruppen bedienen, ja. Bauherren suchen Sicherheit und Begleitung, Gewerbekunden Kapazität, Nachweise und Verlässlichkeit.' },
       { q: 'Kann die Website bei der Personalsuche helfen?', a: 'Ja. Eine Recruiting-Seite mit echten Einblicken und einfacher Bewerbung per Handy senkt die Hürde deutlich. Kombiniert mit Meta Ads erreichen Sie auch Fachkräfte, die gerade nicht aktiv suchen.' },
       { q: 'Können Sie mehr Projekte garantieren?', a: common.noPromise },
@@ -326,7 +326,7 @@ export const gewerke: Gewerk[] = [
     description:
       'Webdesign für Fliesenleger: Websites für Badsanierung, Großformat, Naturstein und Terrassen, die mit Bildern überzeugen und vorqualifizierte Anfragen bringen. Stuttgart & deutschlandweit.',
     h1: 'Websites für <em>Fliesenleger</em>, die verkaufen.',
-    lead: 'Für Fliesen- und Natursteinbetriebe, deren Qualität sich erst im Detail zeigt und die mehr Badprojekte statt Kleinstaufträge wollen.',
+    lead: 'Für Fliesen- und Natursteinbetriebe, deren Qualität sich erst im Detail zeigt und die mehr Badprojekte gewinnen wollen.',
     tldr:
       'Ben Ulmer Webdesign entwickelt Websites für Fliesenleger und Natursteinbetriebe. Im Fokus stehen große Projektbilder mit Details, eigene Seiten für Badsanierung, Großformatfliesen, Naturstein und Terrassen, eine Anfragestrecke mit Raumgröße, Wunschmaterial und Fotos sowie ein Recruiting-Bereich für Fliesenleger und Azubis.',
     problems: [
@@ -355,7 +355,7 @@ export const gewerke: Gewerk[] = [
       { q: 'Was ist bei großformatigen Fliesen zu beachten?', need: 'Verständliche Erklärung zu Untergrund, Verlegung und Planung' },
       { q: 'Bodengleiche Dusche nachträglich einbauen?', need: 'Voraussetzungen, Ablauf, Beispiele' },
       { q: 'Fliesenleger für Badsanierung in der Nähe?', need: 'Einzugsgebiet, Referenzen, direkter Weg zur Anfrage' },
-      { q: 'Naturstein oder Feinsteinzeug auf der Terrasse?', need: 'Ehrlicher Vergleich und Beratung' },
+      { q: 'Naturstein oder Feinsteinzeug auf der Terrasse?', need: 'Vor- und Nachteile, Beratung' },
     ],
     leistungen: ['Badsanierung', 'Bodengleiche Dusche', 'Großformatfliesen', 'Naturstein', 'Terrasse & Balkon', 'Abdichtung'],
     faqs: [
@@ -401,7 +401,7 @@ export const gewerke: Gewerk[] = [
     ],
     questions: [
       { q: 'Kann man unser Haus in Holzbauweise aufstocken?', need: 'Voraussetzungen, Ablauf, Beispiele, Weg zur Vor-Ort-Prüfung' },
-      { q: 'Wie lange dauert ein Anbau in Holzbauweise?', need: 'Ehrliche Einordnung des Ablaufs ohne feste Zusagen' },
+      { q: 'Wie lange dauert ein Anbau in Holzbauweise?', need: 'Typischer Ablauf ohne feste Zusagen' },
       { q: 'Zimmerei für neuen Dachstuhl in der Nähe?', need: 'Einzugsgebiet, Referenzen, direkte Anfrage' },
       { q: 'Holzhaus oder Massivhaus?', need: 'Sachlicher Vergleich und Beratung' },
     ],
@@ -422,7 +422,7 @@ export const gewerke: Gewerk[] = [
     description:
       'Webdesign für Garten- und Landschaftsbau: Websites für Gartengestaltung, Pflasterarbeiten, Teichbau und Pflege, die mit Bildern verkaufen und passende Anfragen bringen. Stuttgart & deutschlandweit.',
     h1: 'Websites für den <em>GaLaBau</em>, die verkaufen.',
-    lead: 'Für GaLaBau-Betriebe, die mehr Gestaltungsprojekte statt reiner Pflegeaufträge wollen und Mitarbeiter für die Saison suchen.',
+    lead: 'Für GaLaBau-Betriebe, die mehr Gestaltungsprojekte wollen und Mitarbeiter für die Saison suchen.',
     tldr:
       'Ben Ulmer Webdesign entwickelt Websites für Betriebe im Garten- und Landschaftsbau. Im Fokus stehen Vorher-nachher-Projekte, eigene Seiten für Gartengestaltung, Pflaster- und Natursteinarbeiten, Teich, Zaun und Pflege, eine Anfragestrecke mit Grundstücksgröße, Wünschen und Fotos sowie ein Recruiting-Bereich für Landschaftsgärtner und Azubis.',
     problems: [
@@ -441,7 +441,7 @@ export const gewerke: Gewerk[] = [
     ],
     blocks: [
       { t: 'Vorher-nachher, das verkauft', d: 'Nichts überzeugt im GaLaBau so wie die Verwandlung eines Gartens. Gegenüberstellungen zeigen, was möglich ist, und wecken den Wunsch nach dem eigenen Projekt.' },
-      { t: 'Gestaltung statt nur Pflege', d: 'Eigene Seiten für Neugestaltung, Terrassen, Wege und Wasser sprechen Kunden an, die investieren wollen, und lenken Anfragen in die richtige Richtung.' },
+      { t: 'Gestaltungsprojekte im Mittelpunkt', d: 'Eigene Seiten für Neugestaltung, Terrassen, Wege und Wasser sprechen Kunden an, die investieren wollen, und lenken Anfragen in die richtige Richtung.' },
       { t: 'Ablauf, der Sicherheit gibt', d: 'Beratung, Planung, Umsetzung, Pflege: Ein klarer Ablauf nimmt Kunden die Unsicherheit vor dem ersten großen Gartenprojekt.' },
       { t: 'Vorqualifizierte Anfragen', d: 'Grundstücksgröße, Wünsche, Zeitraum und Fotos: So sehen Sie schon vor dem Termin, ob das Projekt passt.' },
       { t: 'Gewerbe und Hausverwaltungen', d: 'Ein eigener Bereich für Pflegeverträge mit Gewerbe und Wohnanlagen: planbare Aufträge über das ganze Jahr.' },
@@ -450,7 +450,7 @@ export const gewerke: Gewerk[] = [
     questions: [
       { q: 'Was kostet ungefähr eine neue Terrasse?', need: 'Faktoren, die den Aufwand bestimmen, und ein einfacher Weg zur Einschätzung' },
       { q: 'Gartenbauer für Neugestaltung in der Nähe?', need: 'Einzugsgebiet, Referenzen, direkte Anfrage' },
-      { q: 'Pflaster oder Naturstein für die Einfahrt?', need: 'Ehrlicher Vergleich und Beratung' },
+      { q: 'Pflaster oder Naturstein für die Einfahrt?', need: 'Vor- und Nachteile, Beratung' },
       { q: 'Wer übernimmt die Gartenpflege für unsere Wohnanlage?', need: 'Bereich für Pflegeverträge mit Ansprechpartner' },
     ],
     leistungen: ['Gartengestaltung', 'Terrassen & Wege', 'Pflasterarbeiten', 'Naturstein & Mauern', 'Teich & Wasser', 'Gartenpflege'],
@@ -491,12 +491,12 @@ export const gewerke: Gewerk[] = [
       { t: 'Maßarbeit sichtbar machen', d: 'Detailaufnahmen von Verbindungen, Oberflächen und Montage zeigen, was Industrieware nicht kann. So verstehen Kunden, warum sich Maßanfertigung lohnt.' },
       { t: 'Privat und Gewerbe getrennt', d: 'Privatkunden wollen Design und Beratung, Gewerbekunden Kapazität, Normen und Termintreue. Zwei klare Wege sprechen beide richtig an.' },
       { t: 'Seiten für jedes Produkt', d: 'Treppe, Geländer, Balkon, Tor, Vordach: Eigene Seiten beantworten die typischen Fragen und werden für genau diese Suchen gefunden.' },
-      { t: 'Vorqualifizierte Anfragen', d: 'Produkt, ungefähre Maße, Material, Fotos und Zeitraum: Sie sehen sofort, worum es geht, und können gezielt nachfragen.' },
+      { t: 'Vorqualifizierte Anfragen', d: 'Produkt, ungefähre Maße, Material, Fotos und Zeitraum: Sie sehen sofort, worum es geht, und können direkt nachfragen.' },
       { t: 'Nachweise für Auftraggeber', d: 'Zertifizierungen, Schweißnachweise, Maschinenpark und Referenzen: sachlich aufbereitet für Bauträger, Architekten und Industrie.' },
       { t: 'Recruiting für die Werkstatt', d: 'Werkstatt, Maschinen, Projekte, Team: echte Einblicke für Metallbauer, Konstruktionsmechaniker und Azubis.' },
     ],
     questions: [
-      { q: 'Edelstahl oder verzinkter Stahl für das Geländer?', need: 'Ehrlicher Vergleich und Beratung' },
+      { q: 'Edelstahl oder verzinkter Stahl für das Geländer?', need: 'Vor- und Nachteile, Beratung' },
       { q: 'Metallbauer für Außentreppe in der Nähe?', need: 'Einzugsgebiet, Referenzen, direkte Anfrage' },
       { q: 'Kann man einen Balkon nachträglich anbauen?', need: 'Voraussetzungen, Ablauf, Beispiele' },
       { q: 'Schlosserei für Stahlbau im Gewerbe?', need: 'Gewerbebereich, Kapazitäten, Nachweise' },
