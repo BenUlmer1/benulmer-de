@@ -37,7 +37,7 @@ const p = Astro.props;
 >
   <PageHero eyebrow={p.eyebrow} title={p.h1} lead={p.lead} crumbs={p.crumbs}>
     <div class="btn-row">
-      <a href="/kontakt/" class="btn btn--accent">Projekt anfragen <span class="arrow" aria-hidden="true">→</span></a>
+      <a href="/kontakt/" class="btn btn--accent">Kostenloser Vertriebs-Check <span class="arrow" aria-hidden="true">→</span></a>
       <a href="#leistungsumfang" class="btn btn--ghost">Leistungsumfang</a>
     </div>
     {Astro.slots.has('visual') && <Fragment slot="visual"><slot name="visual" /></Fragment>}
@@ -50,21 +50,16 @@ const p = Astro.props;
   </section>
 
   <section class="section">
-    <div class="wrap ps">
-      <div class="ps__col" data-reveal>
+    <div class="wrap ps" data-reveal>
+      <div class="stack">
         <p class="eyebrow">Ausgangslage</p>
         <h2>{p.problemTitle}</h2>
-        <ul class="crosses">{p.problems.map((x) => <li set:html={x} />)}</ul>
       </div>
-      <div class="ps__col ps__col--sol" data-reveal>
-        <p class="eyebrow">Das Ziel</p>
-        <h2>{p.solutionTitle}</h2>
-        <ul class="checks">{p.solutions.map((x) => <li set:html={x} />)}</ul>
-      </div>
+      <ul class="crosses ps__list">{p.problems.map((x) => <li set:html={x} />)}</ul>
     </div>
   </section>
 
-  <section class="section white">
+  {p.blocks.length > 0 && <section class="section white">
     <div class="wrap">
       <div class="head" data-reveal>
         <p class="eyebrow">Bausteine</p>
@@ -80,7 +75,7 @@ const p = Astro.props;
         ))}
       </div>
     </div>
-  </section>
+  </section>}
 
   <slot />
 
@@ -114,8 +109,10 @@ const p = Astro.props;
 </Base>
 
 <style>
-  .ps { display: grid; gap: 1.25rem; }
-  @media (min-width: 900px) { .ps { grid-template-columns: 1fr 1fr; } }
+  .ps { display: grid; gap: 2rem; align-items: start; padding: clamp(1.75rem, 1.2rem + 2vw, 3rem); border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+  @media (min-width: 900px) { .ps { grid-template-columns: 1fr 1.2fr; gap: 4rem; } }
+  .ps h2 { font-size: var(--step-3); }
+  .ps__list { font-size: var(--step-1); }
   .ps__col { border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.75rem, 1.2rem + 2vw, 3rem); display: grid; gap: 1.25rem; align-content: start; background: var(--paper); }
   .ps__col h2 { font-size: var(--step-2); }
   .ps__col--sol { background: var(--ink); color: var(--paper); border-color: var(--ink); }

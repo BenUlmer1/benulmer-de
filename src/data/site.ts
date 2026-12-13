@@ -64,7 +64,7 @@ export const services = [
   {
     slug: 'verkaufspsychologische-website',
     title: 'Verkaufspsychologische Website',
-    short: 'Das Herzstück des Systems: eine Website, die Besucher gezielt zur Anfrage führt.',
+    short: 'Der Kern des Systems: eine Website, die Besucher Schritt für Schritt zur Anfrage führt.',
   },
   {
     slug: 'webdesign-handwerker',

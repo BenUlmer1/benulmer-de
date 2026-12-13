@@ -58,9 +58,9 @@ export const gewerke: Gewerk[] = [
     blocks: [
       { t: 'Wärmepumpen-Seite mit Substanz', d: 'Für welche Häuser lohnt sich eine Wärmepumpe, wie läuft ein Projekt ab, was passiert bei der Förderung? Klare Antworten auf genau die Fragen, die Hausbesitzer bei Google und ChatGPT stellen.' },
       { t: 'Badplanung, die Lust macht', d: 'Vorher-nachher-Bilder, Stilwelten und ein klarer Ablauf vom Beratungstermin bis zur Übergabe. So spricht die Seite Kunden an, die Qualität suchen und nicht den billigsten Anbieter.' },
-      { t: 'Vorqualifizierte Anfragen', d: 'Baujahr, Wohnfläche, aktuelle Heizung, gewünschter Zeitraum, Fotos: Das Formular fragt ab, was Sie für eine erste Einschätzung brauchen. Unpassende Anfragen filtern sich selbst heraus.' },
+      { t: 'Vorqualifizierte Anfragen', d: 'Baujahr, Wohnfläche, aktuelle Heizung, gewünschter Zeitraum, Fotos: Das Formular fragt ab, was Sie für eine erste Einschätzung brauchen. So erkennen Sie unpassende Anfragen schon vor dem Rückruf.' },
       { t: 'Notdienst klar getrennt', d: 'Wer einen Rohrbruch hat, will sofort eine Nummer. Wer eine Wärmepumpe plant, will Beratung. Beide Wege sind sauber getrennt, damit Ihr Team nicht im Chaos versinkt.' },
-      { t: 'Recruiting für Anlagenmechaniker', d: 'Team, Fahrzeuge, Werkzeug, Weiterbildung, Arbeitszeiten: echte Einblicke statt Floskeln und eine Bewerbung ohne Anschreiben per Handy.' },
+      { t: 'Recruiting für Anlagenmechaniker', d: 'Team, Fahrzeuge, Werkzeug, Weiterbildung, Arbeitszeiten: echte Einblicke in den Arbeitsalltag und eine Bewerbung ohne Anschreiben per Handy.' },
       { t: 'Vertrauen bei großen Investitionen', d: 'Herstellerzertifizierungen, Meisterbetrieb, Bewertungen und Referenzprojekte stehen genau dort, wo Kunden vor einer fünfstelligen Entscheidung zögern.' },
     ],
     questions: [

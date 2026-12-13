@@ -30,7 +30,7 @@ ${services.map((s) => `- [${s.title}](${U}${(s as any).href ?? `/leistungen/${s.
 ${gewerke.map((g) => `- [Webdesign für ${g.name}](${U}/webdesign-handwerker/${g.slug}/): ${g.description}`).join('\n')}
 
 ## Wichtige Seiten
-- [Methode](${U}/methode/): Die 5-Schritte-Methode im Detail
+- [Methode](${U}/methode/): Ablauf in drei Phasen (Vertriebs-Check, Umsetzung, Betreuung), Umsetzung in fünf Schritten
 - [Referenzen](${U}/referenzen/): Projekte und Ergebnisse
 - [Über uns](${U}/ueber-uns/): Unternehmen, Gründer Ben Ulmer, Haltung, Kurzprofil
 - [FAQ](${U}/faq/): Häufige Fragen zu Ablauf, Kosten, Technik, SEO und GEO

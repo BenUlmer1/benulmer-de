@@ -23,8 +23,7 @@ const faqsAll = [
   { q: 'Wie lange dauert ein Website-Projekt?', a: 'In der Regel nur wenige Wochen vom Kick-off bis zum Livegang. Schnelle Umsetzung ist fester Teil unseres Ansatzes: Strategie, Texte, Design und Technik kommen aus einer Hand, deshalb entfallen lange Abstimmungsschleifen. Den konkreten Zeitplan erhalten Sie mit dem Angebot.' },
   { q: 'Wird die Website auch bei Google und in KI-Suchen wie ChatGPT gefunden?', a: 'Jede Website wird von uns technisch für Suchmaschinen (SEO) und für KI-Suchsysteme wie ChatGPT, Perplexity und Google AI Overviews (GEO) aufgebaut: strukturierte Daten nach Schema.org, schnelle Ladezeiten, klare Antworten auf echte Kundenfragen, eine llms.txt-Datei und saubere lokale Signale. Das schafft die Voraussetzungen, gefunden und genannt zu werden. Platzierungen selbst kann niemand seriös zusagen.' },
 ];
-const faqSystem = { q: 'Was genau ist das Anfrage-System?', a: 'Das Anfrage-System verbindet vier Bausteine, die sonst einzeln eingekauft werden: eine verkaufspsychologische Website, Sichtbarkeit bei Google und in KI-Suchen (SEO und GEO), eine Anfragestrecke, deren Anfragen vorsortiert und vollständig direkt in Ihr E-Mail-Postfach kommen, und ein Cockpit, das jede Anfrage mit Quelle und Status zeigt. Ihr Kunde erhält dabei sofort eine Bestätigung. Alles kommt aus einer Hand und wird nach dem Start laufend betreut.' };
-const faqs = [faqSystem, faqsAll[1], faqsAll[2], faqsAll[4], faqsAll[6]];
+const faqs = [faqsAll[1], faqsAll[2], faqsAll[4], faqsAll[6]];
 const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', dachdecker: 'Dach', maler: 'Maler', schreiner: 'Schreiner', bau: 'Bau', fliesenleger: 'Fliesen', zimmerei: 'Zimmerei', 'garten-und-landschaftsbau': 'GaLaBau', metallbau: 'Metallbau' };
 ---
 <Base
@@ -99,35 +98,9 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
       <div class="head" data-reveal>
         <p class="eyebrow">Das Anfrage-System</p>
         <h2>Nicht nur eine Website. Ein <em class="s">System</em>, das verkauft.</h2>
-        <p class="lead">Vier Bausteine, perfekt aufeinander abgestimmt. Komplett aus einer Hand. <a href="/leistungen/anfrage-system/" class="textlink">Mehr dazu →</a></p>
+        <p class="lead">Vier Bausteine aus einer Hand. <a href="/leistungen/anfrage-system/" class="textlink">Mehr dazu →</a></p>
       </div>
       <div data-reveal><PathGraphic /></div>
-      <div class="path">
-        <div class="head" data-reveal>
-          <p class="eyebrow">Der Unterschied</p>
-          <h3 class="h-lg">Mehr als eine Website.</h3>
-        </div>
-        <div class="vs" data-reveal>
-          <div class="vs__col">
-            <p class="vs__h">Website vom Webdesigner</p>
-            <ul class="crosses">
-              <li>Endet beim Kontaktformular</li>
-              <li>Anfragen landen irgendwo</li>
-              <li>Kein Überblick, was wirkt</li>
-              <li>Nach dem Launch ist Schluss</li>
-            </ul>
-          </div>
-          <div class="vs__col vs__col--me">
-            <p class="vs__h">Anfrage-System von Ben Ulmer</p>
-            <ul class="checks">
-              <li>Geht bis in Ihr Postfach</li>
-              <li>Jede Anfrage vorsortiert und vollständig</li>
-              <li>Cockpit mit Quelle und Status</li>
-              <li>Laufende Betreuung und Optimierung</li>
-            </ul>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -145,7 +118,7 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
         {services.map((s) => (
           <a class={`card svc${(s as any).tag ? ' svc--main' : ''}`} href={(s as any).href ?? `/leistungen/${s.slug}/`} data-reveal>
             <div class="svc__top"><ServiceIcon name={s.slug} />{(s as any).tag && <span class="svc__tag">{(s as any).tag}</span>}<h3>{s.title}</h3></div>
-            <p>{s.short}</p>
+            {(s as any).tag ? <p class="svc__parts">Website · SEO &amp; GEO · Anfragen ins Postfach · Cockpit</p> : <p>{s.short}</p>}
             <span class="more">Mehr erfahren <span aria-hidden="true">→</span></span>
           </a>
         ))}
@@ -159,7 +132,7 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
       <div class="head head--split" data-reveal>
         <div class="stack">
           <p class="eyebrow">Schwerpunkt Handwerk</p>
-          <h2>Für Betriebe, die <em class="s">bessere</em> Aufträge wollen. Nicht nur mehr.</h2>
+          <h2>Für Betriebe, die <em class="s">passende</em> Aufträge wollen.</h2>
         </div>
         <p class="lead">Weniger Preisvergleicher und Kleinstaufträge, mehr passende Kunden aus Ihrer Region. Mit den Kaufgründen Ihres Gewerks.</p>
       </div>
@@ -215,7 +188,7 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
         <p class="lead">Anfragen kommen sofort per E-Mail zu Ihnen. Im Cockpit sehen Sie dazu, woher sie kommen und was daraus wird.</p>
         <ul class="checks">
           <li>Sofort per E-Mail, mit allen Infos und Fotos</li>
-          <li>Automatische Bestätigung an Ihren Kunden</li>
+          <li>Auf Wunsch: automatische Bestätigung an Ihren Kunden</li>
           <li>Quelle und Status jeder Anfrage, datenschutzfreundlich</li>
         </ul>
       </div>
@@ -253,7 +226,7 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
           <p class="eyebrow">Ratgeber</p>
           <h2>Wissen, das Ihnen <em class="s">vor</em> dem Gespräch hilft.</h2>
         </div>
-        <p class="lead">Ehrliche Antworten auf die häufigsten Fragen von Unternehmern.</p>
+        <p class="lead">Antworten auf die häufigsten Fragen von Unternehmern.</p>
       </div>
       <div class="grid grid--2 rg">
         {articles.slice(0, 4).map((a) => (
@@ -271,8 +244,8 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
   <section class="section">
     <div class="wrap faq-grid">
       <div class="stack">
-        <p class="eyebrow">Häufige Fragen</p>
-        <h2>Kurz &amp; ehrlich beantwortet.</h2>
+        <p class="eyebrow">FAQ</p>
+        <h2>Häufige Fragen</h2>
         <p class="muted">Weitere Antworten finden Sie im <a href="/faq/">FAQ</a>.</p>
       </div>
       <Faq faqs={faqs} />
@@ -343,6 +316,7 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
   .svc__top { flex-direction: column; gap: 1.1rem; }
   .svc--main { border-top: 3px solid var(--accent); background: linear-gradient(180deg, var(--accent-soft), var(--white) 70%); }
   @media (min-width: 720px) { .svc--main { grid-column: 1 / -1; } .svc--main p { max-width: 60ch; font-size: var(--step-1); } .svc--main h3 { font-size: var(--step-3); } }
+  .svc__parts { font-weight: 560; color: var(--ink-2); letter-spacing: -.01em; }
   .svc__tag { align-self: start; font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); background: var(--white); border: 1px solid rgba(59,91,219,.35); padding: .3rem .7rem; border-radius: 99px; }
   .svc__top :global(svg) { box-sizing: content-box; padding: 10px; border-radius: 12px; background: var(--paper); border: 1px solid var(--line); }
   .trades2 { display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
