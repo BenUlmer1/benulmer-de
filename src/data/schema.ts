@@ -44,6 +44,7 @@ export function baseGraph() {
         'Webdesign', 'Conversion-Optimierung', 'Verkaufspsychologie', 'Copywriting',
         'Suchmaschinenoptimierung (SEO)', 'Generative Engine Optimization (GEO)', 'Local SEO',
         'Kundenportale', 'Meta Ads', 'Recruiting-Websites', 'Websites für Handwerksbetriebe',
+        'Anfrage-Systeme', 'Vertriebsautomatisierung', 'Lead-Management', 'Marketing-Automatisierung',
       ],
       slogan: site.tagline,
       knowsLanguage: 'de',
@@ -64,7 +65,7 @@ export function baseGraph() {
       jobTitle: site.jobTitle,
       url: `${U}/ueber-uns/`,
       worksFor: { '@id': ids.business },
-      knowsAbout: ['Verkaufspsychologie', 'Webdesign', 'Conversion-Optimierung', 'SEO', 'GEO', 'Meta Ads'],
+      knowsAbout: ['Verkaufspsychologie', 'Webdesign', 'Conversion-Optimierung', 'SEO', 'GEO', 'Meta Ads', 'Vertriebsautomatisierung', 'Anfrage-Systeme'],
       ...sameAs,
     },
     {

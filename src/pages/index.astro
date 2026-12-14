@@ -25,10 +25,23 @@ const faqsAll = [
 ];
 const faqs = [faqsAll[1], faqsAll[2], faqsAll[4], faqsAll[6]];
 const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', dachdecker: 'Dach', maler: 'Maler', schreiner: 'Schreiner', bau: 'Bau', fliesenleger: 'Fliesen', zimmerei: 'Zimmerei', 'garten-und-landschaftsbau': 'GaLaBau', metallbau: 'Metallbau' };
+const compare = [
+  { t: 'Start', them: 'Meist mit einem Design-Entwurf', us: 'Vertriebs-Check und Analyse Ihrer Kunden' },
+  { t: 'Texte', them: 'Oft Ihre Aufgabe', us: 'Schreiben wir nach Verkaufspsychologie' },
+  { t: 'Google & KI-Suche', them: 'Oft ein Zusatzpaket', us: 'SEO und GEO von Anfang an eingebaut' },
+  { t: 'Anfragen', them: 'Meist ein Kontaktformular mit Freitext', us: 'Anfragestrecke, sofort mit allen Angaben im Postfach' },
+  { t: 'Nach dem Livegang', them: 'Projekt ist meist abgeschlossen', us: 'Cockpit mit Quelle und Status, Verbesserung nach echten Zahlen' },
+  { t: 'Preis', them: 'Stundensatz oder Paket', us: 'Festpreis nach dem Vertriebs-Check' },
+  { t: 'Ansprechpartner', them: 'Oft wechselnd je nach Phase', us: 'Ben Ulmer persönlich, vom Check bis zur Betreuung' },
+];
+const refs = [
+  { id: 'sander', name: 'Sander Bauservice', branche: 'Bauhandwerk · Sanierung & Ausbau', img: '/referenzen/sander-desktop.jpg' },
+  { id: 'sima', name: 'SIMA Solutions', branche: 'Industrie · Spindeltechnik', img: '/referenzen/sima-desktop.jpg' },
+];
 ---
 <Base
-  title="Ben Ulmer Webdesign & Consulting – Websites mit System für Handwerk & Mittelstand"
-  description="Verkaufspsychologische Websites mit System für Betriebe mit 10–100 Mitarbeitern: Website, SEO & GEO, Anfragen direkt ins E-Mail-Postfach und ein Cockpit, das alles zeigt. Aus einer Hand. Region Stuttgart & deutschlandweit."
+  title="Websites mit System für den Mittelstand | Ben Ulmer Webdesign"
+  description="Verkaufspsychologische Websites mit SEO & GEO, Anfragen direkt ins Postfach und Cockpit. Für Betriebe mit 10–100 Mitarbeitern. Festpreis, Region Stuttgart."
   schema={[faqSchema(faqs)]}
 >
   <!-- HERO -->
@@ -42,6 +55,7 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
           <a href="/kontakt/" class="btn btn--accent">Kostenloser Vertriebs-Check <span class="arrow" aria-hidden="true">→</span></a>
           <a href="/leistungen/anfrage-system/" class="btn btn--ghost">So funktioniert das System</a>
         </div>
+        <p class="hero__note">Kostenlos und unverbindlich · 30 Minuten · Sie sehen danach, wo Ihnen heute Anfragen verloren gehen.</p>
       </div>
       <div class="hero__visual">
         <SiteMock trade="Ihr Handwerksbetrieb" items={['Wärmepumpe', 'Badsanierung', 'Heizungstausch', 'Kundendienst']} />
@@ -195,8 +209,35 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
     </div>
   </section>
 
-  <!-- METHODE -->
+  <!-- VERGLEICH -->
   <section class="section white">
+    <div class="wrap">
+      <div class="head head--split" data-reveal>
+        <div class="stack">
+          <p class="eyebrow">Der Unterschied</p>
+          <h2>Mehr als eine <em class="s">schöne</em> Website.</h2>
+        </div>
+        <p class="lead">Viele Website-Projekte enden mit dem Livegang. Bei uns fängt dann die Arbeit am Vertrieb erst richtig an.</p>
+      </div>
+      <div class="cmp" data-reveal role="table" aria-label="Vergleich: übliches Website-Projekt und Anfrage-System">
+        <div class="cmp__row cmp__head" role="row">
+          <span role="columnheader"></span>
+          <span role="columnheader">Übliches Website-Projekt</span>
+          <span role="columnheader" class="cmp__us">Anfrage-System von Ben Ulmer</span>
+        </div>
+        {compare.map((r) => (
+          <div class="cmp__row" role="row">
+            <strong role="rowheader">{r.t}</strong>
+            <span role="cell" class="cmp__them">{r.them}</span>
+            <span role="cell" class="cmp__us">{r.us}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- METHODE -->
+  <section class="section">
     <div class="wrap">
       <div class="head head--split" data-reveal>
         <div class="stack">
@@ -218,8 +259,31 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
     </div>
   </section>
 
-  <!-- RATGEBER -->
+  <!-- REFERENZEN -->
   <section class="section white">
+    <div class="wrap">
+      <div class="head head--split" data-reveal>
+        <div class="stack">
+          <p class="eyebrow">Referenzen</p>
+          <h2>Echte Betriebe, echte <em class="s">Websites</em>.</h2>
+        </div>
+        <p class="lead">Zwei Projekte aus Bauhandwerk und Industrie. Was wir jeweils umgesetzt haben, steht auf der Referenzseite.</p>
+      </div>
+      <div class="grid grid--2">
+        {refs.map((r) => (
+          <a class="card refc" href={`/referenzen/#${r.id}`} data-reveal>
+            <div class="refc__img"><img src={r.img} alt={`Website von ${r.name}`} loading="lazy" width="1440" height="900" /></div>
+            <span class="refc__b">{r.branche}</span>
+            <h3>{r.name}</h3>
+            <span class="more">Projekt ansehen <span aria-hidden="true">→</span></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- RATGEBER -->
+  <section class="section">
     <div class="wrap">
       <div class="head head--split" data-reveal>
         <div class="stack">
@@ -241,12 +305,19 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
   </section>
 
   <!-- FAQ -->
-  <section class="section">
+  <section class="section white">
     <div class="wrap faq-grid">
       <div class="stack">
         <p class="eyebrow">FAQ</p>
         <h2>Häufige Fragen</h2>
         <p class="muted">Weitere Antworten finden Sie im <a href="/faq/">FAQ</a>.</p>
+        <dl class="facts">
+          <div><dt>Anbieter</dt><dd>Ben Ulmer Webdesign &amp; Consulting, Region Stuttgart</dd></div>
+          <div><dt>Für</dt><dd>Betriebe mit 10 bis 100 Mitarbeitern, Handwerk und Mittelstand</dd></div>
+          <div><dt>Leistung</dt><dd>Anfrage-System: Website, SEO &amp; GEO, Anfragen ins Postfach, Cockpit</dd></div>
+          <div><dt>Preis</dt><dd>Festpreis nach dem kostenlosen Vertriebs-Check</dd></div>
+          <div><dt>Umsetzung</dt><dd>In wenigen Wochen, danach auf Wunsch laufende Betreuung</dd></div>
+        </dl>
       </div>
       <Faq faqs={faqs} />
     </div>
@@ -371,4 +442,28 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
   .rgl__row:hover .rgl__m span { transform: translateX(4px); }
   .rgl__row h3 { transition: color .2s, transform .3s ease; }
   .rgl__row:hover h3 { transform: translateX(6px); }
+  .hero__note { font-size: var(--step--1); color: var(--muted); margin-top: -0.25rem; }
+  .cmp { border-top: 1px solid var(--ink); }
+  .cmp__row { display: grid; grid-template-columns: 1fr; gap: .35rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+  @media (min-width: 820px) { .cmp__row { grid-template-columns: 1fr 1.3fr 1.6fr; gap: 2rem; align-items: baseline; } }
+  .cmp__head { font-size: var(--step--1); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 560; }
+  .cmp__head span:first-child { display: none; }
+  @media (min-width: 820px) { .cmp__head span:first-child { display: block; } }
+  @media (max-width: 819px) { .cmp__head { display: none; } .cmp__them::before { content: 'Üblich: '; color: var(--muted); } }
+  .cmp__row strong { font-weight: 620; letter-spacing: -.01em; }
+  .cmp__them { color: var(--muted); }
+  .cmp__us { color: var(--ink); font-weight: 560; padding-left: 1.6rem; position: relative; }
+  .cmp__head .cmp__us { color: var(--accent); padding-left: 0; }
+  .cmp__row:not(.cmp__head) .cmp__us::before { content: ''; position: absolute; left: 0; top: .3em; width: 1.05rem; height: 1.05rem; border-radius: 50%; background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/68% no-repeat; }
+  .refc { padding: 0; gap: .5rem; }
+  .refc__img { aspect-ratio: 16 / 9; overflow: hidden; border-bottom: 1px solid var(--line); }
+  .refc__img img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .6s ease; }
+  .refc:hover .refc__img img { transform: scale(1.02); }
+  .refc__b, .refc h3, .refc .more { margin-inline: clamp(1.25rem, 1rem + 1vw, 1.75rem); }
+  .refc__b { margin-top: .75rem; font-size: var(--step--1); color: var(--muted); }
+  .refc .more { margin-bottom: 1.5rem; }
+  .facts { margin-top: 2rem; display: grid; gap: .8rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
+  .facts div { display: grid; gap: .1rem; }
+  .facts dt { font-size: var(--step--1); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 560; }
+  .facts dd { margin: 0; font-weight: 520; }
 </style>

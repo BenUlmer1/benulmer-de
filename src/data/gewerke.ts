@@ -36,7 +36,7 @@ export const gewerke: Gewerk[] = [
     icon: 'shk',
     seoTitle: 'Website für SHK-Betriebe – Webdesign für Sanitär, Heizung & Klima',
     description:
-      'Webdesign für SHK-Betriebe: Websites für Wärmepumpe, Badsanierung und Heizungstausch, die passende Anfragen vorqualifizieren und Fachkräfte ansprechen. Stuttgart & deutschlandweit.',
+      'Webdesign für SHK-Betriebe: Websites für Wärmepumpe, Badsanierung und Heizungstausch, die passende Anfragen vorqualifizieren und Fachkräfte ansprechen.',
     h1: 'Websites für <em>SHK-Betriebe</em>, die verkaufen.',
     lead: 'Für Sanitär-, Heizungs- und Klimabetriebe, die mehr passende Projekte wie Wärmepumpe oder Komplettbad wollen und dringend Anlagenmechaniker suchen.',
     tldr:
@@ -324,7 +324,7 @@ export const gewerke: Gewerk[] = [
     icon: 'fliesen',
     seoTitle: 'Website für Fliesenleger – Webdesign für Fliesen, Naturstein & Bad',
     description:
-      'Webdesign für Fliesenleger: Websites für Badsanierung, Großformat, Naturstein und Terrassen, die mit Bildern überzeugen und vorqualifizierte Anfragen bringen. Stuttgart & deutschlandweit.',
+      'Webdesign für Fliesenleger: Websites für Badsanierung, Großformat, Naturstein und Terrassen, die mit Bildern überzeugen und vorqualifizierte Anfragen bringen.',
     h1: 'Websites für <em>Fliesenleger</em>, die verkaufen.',
     lead: 'Für Fliesen- und Natursteinbetriebe, deren Qualität sich erst im Detail zeigt und die mehr Badprojekte gewinnen wollen.',
     tldr:
@@ -372,7 +372,7 @@ export const gewerke: Gewerk[] = [
     icon: 'zimmerei',
     seoTitle: 'Website für Zimmereien – Webdesign für Holzbau, Dachstuhl & Aufstockung',
     description:
-      'Webdesign für Zimmereien und Holzbaubetriebe: Websites für Holzhaus, Aufstockung, Carport und Dachstuhl, die Bauherren überzeugen und Zimmerer gewinnen. Stuttgart & deutschlandweit.',
+      'Webdesign für Zimmereien und Holzbaubetriebe: Websites für Holzhaus, Aufstockung, Carport und Dachstuhl, die Bauherren überzeugen und Zimmerer gewinnen.',
     h1: 'Websites für <em>Zimmereien</em>, die verkaufen.',
     lead: 'Für Zimmerei- und Holzbaubetriebe, die mehr anspruchsvolle Projekte wie Aufstockung, Anbau oder Holzhaus gewinnen und Zimmerer begeistern wollen.',
     tldr:
@@ -420,7 +420,7 @@ export const gewerke: Gewerk[] = [
     icon: 'galabau',
     seoTitle: 'Website für Garten- und Landschaftsbau – Webdesign für GaLaBau-Betriebe',
     description:
-      'Webdesign für Garten- und Landschaftsbau: Websites für Gartengestaltung, Pflasterarbeiten, Teichbau und Pflege, die mit Bildern verkaufen und passende Anfragen bringen. Stuttgart & deutschlandweit.',
+      'Webdesign für Garten- und Landschaftsbau: Websites für Gartengestaltung, Pflasterarbeiten, Teichbau und Pflege, die mit Bildern verkaufen und passende Anfragen bringen.',
     h1: 'Websites für den <em>GaLaBau</em>, die verkaufen.',
     lead: 'Für GaLaBau-Betriebe, die mehr Gestaltungsprojekte wollen und Mitarbeiter für die Saison suchen.',
     tldr:
@@ -468,7 +468,7 @@ export const gewerke: Gewerk[] = [
     icon: 'metall',
     seoTitle: 'Website für Metallbauer – Webdesign für Metallbau & Schlosserei',
     description:
-      'Webdesign für Metallbauer und Schlossereien: Websites für Treppen, Geländer, Balkone, Tore und Stahlbau, die Privat- und Gewerbekunden überzeugen. Stuttgart & deutschlandweit.',
+      'Webdesign für Metallbauer und Schlossereien: Websites für Treppen, Geländer, Balkone, Tore und Stahlbau, die Privat- und Gewerbekunden überzeugen.',
     h1: 'Websites für <em>Metallbauer</em>, die verkaufen.',
     lead: 'Für Metallbau- und Schlossereibetriebe, die mehr Projekte wie Treppen, Balkone und Tore gewinnen und Privat- und Gewerbekunden getrennt ansprechen wollen.',
     tldr:

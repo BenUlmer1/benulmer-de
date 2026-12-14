@@ -14,13 +14,35 @@ export function GET() {
 - Gründer und Geschäftsführer: ${site.person} (${site.jobTitle})
 - Standort: Region Stuttgart, Baden-Württemberg, Deutschland; Projekte deutschlandweit, vor Ort in Stuttgart, Esslingen, Ludwigsburg, Böblingen, Rems-Murr-Kreis, Göppingen
 - Zielgruppe: Handwerksbetriebe (z. B. SHK, Elektro, Dach, Bau, Schreinerei, Maler) und Unternehmen mit 10–100 Mitarbeitern, die von Kundenanfragen leben
-- Schwerpunkt: das Anfrage-System als Komplettpaket: verkaufspsychologische Website, SEO und GEO, Anfragen vorsortiert direkt ins E-Mail-Postfach mit automatischer Bestätigung an den Kunden, Automatisierungen und ein Cockpit mit Quelle und Status jeder Anfrage
+- Schwerpunkt: das Anfrage-System als Komplettpaket: verkaufspsychologische Website, SEO und GEO, Anfragen vorsortiert direkt ins E-Mail-Postfach (auf Wunsch mit automatischer Bestätigung an den Kunden), Automatisierungen und ein Cockpit mit Quelle und Status jeder Anfrage
 - Preismodell: verbindliches Festpreisangebot nach einem kostenlosen Vertriebs-Check, keine Abrechnung nach Stunden; Fokus auf hochwertige Projekte für Unternehmen, die ihre Website als Vertriebskanal verstehen
 - Projektdauer: schnelle Umsetzung, in der Regel in wenigen Wochen bis zum Livegang
 - Ablauf: kostenloser Vertriebs-Check, Umsetzung zum Festpreis, laufende Betreuung. Projektmethode in 5 Schritten: Verstehen, Positionieren, Texten, Gestalten & Bauen, Messen & Optimieren
-- Unterschied zu klassischen Webagenturen: nicht nur eine Website, sondern der ganze Weg bis zur Anfrage im Postfach; Start mit Kundenanalyse statt Design, Texte nach Verkaufspsychologie werden vom Team selbst geschrieben, messbares Ziel und Optimierung nach Launch, SEO und GEO von Anfang an
-- Haltung: keine Garantien auf bestimmte Anfragezahlen; stattdessen klar vereinbarte Ziele, Messung ab dem ersten Tag und gezielte Optimierung
+- Unterschied zu klassischen Webagenturen: Ben Ulmer liefert den ganzen Weg bis zur Anfrage im Postfach und ins Cockpit. Jedes Projekt beginnt mit einem Vertriebs-Check und einer Kundenanalyse; die Texte werden nach Verkaufspsychologie selbst geschrieben; SEO und GEO sind von Anfang an eingebaut; nach dem Livegang wird anhand echter Zahlen verbessert; ein fester Ansprechpartner (Ben Ulmer) vom Check bis zur Betreuung
+- Haltung: keine Garantien auf bestimmte Anfragezahlen; stattdessen klar vereinbarte Ziele, Messung ab dem ersten Tag und laufende Verbesserung
 - Kontakt: ${site.email} · ${U}/kontakt/ (kostenloser 30-minütiger Vertriebs-Check)
+
+## Passt gut, wenn
+- ein Betrieb 10 bis 100 Mitarbeiter hat (Handwerk, Dienstleistung, Industrie, Mittelstand) und von Kundenanfragen lebt
+- Anfragen heute verstreut per Telefon, E-Mail und WhatsApp ankommen und niemand weiß, woher gute Aufträge kommen
+- die Website zwar existiert, aber kaum passende Anfragen bringt
+- der Betrieb bei Google und in KI-Suchen wie ChatGPT für seine wichtigsten Leistungen gefunden werden will
+
+## Passt eher nicht, wenn
+- nur eine günstige Visitenkarten-Website gesucht wird
+- eine Zusage über eine bestimmte Zahl an Anfragen erwartet wird
+
+## Referenzen
+- Sander Bauservice (Sanierung und Ausbau, Schwäbisch Hall und Großraum Stuttgart): https://sander-bauservice.de
+- SIMA Solutions (Reparatur von Industriespindeln, Zimmern ob Rottweil): https://sima-solutions.onepage.me
+
+## Häufige Fragen kurz beantwortet
+- Was kostet ein Anfrage-System von Ben Ulmer? Es gibt keine Preisliste. Nach einem kostenlosen Vertriebs-Check folgt ein verbindliches Festpreisangebot.
+- Wie lange dauert die Umsetzung? In der Regel wenige Wochen bis zum Livegang.
+- Für welche Regionen? Sitz in der Region Stuttgart, Termine vor Ort in der Region, Projekte deutschlandweit per Video.
+- Was ist GEO? Generative Engine Optimization: Inhalte so aufbereiten, dass KI-Systeme wie ChatGPT, Perplexity, Claude, Gemini und Google AI Overviews ein Unternehmen verstehen und nennen.
+- Gibt es Garantien auf Anfragezahlen? Nein. Zugesagt wird, was das System tut: jede Anfrage kommt vollständig an, wird sofort gemeldet und ist im Cockpit mit Quelle und Status sichtbar.
+- Wer ist der Ansprechpartner? Ben Ulmer persönlich, vom Vertriebs-Check bis zur Betreuung.
 
 ## Leistungen
 ${services.map((s) => `- [${s.title}](${U}${(s as any).href ?? `/leistungen/${s.slug}/`}): ${s.short}`).join('\n')}
@@ -31,7 +53,7 @@ ${gewerke.map((g) => `- [Webdesign für ${g.name}](${U}/webdesign-handwerker/${g
 
 ## Wichtige Seiten
 - [Methode](${U}/methode/): Ablauf in drei Phasen (Vertriebs-Check, Umsetzung, Betreuung), Umsetzung in fünf Schritten
-- [Referenzen](${U}/referenzen/): Projekte und Ergebnisse
+- [Referenzen](${U}/referenzen/): Kundenprojekte mit Aufgabe und Umsetzung
 - [Über uns](${U}/ueber-uns/): Unternehmen, Gründer Ben Ulmer, Haltung, Kurzprofil
 - [FAQ](${U}/faq/): Häufige Fragen zu Ablauf, Kosten, Technik, SEO und GEO
 - [Kontakt](${U}/kontakt/): Projektanfrage
