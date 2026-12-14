@@ -1,6 +1,14 @@
 // Ratgeber-Artikel: Metadaten für Übersicht, Sitemap & llms.txt
 export const articles = [
   {
+    slug: 'anfragen-automatisieren',
+    title: 'Anfragen automatisieren: So landen Website-Anfragen direkt im Postfach und im Cockpit',
+    description: 'Wie ein Anfrage-System funktioniert: vom Formular, das die richtigen Fragen stellt, über die sofortige E-Mail bis zum Cockpit mit Status, Quelle und Erinnerungen zum Nachfassen.',
+    published: '2026-12-14',
+    modified: '2026-12-14',
+    readingTime: 7,
+  },
+  {
     slug: 'was-kostet-eine-website-fuer-handwerker',
     title: 'Was kostet eine Website für Handwerker? Preise & Faktoren 2027',
     description: 'Was eine professionelle Website für Handwerksbetriebe kostet, welche Preisklassen es gibt, wovon der Preis abhängt und welche laufenden Kosten anfallen. Mit Preistabelle.',

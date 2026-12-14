@@ -165,7 +165,7 @@ a.card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-co
   border: 1px solid var(--line); border-left: 4px solid var(--accent); background: var(--white);
   border-radius: var(--radius-sm); padding: 1.25rem 1.5rem; display: grid; gap: 0.5rem;
 }
-.tldr strong:first-child { font-size: var(--step--1); letter-spacing: 0.08em; text-transform: uppercase; }
+.tldr > strong:first-child { font-size: var(--step--1); letter-spacing: 0.08em; text-transform: uppercase; }
 
 /* ───────── Tabellen ───────── */
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }

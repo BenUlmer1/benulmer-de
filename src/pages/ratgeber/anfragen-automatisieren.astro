@@ -1,0 +1,61 @@
+---
+import Article from '../../layouts/Article.astro';
+const tldr = `<ul>
+<li>Ein <strong>Anfrage-System</strong> verbindet Website, Anfrageformular, E-Mail und ein Cockpit, sodass jede Anfrage vollständig, sofort und an einer Stelle ankommt.</li>
+<li>Das Formular fragt ab, was Sie für eine erste Einschätzung brauchen: Leistung, Ort, Zeitraum und auf Wunsch Fotos. Das spart Rückrufe.</li>
+<li>Jede Anfrage geht <strong>direkt per E-Mail</strong> an Sie und landet gleichzeitig im <strong>Cockpit</strong>, mit Status, Herkunft und Einstiegsseite.</li>
+<li>Erinnerungen zum Nachfassen sorgen dafür, dass offene Angebote nicht liegen bleiben.</li>
+</ul>`;
+const faqs = [
+  { q: 'Brauche ich dafür eine neue Software oder ein CRM?', a: 'Nein. Das Cockpit ist im Browser erreichbar und zeigt Anfragen, Status und Herkunft auf einen Blick. Wer schon ein CRM nutzt, kann Anfragen auf Wunsch zusätzlich dorthin übergeben lassen, sofern das System eine Schnittstelle hat.' },
+  { q: 'Bekommt der Kunde eine Bestätigung?', a: 'Auf Wunsch ja. Der Kunde erhält nach dem Absenden eine E-Mail mit einer Zusammenfassung seiner Anfrage und den nächsten Schritten. So weiß er, dass alles angekommen ist, und ruft nicht noch einmal an.' },
+  { q: 'Ist das datenschutzkonform?', a: 'Ein Anfrage-System verarbeitet personenbezogene Daten. Deshalb gehören eine passende Datenschutzerklärung, eine verschlüsselte Übertragung und klare Regeln zur Speicherdauer dazu. Wir richten das mit Ihnen ein. Die rechtliche Prüfung im Einzelfall ersetzt das nicht.' },
+  { q: 'Wie viele Anfragen bringt so ein System?', a: 'Eine bestimmte Zahl an Anfragen kann seriös niemand zusagen, denn sie hängt auch von Markt, Region und Angebot ab. Was wir zusagen: Jede Anfrage kommt vollständig an, wird sofort gemeldet und bleibt sichtbar, bis sie erledigt ist.' },
+];
+---
+<Article slug="anfragen-automatisieren" tldr={tldr} faqs={faqs}>
+  <p>In vielen Betrieben läuft es so: Das Kontaktformular schickt eine kurze E-Mail an ein Sammelpostfach. Darin stehen ein Name, eine Telefonnummer und ein Satz wie „Bitte um Rückruf wegen Angebot“. Wer zuständig ist, wie dringend es ist und worum es eigentlich geht, klärt erst ein Telefonat, wenn die Mail nicht zwischen Rechnungen und Newslettern untergeht. Ein Anfrage-System ordnet diesen Weg vom ersten Klick bis zum Angebot.</p>
+
+  <h2>Was ein Anfrage-System ist</h2>
+  <p>Ein Anfrage-System besteht aus vier Teilen, die aufeinander abgestimmt sind:</p>
+  <ul>
+    <li><strong>Gefunden:</strong> eine Website, die bei Google und in KI-Suchen wie ChatGPT für Ihre Leistungen auftaucht.</li>
+    <li><strong>Überzeugt:</strong> Inhalte, die Fragen und Zweifel Ihrer Kunden beantworten, bevor sie anfragen.</li>
+    <li><strong>Angefragt:</strong> eine Anfragestrecke, die alle wichtigen Angaben abfragt und sofort an Sie meldet.</li>
+    <li><strong>Im Blick:</strong> ein Cockpit, in dem jede Anfrage mit Status und Herkunft steht.</li>
+  </ul>
+  <p>Dieser Artikel geht auf die letzten beiden Teile ein. Wie Sie gefunden werden, steht im Artikel zu <a href="/ratgeber/geo-sichtbar-in-chatgpt-und-ki-suche/">GEO und KI-Suche</a>, wie Inhalte überzeugen, im Artikel zur <a href="/ratgeber/verkaufspsychologie-webdesign/">Verkaufspsychologie im Webdesign</a>.</p>
+
+  <h2>1. Die Anfragestrecke fragt das Richtige ab</h2>
+  <p>Ein leeres Textfeld mit „Ihre Nachricht“ bringt Anfragen, mit denen Sie wenig anfangen können. Eine Anfragestrecke führt den Kunden in wenigen kurzen Schritten durch die Fragen, die Sie ohnehin am Telefon stellen würden:</p>
+  <ul>
+    <li>Um welche Leistung geht es?</li>
+    <li>Wo soll gearbeitet werden, und in welchem Zeitraum?</li>
+    <li>Gibt es Fotos, Maße oder Unterlagen?</li>
+    <li>Wie möchte der Kunde kontaktiert werden?</li>
+  </ul>
+  <p>Jeder Schritt hat nur eine Frage, meist mit Auswahlfeldern. Das geht auf dem Handy schnell, und Sie erhalten Anfragen, die Sie einschätzen können, bevor Sie zurückrufen. Unpassende Anfragen, etwa außerhalb Ihres Einzugsgebiets, erkennen Sie sofort.</p>
+
+  <h2>2. Jede Anfrage kommt sofort ins Postfach</h2>
+  <p>Sobald der Kunde auf „Absenden“ tippt, geht eine E-Mail an Sie oder an die zuständige Person. Sie enthält alle Angaben übersichtlich sortiert, die Telefonnummer zum Antippen und die Seite, über die der Kunde gekommen ist. Wer gerade auf der Baustelle ist, sieht auf dem Handy, worum es geht, und kann entscheiden, ob ein Rückruf heute noch nötig ist.</p>
+  <p>Auf Wunsch bekommt auch der Kunde eine Bestätigung mit einer Zusammenfassung seiner Anfrage und den nächsten Schritten.</p>
+
+  <h2>3. Im Cockpit steht alles an einer Stelle</h2>
+  <p>Parallel zur E-Mail landet jede Anfrage im Cockpit. Dort sehen Sie:</p>
+  <ul>
+    <li><strong>Status:</strong> neu, kontaktiert, Angebot verschickt, Auftrag oder abgesagt.</li>
+    <li><strong>Herkunft:</strong> ob der Kunde über Google, eine KI-Suche, Social Media, Werbung oder eine Empfehlung kam (sofern er der Messung zugestimmt hat).</li>
+    <li><strong>Einstiegsseite:</strong> welche Leistungsseite die Anfrage ausgelöst hat.</li>
+    <li><strong>Besucher und Suchbegriffe:</strong> wie viele Menschen die Website besuchen und wonach sie gesucht haben.</li>
+  </ul>
+  <p>Mit diesen Angaben lässt sich beantworten, welche Seiten und Kanäle Ihnen Aufträge bringen. Das hilft bei der Entscheidung, wo sich weitere Arbeit oder Werbebudget lohnt.</p>
+
+  <h2>4. Automatisch nachfassen</h2>
+  <p>Viele Aufträge gehen verloren, weil nach dem Angebot niemand mehr nachfragt. Im Cockpit lassen sich Erinnerungen einrichten: Liegt ein Angebot eine bestimmte Zeit ohne Antwort, erscheint ein Hinweis, und Sie können mit einem Klick nachfassen. Welche Abstände sinnvoll sind, legen wir mit Ihnen fest, passend zu Ihren Projekten.</p>
+
+  <h2>Für welche Betriebe sich das lohnt</h2>
+  <p>Ein Anfrage-System passt vor allem zu Betrieben mit etwa 10 bis 100 Mitarbeitern, die mehrere Leistungen anbieten und bei denen mehr als eine Person Anfragen bearbeitet. Je mehr Anfragen über verschiedene Wege hereinkommen, desto mehr Zeit spart eine Stelle, an der alles zusammenläuft.</p>
+
+  <h2>So setzen wir es um</h2>
+  <p>Am Anfang steht ein <a href="/kontakt/">kostenloser Vertriebs-Check</a>: Wir sehen uns an, wie Anfragen heute bei Ihnen ankommen und wo sie verloren gehen. Danach erhalten Sie ein Festpreisangebot für die Umsetzung. Website, Anfragestrecke, E-Mail-Benachrichtigung und Cockpit bauen wir in wenigen Wochen auf. Auf Wunsch betreuen wir das System danach laufend. Alle Bausteine finden Sie auf der Seite zum <a href="/leistungen/anfrage-system/">Anfrage-System</a>.</p>
+</Article>
