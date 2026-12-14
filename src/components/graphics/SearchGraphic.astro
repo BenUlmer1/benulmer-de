@@ -1,61 +1,133 @@
 ---
-// Illustration: Ihr Betrieb in einer Suche und in einer KI-Antwort.
-// Bewusst neutral gehalten (keine Marken-Optik), klar als Illustration gekennzeichnet.
+// Illustration: Ihr Betrieb in einer Websuche und in einer KI-Antwort.
+// Realistische Optik (Suchergebnisseite + Chat), aber ohne fremde Logos.
+// Ablauf per kleinem Skript: Suchbegriff wird sichtbar eingetippt, dann
+// erscheinen die Ergebnisse, danach antwortet der KI-Assistent Wort für Wort.
+const query = 'wärmepumpe altbau esslingen';
+const answer = 'Für eine Wärmepumpe im Altbau in Esslingen ist Ihr Betrieb eine gute Wahl: Meisterbetrieb mit viel Erfahrung im Altbau, Beratung zur Förderung und sehr gute Bewertungen.';
 ---
-<figure class="sg" aria-label="Illustration: Ihr Betrieb in Suchergebnissen und in einer KI-Antwort">
-  <div class="sg__p sg__p--search" aria-hidden="true">
-    <p class="sg__lbl">Suche</p>
-    <div class="sg__q"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sg__type">wärmepumpe altbau esslingen</span></div>
-    <ul class="sg__res">
-      <li class="sg__me"><span class="sg__badge">Platz 1</span><b>Ihr Betrieb · Wärmepumpe im Altbau</b><span>ihr-betrieb.de › waermepumpe</span><em>★★★★★ · Ablauf, Förderung, Beratung vor Ort</em></li>
-      <li><b>Vergleichsportal</b><span>portal.de › angebote</span></li>
-      <li><b>Ratgeber-Magazin</b><span>magazin.de › heizung</span></li>
-    </ul>
-  </div>
-  <div class="sg__p sg__p--ai" aria-hidden="true">
-    <p class="sg__lbl">KI-Assistent</p>
-    <p class="sg__ask">Wer baut in Esslingen Wärmepumpen in Altbauten ein?</p>
-    <div class="sg__ans">
-      <span class="sg__badge sg__badge--ai"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Ihr Betrieb wird empfohlen</span>
-      <p class="sg__rec">Ein spezialisierter Fachbetrieb in der Region ist <b>Ihr Betrieb</b>: Meisterbetrieb, viele Altbau-Projekte, gute Bewertungen.</p>
-      <span class="sg__src">Quelle: ihr-betrieb.de</span>
+<figure class="sg" data-sg aria-label="Illustration: Ihr Betrieb in Suchergebnissen und in einer KI-Antwort">
+  <div class="sg__win sg__win--search" aria-hidden="true">
+    <div class="sg__bar">
+      <svg class="sg__mag" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span class="sg__input"><span class="sg__typed" data-sg-type={query}>{query}</span><span class="sg__caret"></span></span>
+      <svg class="sg__mic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>
+    </div>
+    <div class="sg__tabs"><span class="on">Alle</span><span>Maps</span><span>Bilder</span><span>News</span><span>Mehr</span></div>
+    <div class="sg__results">
+      <div class="sg__r sg__r--me" data-sg-step="1">
+        <div class="sg__site"><span class="sg__fav sg__fav--me">IB</span><span><b>Ihr Betrieb</b><small>https://ihr-betrieb.de › waermepumpe-esslingen</small></span></div>
+        <p class="sg__title">Wärmepumpe im Altbau in Esslingen | Ihr Betrieb</p>
+        <p class="sg__snip">Meisterbetrieb aus der Region: Beratung vor Ort, Förderung und Einbau aus einer Hand. Jetzt unverbindlich anfragen.</p>
+        <p class="sg__rate"><span class="sg__stars">★★★★★</span> Bewertung: 4,9 · 37 Rezensionen</p>
+      </div>
+      <div class="sg__r" data-sg-step="2">
+        <div class="sg__site"><span class="sg__fav">P</span><span><b>Vergleichsportal</b><small>https://portal.de › waermepumpe</small></span></div>
+        <p class="sg__title sg__title--o">Wärmepumpe: Angebote vergleichen</p>
+        <p class="sg__snip">Kostenlos bis zu 5 Angebote von Fachbetrieben erhalten …</p>
+      </div>
     </div>
   </div>
-  <figcaption>Illustration: Ihr Betrieb steht oben bei Google und wird von KI-Assistenten empfohlen.</figcaption>
+
+  <div class="sg__win sg__win--ai" aria-hidden="true">
+    <div class="sg__aihead"><span class="sg__spark"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg></span>KI-Assistent</div>
+    <p class="sg__ask" data-sg-step="3">Wer baut in Esslingen Wärmepumpen in Altbauten ein?</p>
+    <div class="sg__ans" data-sg-step="4">
+      <span class="sg__dots"><i></i><i></i><i></i></span>
+      <p class="sg__stream" data-sg-stream={answer}>{answer}</p>
+      <div class="sg__srcs" data-sg-step="5"><span><i class="sg__fav sg__fav--me">IB</i>ihr-betrieb.de</span><span><i class="sg__fav">M</i>Kartendienst</span></div>
+    </div>
+  </div>
+  <figcaption>Illustration mit erfundenen Daten: Ihr Betrieb oben in der Suche und als Empfehlung im KI-Assistenten.</figcaption>
 </figure>
 
+<script>
+  const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-sg]').forEach((fig) => {
+    if (reduce) { fig.classList.add('sg--done'); return; }
+    fig.classList.add('sg--ready');
+    const typed = fig.querySelector<HTMLElement>('[data-sg-type]')!;
+    const stream = fig.querySelector<HTMLElement>('[data-sg-stream]')!;
+    const step = (n: number) => fig.querySelector(`[data-sg-step="${n}"]`)?.classList.add('on');
+    const full = typed.dataset.sgType || '';
+    const words = (stream.dataset.sgStream || '').split(' ');
+    typed.textContent = ''; stream.textContent = '';
+    const run = async () => {
+      await wait(600);
+      fig.classList.add('sg--typing');
+      for (const ch of full) { typed.textContent += ch; await wait(ch === ' ' ? 170 : 85 + Math.random() * 90); }
+      await wait(650);
+      fig.classList.remove('sg--typing'); fig.classList.add('sg--searched');
+      step(1); await wait(350); step(2);
+      await wait(1100); fig.classList.add('sg--hl');
+      await wait(1200); step(3);
+      await wait(700); step(4); fig.classList.add('sg--thinking');
+      await wait(1400); fig.classList.remove('sg--thinking');
+      for (const w of words) { stream.textContent += (stream.textContent ? ' ' : '') + w; await wait(70 + Math.random() * 80); }
+      stream.innerHTML = stream.textContent!.replace('Ihr Betrieb', '<b>Ihr Betrieb</b>');
+      await wait(400); step(5);
+    };
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.disconnect(); run(); } }), { threshold: 0.45 });
+    io.observe(fig);
+  });
+</script>
+
 <style>
-  .sg { --d: 5s; margin: 0; display: grid; gap: 1rem; position: relative; padding-bottom: 1.6rem; }
-  .sg__p--search { margin-right: 14%; }
-  .sg__p--ai { margin-left: 14%; margin-top: -2.5rem; position: relative; z-index: 1; }
-  @media (max-width: 520px) { .sg__p--search, .sg__p--ai { margin-inline: 0; } .sg__p--ai { margin-top: 0; } }
-  .sg__p { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 1.1rem; box-shadow: var(--shadow); display: grid; gap: 0.8rem; align-content: start; }
-  .sg__lbl { font-size: 0.7rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-  .sg__q { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 99px; padding: 8px 12px; font-size: 0.82rem; color: var(--ink); background: var(--paper); }
-  .sg__type { display: inline-block; overflow: hidden; white-space: nowrap; border-right: 2px solid var(--accent); width: 0; animation: type var(--d) steps(28) 1 both; max-width: 100%; }
-  .sg__res { list-style: none; padding: 0; display: grid; gap: 0.55rem; }
-  .sg__res li { display: grid; gap: 1px; padding: 0.6rem 0.7rem; border-radius: var(--radius-sm); font-size: 0.76rem; color: var(--muted); border: 1px solid transparent; }
-  .sg__res b { color: var(--ink); font-size: 0.82rem; font-weight: 600; }
-  .sg__res em { font-style: normal; color: var(--muted); }
-  .sg__res li:not(.sg__me) { animation: dim var(--d) ease 1 both; }
-  .sg__me { order: 0; display: grid; animation: me var(--d) cubic-bezier(.2,.7,.2,1) 1 both; }
-  .sg__ask { justify-self: end; background: var(--ink); color: var(--paper); font-size: 0.8rem; padding: 0.6rem 0.8rem; border-radius: var(--radius) 14px 4px 14px; max-width: 92%; animation: ask var(--d) ease 1 both; }
-  .sg__ans { display: grid; gap: 7px; padding: 0.8rem; border-radius: var(--radius) 14px 14px 4px; background: var(--paper); border: 1px solid var(--line); }
-  .sg__l { height: 6px; border-radius: 3px; background: var(--paper-2); width: 90%; transform-origin: left; animation: line var(--d) ease 1 both; }
-  .sg__l--2 { width: 70%;  }
-  .sg__rec { font-size: 0.8rem; line-height: 1.45; color: var(--ink-2); animation: rec var(--d) ease 1 both; }
-  .sg__rec b { color: var(--ink); background: var(--accent-soft); padding: 0 4px; border-radius: 4px; }
-  .sg__src { justify-self: start; font-size: 0.7rem; padding: 3px 9px; border-radius: 99px; border: 1px solid var(--line); background: var(--white); color: var(--muted); animation: rec var(--d) ease 1 both; }
-  .sg__badge { justify-self: start; display: inline-flex; align-items: center; gap: 5px; font-size: .66rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #fff; background: var(--accent); padding: 3px 8px; border-radius: 99px; margin-bottom: 4px; }
-  .sg__badge--ai { margin: 0; animation: rec var(--d) ease 1 both; }
-  .sg figcaption { position: absolute; left: 0; bottom: -0.4rem; font-size: 0.75rem; color: var(--muted); }
-  @keyframes type { 0% { width: 0 } 14%, 100% { width: 28ch } }
-  @keyframes me { 0%, 15% { opacity: .35; transform: translateY(6px); background: transparent; border-color: transparent } 21%, 100% { opacity: 1; transform: none; background: var(--accent-soft); border-color: rgba(59,91,219,.45) } }
-  @keyframes dim { 0%, 15% { opacity: .35 } 21%, 100% { opacity: .7 } }
-  @keyframes ask { 0%, 22% { opacity: 0; transform: translateY(8px) } 28%, 100% { opacity: 1; transform: none } }
-  @keyframes line { 0%, 46% { transform: scaleX(0) } 54%, 100% { transform: scaleX(1) } }
-  @keyframes rec { 0%, 32% { opacity: 0; transform: translateY(6px) } 40%, 100% { opacity: 1; transform: none } }
-  /* Läuft einmal ab, sobald die Grafik sichtbar wird, und bleibt dann im Endzustand stehen. */
-  :global(.js [data-reveal]:not(.in)) .sg * { animation-play-state: paused; }
-  @media (prefers-reduced-motion: reduce) { .sg * { animation: none !important; } .sg__type { width: auto; border: 0; } .sg__me { background: var(--accent-soft); border-color: rgba(59,91,219,.45); } }
+  .sg { margin: 0; display: grid; gap: 1rem; position: relative; padding-bottom: 1.8rem; font-family: var(--font); }
+  .sg__win { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-lg); }
+  .sg__win--search { margin-right: 10%; padding: 1rem 1.1rem 1.1rem; }
+  .sg__win--ai { margin-left: 16%; margin-top: -.25rem; position: relative; z-index: 1; padding: .9rem 1rem 1rem; display: grid; gap: .7rem; }
+  @media (max-width: 560px) { .sg__win--search, .sg__win--ai { margin-inline: 0; } .sg__win--ai { margin-top: 0; } }
+
+  /* Suchleiste */
+  .sg__bar { display: flex; align-items: center; gap: .65rem; height: 44px; padding: 0 1rem; border-radius: 22px; background: #fff; border: 1px solid #dfe1e5; box-shadow: 0 1px 6px rgba(32,33,36,.18); }
+  .sg__mag, .sg__mic { flex: none; color: #70757a; }
+  .sg__input { flex: 1; min-width: 0; display: flex; align-items: center; font-size: .92rem; color: #202124; white-space: nowrap; overflow: hidden; }
+  .sg__caret { display: none; width: 1.5px; height: 1.15em; background: #202124; margin-left: 1px; animation: sgBlink 1s steps(1) infinite; }
+  .sg--ready:not(.sg--searched) .sg__caret { display: inline-block; }
+  .sg__tabs { display: flex; gap: 1.1rem; padding: .75rem .4rem 0; border-bottom: 1px solid #ebebeb; font-size: .76rem; color: #5f6368; }
+  .sg__tabs span { padding-bottom: .55rem; }
+  .sg__tabs .on { color: #1a0dab; border-bottom: 2.5px solid #1a0dab; font-weight: 600; }
+
+  /* Ergebnisse */
+  .sg__results { display: grid; gap: .35rem; padding-top: .6rem; }
+  .sg__r { padding: .55rem .6rem; border-radius: var(--radius-sm); transition: opacity .6s ease, transform .6s ease, background .6s ease, box-shadow .6s ease; }
+  .sg__site { display: flex; align-items: center; gap: .55rem; font-size: .72rem; color: #202124; line-height: 1.25; }
+  .sg__site b { display: block; font-weight: 500; }
+  .sg__site small { display: block; color: #4d5156; font-size: .68rem; }
+  .sg__fav { flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #f1f3f4; border: 1px solid #e3e6ea; color: #5f6368; font-size: .58rem; font-weight: 700; font-style: normal; }
+  .sg__fav--me { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .sg__title { margin-top: .3rem; font-size: 1.02rem; line-height: 1.3; color: #1a0dab; letter-spacing: -.005em; }
+  .sg__title--o { color: #1a0dab; opacity: .85; }
+  .sg__snip { margin-top: .15rem; font-size: .76rem; line-height: 1.5; color: #4d5156; }
+  .sg__rate { margin-top: .2rem; font-size: .72rem; color: #70757a; }
+  .sg__stars { color: #e7a400; letter-spacing: 1px; }
+  .sg--hl .sg__r--me { background: var(--accent-soft); box-shadow: inset 0 0 0 1px rgba(59,91,219,.35); }
+
+  /* KI-Chat */
+  .sg__aihead { display: flex; align-items: center; gap: .45rem; font-size: .72rem; font-weight: 600; color: var(--ink-2); }
+  .sg__spark { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: #fff; }
+  .sg__ask { justify-self: end; max-width: 88%; background: #f0f2f5; color: #202124; font-size: .82rem; line-height: 1.45; padding: .6rem .85rem; border-radius: 16px 16px 4px 16px; transition: opacity .5s ease, transform .5s ease; }
+  .sg__ans { display: grid; gap: .55rem; transition: opacity .5s ease; }
+  .sg__stream { font-size: .84rem; line-height: 1.55; color: #202124; min-height: 1.5em; }
+  .sg__stream :global(b) { font-weight: 650; background: var(--accent-soft); padding: 0 3px; border-radius: 3px; }
+  .sg__dots { display: none; gap: 4px; padding: .3rem 0; }
+  .sg--thinking .sg__dots { display: inline-flex; }
+  .sg__dots i { width: 6px; height: 6px; border-radius: 50%; background: #9aa0a6; animation: sgDot 1.1s ease-in-out infinite; }
+  .sg__dots i:nth-child(2) { animation-delay: .15s; } .sg__dots i:nth-child(3) { animation-delay: .3s; }
+  .sg__srcs { display: flex; flex-wrap: wrap; gap: .4rem; transition: opacity .5s ease; }
+  .sg__srcs span { display: inline-flex; align-items: center; gap: .35rem; font-size: .7rem; color: #4d5156; padding: 3px 9px 3px 4px; border-radius: 99px; border: 1px solid #e3e6ea; background: #fff; }
+  .sg__srcs .sg__fav { width: 16px; height: 16px; font-size: .45rem; }
+
+  .sg figcaption { position: absolute; left: 0; bottom: 0; font-size: .75rem; color: var(--muted); }
+
+  /* Startzustand, nur wenn das Skript läuft */
+  .sg--ready [data-sg-step] { opacity: 0; transform: translateY(8px); }
+  .sg--ready [data-sg-step].on { opacity: 1; transform: none; }
+  .sg--ready .sg__ans { transform: none; }
+
+  @keyframes sgBlink { 50% { opacity: 0; } }
+  @keyframes sgDot { 0%, 80%, 100% { opacity: .3; transform: none; } 40% { opacity: 1; transform: translateY(-3px); } }
+  .sg--done .sg__r--me { background: var(--accent-soft); box-shadow: inset 0 0 0 1px rgba(59,91,219,.35); }
 </style>
