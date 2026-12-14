@@ -1,6 +1,8 @@
 ---
-// Animierte Illustration: Besucher klickt sich durch eine Handwerker-Website
-// bis zur Anfrage. Reines HTML/CSS/SVG, keine Bilder, keine Bibliothek.
+// Realistische Hero-Illustration: Ein Besucher füllt auf einer Handwerker-Website
+// die Anfragestrecke aus (klicken, tippen, absenden), danach erscheint die
+// Anfrage als Benachrichtigung auf dem Handy. Ablauf per kleinem Skript, läuft in Schleife.
+// Ohne Skript oder bei "Bewegung reduzieren" wird ein ruhiger Endzustand gezeigt.
 interface Props { trade?: string; items?: string[]; url?: string; caption?: string }
 const {
   trade = 'Ihr Betrieb',
@@ -8,80 +10,173 @@ const {
   url = 'ihr-betrieb.de',
   caption = 'Illustration: der Weg vom Besucher zur Anfrage',
 } = Astro.props;
+const four = items.slice(0, 4);
 ---
-<figure class="sm" aria-label={caption}>
-  <div class="sm__win">
-    <div class="sm__bar" aria-hidden="true"><i></i><i></i><i></i><span class="sm__url">{url}</span></div>
-    <div class="sm__body" aria-hidden="true">
-      <div class="sm__nav"><span class="sm__logo"><i></i>{trade}</span><span>Leistungen</span><span>Referenzen</span><span>Über uns</span><span class="sm__navcta">Anfrage</span></div>
-      <p class="sm__k">{trade}</p>
-      <p class="sm__h">Ihr Meisterbetrieb für <b>{items[0]}</b> in der Region.</p>
-      <p class="sm__sub">Beratung vor Ort, Förderung und Einbau aus einer Hand. Antwort zeitnah.</p>
-      <div class="sm__tiles">{items.slice(0, 4).map((t, i) => <span class={`sm__tile sm__tile--${i}`}>{i === 0 && <i class="sm__n sm__n--1">1</i>}{t}</span>)}</div>
-      <div class="sm__ctarow"><span class="sm__cta"><i class="sm__n sm__n--2">2</i>Anfrage starten <b>→</b><span class="sm__ring"></span><svg class="sm__cur" viewBox="0 0 24 24" width="26" height="26"><path d="M4 2l15 10-7 1.4L8.4 21z" fill="#0b1630" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round" /></svg></span><span class="sm__stars">★★★★★</span></div>
+<figure class="hm" data-hm aria-label={caption}>
+  <div class="hm__win" aria-hidden="true">
+    <div class="hm__chrome">
+      <span class="hm__dots"><i></i><i></i><i></i></span>
+      <span class="hm__url"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>{url}/anfrage</span>
+    </div>
+    <div class="hm__site">
+      <div class="hm__nav"><span class="hm__logo"><i></i>{trade}</span><span class="hm__navr"><span>Leistungen</span><span>Referenzen</span><span class="hm__tel">Anrufen</span></span></div>
+      <div class="hm__prog"><span class="hm__pl">Schritt <b data-hm-step>1</b> von 3</span><span class="hm__bar"><i data-hm-bar></i></span></div>
+
+      <div class="hm__panes">
+        <div class="hm__pane is-on" data-pane="1">
+          <p class="hm__q">Worum geht es bei Ihnen?</p>
+          <div class="hm__tiles">
+            {four.map((t, i) => (
+              <span class={`hm__tile${i === 0 ? ' hm__tile--pick' : ''}`} data-pick={i === 0 ? '' : undefined}><span class="hm__radio"></span>{t}</span>
+            ))}
+          </div>
+        </div>
+        <div class="hm__pane" data-pane="2">
+          <p class="hm__q">Wo und wann soll es losgehen?</p>
+          <span class="hm__field"><small>PLZ / Ort</small><span><span data-hm-type="73728 Esslingen">73728 Esslingen</span><i class="hm__caret"></i></span></span>
+          <div class="hm__chips"><span>Sofort</span><span class="hm__chip--pick" data-pick2>In 1–3 Monaten</span><span>Später</span></div>
+          <span class="hm__next" data-next2>Weiter →</span>
+        </div>
+        <div class="hm__pane" data-pane="3">
+          <p class="hm__q">Wie erreichen wir Sie?</p>
+          <span class="hm__field"><small>Name</small><span><span data-hm-type2="Martina Keller">Martina Keller</span><i class="hm__caret"></i></span></span>
+          <span class="hm__send" data-send>Anfrage senden →</span>
+        </div>
+        <div class="hm__pane hm__pane--done" data-pane="4">
+          <span class="hm__ok"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+          <p class="hm__q">Danke, Ihre Anfrage ist da.</p>
+          <p class="hm__sub">Wir melden uns zeitnah bei Ihnen.</p>
+        </div>
+      </div>
+    </div>
+    <svg class="hm__cur" data-hm-cur viewBox="0 0 24 24" width="22" height="22"><path d="M4 2l15 10-7 1.4L8.4 21z" fill="#0b1630" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+  </div>
+
+  <div class="hm__phone" aria-hidden="true">
+    <div class="hm__note" data-hm-note>
+      <span class="hm__app"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+      <span class="hm__nt"><span class="hm__nh"><b>Posteingang</b><small>jetzt</small></span><b>Neue Anfrage: {four[0]}</b><small>Esslingen · in 1–3 Monaten · Martina Keller</small></span>
     </div>
   </div>
-  <div class="sm__toast" aria-hidden="true">
-    <i class="sm__n sm__n--3">3</i>
-    <span class="sm__dot"></span>
-    <span><b>Neue Anfrage: {items[0]}</b><small>Mit Ort, Fotos und Eckdaten</small></span>
-  </div>
-  <figcaption><span><i>1</i>Leistung wählen</span><span><i>2</i>Anfrage starten</span><span><i>3</i>Direkt in Ihrem Postfach</span></figcaption>
+  <figcaption><span><i>1</i>Leistung wählen</span><span><i>2</i>Angaben machen</span><span><i>3</i>Sofort im Postfach</span></figcaption>
 </figure>
 
-<style>
-  .sm { --d: 13s; position: relative; margin: 0 0 1.6rem; padding: 0 0 1.6rem; }
-  .sm__win { background: var(--white); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-lg); overflow: hidden; }
-  .sm__bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--paper); }
-  .sm__bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
-  .sm__url { margin-left: 10px; font-size: 0.72rem; color: var(--muted); background: var(--white); border: 1px solid var(--line); border-radius: 99px; padding: 2px 12px; }
-  .sm__body { position: relative; padding: 16px 20px 22px; display: grid; gap: 10px; }
-  .sm__nav { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
-  .sm__nav { gap: 12px; font-size: .66rem; color: var(--muted); font-weight: 500; }
-  .sm__nav .sm__logo { display: inline-flex; align-items: center; gap: 6px; margin-right: auto; color: var(--ink); font-weight: 700; font-size: .72rem; }
-  .sm__nav .sm__logo i { width: 16px; height: 16px; border-radius: 4px; background: var(--ink); }
-  .sm__nav .sm__navcta { padding: 3px 10px; border-radius: 99px; background: var(--ink); color: #fff; font-weight: 600; }
-  @media (max-width: 520px) { .sm__nav span:not(.sm__logo):not(.sm__navcta) { display: none; } }
-  .sm__k { font-size: 0.7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
-  .sm__h { font-size: clamp(1.05rem, .9rem + .6vw, 1.35rem); font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; max-width: 22ch; }
-  .sm__h b { color: var(--accent); font-weight: 650; }
-  .sm__sub { font-size: .76rem; line-height: 1.5; color: var(--muted); max-width: 40ch; }
-  .sm__tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
-  .sm__tile { position: relative; font-size: 0.78rem; font-weight: 560; padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--paper); white-space: nowrap; text-overflow: ellipsis; }
-  .sm__tile--0 { animation: tile var(--d) ease-in-out infinite; }
-  .sm__ctarow { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; }
-  .sm__cta { position: relative; display: inline-flex; gap: 6px; font-size: 0.8rem; font-weight: 600; background: var(--accent); color: #fff; padding: 9px 16px; border-radius: 99px; animation: cta var(--d) ease-in-out infinite; }
-  .sm__stars { color: #e7a400; font-size: 0.8rem; letter-spacing: 1px; }
-  .sm__cur { position: absolute; left: 50%; top: 50%; z-index: 2; filter: drop-shadow(0 4px 6px rgba(0,0,0,.25)); animation: cur var(--d) cubic-bezier(.5,0,.3,1) infinite; }
-  .sm__ring { position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; border: 2px solid var(--ink); opacity: 0; animation: ring var(--d) ease-out infinite; }
-  .sm__toast { position: absolute; right: -10px; bottom: 6px; display: flex; gap: 12px; align-items: center; background: var(--navy); color: #fff; border: 1px solid rgba(111,140,255,.35); padding: 12px 16px; border-radius: var(--radius); box-shadow: 0 20px 40px -18px rgba(0,0,0,.5); animation: toast var(--d) cubic-bezier(.2,.7,.2,1) infinite; max-width: 290px; }
-  .sm__toast b { display: block; font-size: 0.86rem; }
-  .sm__toast small { display: block; font-size: 0.74rem; color: var(--on-dark-muted); line-height: 1.3; }
-  .sm__dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(59,91,219,.25); }
-  .sm figcaption { position: absolute; left: 0; right: 0; bottom: -1.4rem; display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; font-size: 0.78rem; font-weight: 550; color: var(--ink-2); }
-  .sm figcaption span { display: inline-flex; align-items: center; gap: .4rem; }
-  .sm figcaption i, .sm__n { font-style: normal; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); color: #fff; font-size: .66rem; font-weight: 700; line-height: 1; }
-  .sm__n { position: absolute; top: -9px; left: -9px; z-index: 3; box-shadow: 0 0 0 3px var(--white); }
-  .sm__tile--0 { position: relative; overflow: visible; }
-  .sm__n--2 { box-shadow: 0 0 0 3px var(--white); }
-  .sm__n--3 { box-shadow: 0 0 0 3px var(--navy); top: -8px; left: -8px; background: var(--accent-2); }
+<script>
+  const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+  document.querySelectorAll<HTMLElement>('[data-hm]').forEach((fig) => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { fig.classList.add('hm--static'); return; }
+    fig.classList.add('hm--js');
+    const win = fig.querySelector<HTMLElement>('.hm__win')!;
+    const cur = fig.querySelector<HTMLElement>('[data-hm-cur]')!;
+    const stepEl = fig.querySelector<HTMLElement>('[data-hm-step]')!;
+    const bar = fig.querySelector<HTMLElement>('[data-hm-bar]')!;
+    const note = fig.querySelector<HTMLElement>('[data-hm-note]')!;
+    const panes = Array.from(fig.querySelectorAll<HTMLElement>('[data-pane]'));
+    const t1 = fig.querySelector<HTMLElement>('[data-hm-type]')!;
+    const t2 = fig.querySelector<HTMLElement>('[data-hm-type2]')!;
+    const show = (n: number) => panes.forEach((p) => p.classList.toggle('is-on', p.dataset.pane === String(n)));
+    const setStep = (n: number) => { stepEl.textContent = String(Math.min(n, 3)); bar.style.transform = `scaleX(${Math.min(n, 3) / 3})`; };
+    const moveTo = async (el: Element, ms = 900) => {
+      const w = win.getBoundingClientRect(); const r = el.getBoundingClientRect();
+      cur.style.transitionDuration = ms + 'ms';
+      cur.style.transform = `translate(${r.left - w.left + r.width * 0.55}px, ${r.top - w.top + r.height * 0.55}px)`;
+      await sleep(ms + 120);
+    };
+    const click = async (el: Element) => { cur.classList.add('down'); el.classList.add('picked'); await sleep(180); cur.classList.remove('down'); await sleep(350); };
+    const type = async (el: HTMLElement, text: string) => { el.textContent = ''; el.parentElement!.classList.add('typing'); for (const ch of text) { el.textContent += ch; await sleep(ch === ' ' ? 150 : 75 + Math.random() * 70); } el.parentElement!.classList.remove('typing'); };
+    let running = false;
+    const loop = async () => {
+      if (running) return; running = true;
+      while (true) {
+        // Startzustand
+        fig.querySelectorAll('.picked').forEach((e) => e.classList.remove('picked'));
+        t1.textContent = ''; t2.textContent = ''; note.classList.remove('on');
+        show(1); setStep(1);
+        cur.style.transitionDuration = '0ms'; cur.style.transform = 'translate(78%, 120%)';
+        cur.style.transform = `translate(${win.clientWidth * 0.78}px, ${win.clientHeight * 0.95}px)`;
+        await sleep(1200);
+        await moveTo(fig.querySelector('[data-pick]')!, 1100); await click(fig.querySelector('[data-pick]')!);
+        await sleep(400); show(2); setStep(2); await sleep(700);
+        await moveTo(t1, 700); await type(t1, t1.dataset.hmType || '');
+        await sleep(300); await moveTo(fig.querySelector('[data-pick2]')!, 700); await click(fig.querySelector('[data-pick2]')!);
+        await moveTo(fig.querySelector('[data-next2]')!, 700); await click(fig.querySelector('[data-next2]')!);
+        show(3); setStep(3); await sleep(700);
+        await moveTo(t2, 700); await type(t2, t2.dataset.hmType2 || '');
+        await sleep(300); await moveTo(fig.querySelector('[data-send]')!, 800); await click(fig.querySelector('[data-send]')!);
+        show(4); bar.style.transform = 'scaleX(1)';
+        await sleep(900); note.classList.add('on');
+        await sleep(5200);
+        note.classList.remove('on'); await sleep(700);
+      }
+    };
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) loop(); }), { threshold: 0.3 });
+    io.observe(fig);
+  });
+</script>
 
-  /* Ablauf in 9 s: Cursor fährt über die Leistung, dann zum Button, Klick, Anfrage kommt an. */
-  @keyframes cur {
-    0% { transform: translate(240px, -190px); opacity: 0 }
-    8% { opacity: 1 }
-    22% { transform: translate(40px, -108px) }
-    34% { transform: translate(40px, -108px) }
-    50% { transform: translate(0, 0) }
-    54% { transform: translate(0, 0) scale(.85) }
-    58% { transform: translate(0, 0) scale(1) }
-    88% { transform: translate(0, 0); opacity: 1 }
-    100% { transform: translate(0, 0); opacity: 0 }
-  }
-  @keyframes tile { 0%, 20% { border-color: var(--line); background: var(--paper) } 26%, 40% { border-color: var(--ink); background: var(--white) } 48%, 100% { border-color: var(--line); background: var(--paper) } }
-  @keyframes cta { 0%, 50% { transform: none } 54% { transform: scale(.95) } 58%, 100% { transform: none } }
-  @keyframes ring { 0%, 53% { opacity: 0; transform: scale(.4) } 56% { opacity: 1 } 68%, 100% { opacity: 0; transform: scale(1.6) } }
-  @keyframes toast { 0%, 4% { opacity: 1; transform: none } 9%, 56% { opacity: .0; transform: translateY(12px) scale(.98) } 62%, 100% { opacity: 1; transform: none } }
-  @media (max-width: 640px) { .sm { margin-bottom: 0; padding-bottom: 0; } .sm__toast { position: relative; right: auto; bottom: auto; margin: 12px 0 0 auto; width: fit-content; max-width: 100%; } .sm figcaption { position: static; margin-top: 14px; } }
-  @media (prefers-reduced-motion: reduce) { .sm__toast { opacity: 1; transform: none; } .sm__cur, .sm__ring { display: none; } }
+<style>
+  .hm { position: relative; margin: 0; padding: 0; }
+  .hm__win { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-lg); overflow: hidden; }
+  .hm__chrome { display: flex; align-items: center; gap: 10px; padding: 9px 12px; background: #eef1f6; border-bottom: 1px solid var(--line); }
+  .hm__dots { display: flex; gap: 6px; } .hm__dots i { width: 10px; height: 10px; border-radius: 50%; background: #d3d9e4; }
+  .hm__dots i:nth-child(1) { background: #f0b2ab; } .hm__dots i:nth-child(2) { background: #f2d49b; } .hm__dots i:nth-child(3) { background: #b7dcb0; }
+  .hm__url { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: .7rem; color: #5f6672; background: #fff; border-radius: 7px; padding: 4px 10px; max-width: 280px; margin-inline: auto; }
+
+  .hm__site { padding: 14px 18px 18px; display: grid; gap: 12px; }
+  .hm__nav { display: flex; align-items: center; justify-content: space-between; font-size: .68rem; color: #5f6672; }
+  .hm__logo { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); font-weight: 700; font-size: .78rem; letter-spacing: -.01em; }
+  .hm__logo i { width: 18px; height: 18px; border-radius: 5px; background: linear-gradient(135deg, #1e3a5f, #3b5bdb); }
+  .hm__navr { display: flex; gap: 12px; align-items: center; }
+  .hm__tel { color: #fff; background: var(--ink); border-radius: 6px; padding: 4px 9px; font-weight: 600; }
+  @media (max-width: 520px) { .hm__navr span:not(.hm__tel) { display: none; } }
+
+  .hm__prog { display: grid; gap: 6px; }
+  .hm__pl { font-size: .66rem; color: #5f6672; font-weight: 500; }
+  .hm__bar { height: 4px; border-radius: 99px; background: #e8ecf3; overflow: hidden; }
+  .hm__bar i { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(.3333); transition: transform .6s ease; }
+
+  .hm__panes { position: relative; min-height: 190px; }
+  .hm__pane { position: absolute; inset: 0; display: grid; gap: 10px; align-content: start; opacity: 0; transform: translateX(14px); transition: opacity .45s ease, transform .45s ease; pointer-events: none; }
+  .hm__pane.is-on { opacity: 1; transform: none; }
+  .hm__q { font-size: 1.05rem; font-weight: 650; letter-spacing: -.02em; color: var(--ink); }
+  .hm__sub { font-size: .8rem; color: #5f6672; }
+  .hm__tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .hm__tile { display: flex; align-items: center; gap: 8px; font-size: .78rem; font-weight: 560; padding: 11px 12px; border-radius: 9px; border: 1px solid #dfe4ec; background: #fff; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: border-color .25s, background .25s; }
+  .hm__radio { flex: none; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid #b8c1d4; transition: border .25s, background .25s; }
+  .hm__tile.picked { border-color: var(--accent); background: var(--accent-soft); }
+  .hm__tile.picked .hm__radio { border: 4px solid var(--accent); }
+  .hm__field { display: grid; gap: 4px; padding: 8px 12px; border-radius: 9px; border: 1px solid #dfe4ec; background: #fff; font-size: .85rem; color: var(--ink); min-height: 50px; }
+  .hm__field small { font-size: .62rem; color: #5f6672; font-weight: 500; }
+  .hm__field > span { display: flex; align-items: center; min-height: 1.2em; }
+  .hm__field.typing, .hm__field:has(.typing) { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .hm__caret { display: none; width: 1.5px; height: 1.05em; background: var(--ink); margin-left: 1px; animation: hmBlink 1s steps(1) infinite; }
+  .typing > .hm__caret { display: inline-block; }
+  .hm__chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .hm__chips span { font-size: .72rem; font-weight: 560; padding: 6px 11px; border-radius: 99px; border: 1px solid #dfe4ec; color: var(--ink-2); transition: all .25s; }
+  .hm__chips span.picked { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .hm__next, .hm__send { justify-self: start; font-size: .78rem; font-weight: 600; color: #fff; background: var(--accent); padding: 9px 16px; border-radius: 8px; transition: transform .15s, background .2s; }
+  .hm__next.picked, .hm__send.picked { background: #2f49c2; transform: scale(.97); }
+  .hm__pane--done { justify-items: center; text-align: center; align-content: center; }
+  .hm__ok { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #e3f4ea; color: var(--ok); }
+
+  .hm__cur { position: absolute; left: 0; top: 0; z-index: 5; filter: drop-shadow(0 3px 5px rgba(0,0,0,.25)); transition-property: transform; transition-timing-function: cubic-bezier(.45,0,.25,1); transform: translate(78%, 300px); display: none; }
+  .hm--js .hm__cur { display: block; }
+  .hm__cur.down path { fill: var(--accent); }
+
+  /* Handy-Benachrichtigung */
+  .hm__phone { position: absolute; right: -14px; bottom: 2.6rem; width: min(300px, 78%); z-index: 6; pointer-events: none; }
+  .hm__note { display: flex; gap: 10px; align-items: flex-start; padding: 11px 13px; border-radius: 16px; background: rgba(250, 251, 253, .92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(15,23,42,.08); box-shadow: 0 18px 40px -16px rgba(11,22,48,.45); opacity: 0; transform: translateY(14px) scale(.98); transition: opacity .5s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
+  .hm__note.on, .hm--static .hm__note { opacity: 1; transform: none; }
+  .hm__app { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(180deg, #4f74ff, #3b5bdb); }
+  .hm__nt { display: grid; gap: 1px; font-size: .74rem; color: var(--ink); min-width: 0; }
+  .hm__nh { display: flex; justify-content: space-between; gap: 8px; }
+  .hm__nh b { font-size: .64rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #5f6672; }
+  .hm__nh small { font-size: .64rem; color: #5f6672; }
+  .hm__nt > b { font-weight: 650; }
+  .hm__nt > small { color: #5f6672; font-size: .7rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .hm figcaption { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-size: .75rem; color: var(--muted); }
+  .hm figcaption span { display: inline-flex; align-items: center; gap: .4rem; }
+  .hm figcaption i { font-style: normal; display: inline-grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; background: var(--accent); color: #fff; font-size: .62rem; font-weight: 700; }
+  @keyframes hmBlink { 50% { opacity: 0; } }
 </style>

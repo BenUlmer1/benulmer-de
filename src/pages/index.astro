@@ -38,6 +38,8 @@ const refs = [
   { id: 'sander', name: 'Sander Bauservice', branche: 'Bauhandwerk · Sanierung & Ausbau', img: '/referenzen/sander-desktop.jpg' },
   { id: 'sima', name: 'SIMA Solutions', branche: 'Industrie · Spindeltechnik', img: '/referenzen/sima-desktop.jpg' },
 ];
+// Ausgeblendete Abschnitte (Inhalte gibt es auf den Unterseiten). Auf true setzen, um sie wieder zu zeigen.
+const showMore = false;
 ---
 <Base
   title="Websites mit System für den Mittelstand | Ben Ulmer Webdesign"
@@ -140,7 +142,8 @@ const refs = [
     </div>
   </section>
 
-  <!-- HANDWERK -->
+  {showMore && (<Fragment>
+  {/* HANDWERK */}
   <section class="section">
     <div class="wrap">
       <div class="head head--split" data-reveal>
@@ -163,9 +166,10 @@ const refs = [
       <p class="mt-2"><a href="/webdesign-handwerker/" class="textlink">Alles zu Webdesign für Handwerker →</a></p>
     </div>
   </section>
+  </Fragment>)}
 
   <!-- SICHTBARKEIT -->
-  <section class="section white">
+  <section class="section">
     <div class="wrap">
       <div class="split">
         <div class="stack" data-reveal>
@@ -193,7 +197,7 @@ const refs = [
   </section>
 
   <!-- MESSBAR -->
-  <section class="section">
+  <section class="section white">
     <div class="wrap split">
       <div data-reveal><MeasureGraphic /></div>
       <div class="stack" data-reveal>
@@ -210,7 +214,7 @@ const refs = [
   </section>
 
   <!-- VERGLEICH -->
-  <section class="section white">
+  <section class="section">
     <div class="wrap">
       <div class="head head--split" data-reveal>
         <div class="stack">
@@ -237,7 +241,8 @@ const refs = [
     </div>
   </section>
 
-  <!-- METHODE -->
+  {showMore && (<Fragment>
+  {/* METHODE */}
   <section class="section">
     <div class="wrap">
       <div class="head head--split" data-reveal>
@@ -259,6 +264,7 @@ const refs = [
       <p class="mt-2"><a href="/methode/" class="textlink">Unsere Methode im Detail →</a></p>
     </div>
   </section>
+  </Fragment>)}
 
   <!-- REFERENZEN -->
   <section class="section white">
@@ -283,7 +289,8 @@ const refs = [
     </div>
   </section>
 
-  <!-- RATGEBER -->
+  {showMore && (<Fragment>
+  {/* RATGEBER */}
   <section class="section">
     <div class="wrap">
       <div class="head head--split" data-reveal>
@@ -304,9 +311,10 @@ const refs = [
       </div>
     </div>
   </section>
+  </Fragment>)}
 
   <!-- FAQ -->
-  <section class="section white">
+  <section class="section">
     <div class="wrap faq-grid">
       <div class="stack">
         <p class="eyebrow">FAQ</p>
@@ -450,7 +458,7 @@ const refs = [
   .cmp__col li { display: grid; gap: .2rem; padding: .95rem 0 .95rem 2.1rem; position: relative; border-top: 1px solid var(--line); }
   .cmp__col li small { font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
   .cmp__h { font-size: var(--step-1); font-weight: 620; letter-spacing: -.02em; }
-  .cmp__col--them { background: var(--paper); border: 1px solid var(--line); }
+  .cmp__col--them { background: var(--white); border: 1px solid var(--line); }
   .cmp__col--them .cmp__h { color: var(--muted); }
   .cmp__col--them li span { color: var(--muted); }
   .cmp__col--them li::before { content: ''; position: absolute; left: .25rem; top: 1.55rem; width: .75rem; height: 1.5px; background: #b8c1d4; }
