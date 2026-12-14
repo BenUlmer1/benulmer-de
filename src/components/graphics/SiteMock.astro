@@ -53,9 +53,18 @@ const four = items.slice(0, 4);
   </div>
 
   <div class="hm__phone" aria-hidden="true">
-    <div class="hm__note" data-hm-note>
-      <span class="hm__app"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
-      <span class="hm__nt"><span class="hm__nh"><b>Posteingang</b><small>jetzt</small></span><b>Neue Anfrage: {four[0]}</b><small>Esslingen · in 1–3 Monaten · Martina Keller</small></span>
+    <div class="hm__ph">
+      <span class="hm__island"></span>
+      <div class="hm__lock">
+        <span class="hm__lk"><svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+        <span class="hm__date">Dienstag, 15. Dezember</span>
+        <span class="hm__time">9:41</span>
+      </div>
+      <div class="hm__note" data-hm-note>
+        <span class="hm__app"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#fff" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+        <span class="hm__nt"><span class="hm__nh"><b>Mail</b><small>jetzt</small></span><b>Neue Anfrage: {four[0]}</b><small>Esslingen · in 1–3 Monaten · Martina Keller · 3 Fotos</small></span>
+      </div>
+      <span class="hm__home"></span>
     </div>
   </div>
   <figcaption><span><i>1</i>Leistung wählen</span><span><i>2</i>Angaben machen</span><span><i>3</i>Sofort im Postfach</span></figcaption>
@@ -163,18 +172,27 @@ const four = items.slice(0, 4);
   .hm--js .hm__cur { display: block; }
   .hm__cur.down path { fill: var(--accent); }
 
-  /* Handy-Benachrichtigung */
-  .hm__phone { position: absolute; right: -14px; bottom: 2.6rem; width: min(300px, 78%); z-index: 6; pointer-events: none; }
-  .hm__note { display: flex; gap: 10px; align-items: flex-start; padding: 11px 13px; border-radius: 16px; background: rgba(250, 251, 253, .92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(15,23,42,.08); box-shadow: 0 18px 40px -16px rgba(11,22,48,.45); opacity: 0; transform: translateY(14px) scale(.98); transition: opacity .5s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
+  /* Handy mit Sperrbildschirm */
+  .hm { padding-right: clamp(0px, 10vw, 130px); }
+  .hm__phone { position: absolute; right: 0; bottom: 2.2rem; width: clamp(136px, 11vw, 156px); z-index: 6; pointer-events: none; }
+  .hm__ph { position: relative; aspect-ratio: 9 / 19; border-radius: 30px; padding: 7px; background: #0b0f1a; box-shadow: 0 0 0 1.5px #2a3245 inset, 0 30px 60px -24px rgba(11,22,48,.55), 0 12px 24px -12px rgba(11,22,48,.35); overflow: hidden; }
+  .hm__ph::before { content: ''; position: absolute; inset: 7px; border-radius: 24px; background: linear-gradient(165deg, #3a4f86 0%, #1e2c55 45%, #0d1430 100%); }
+  .hm__island { position: absolute; left: 50%; top: 13px; transform: translateX(-50%); width: 34%; height: 13px; border-radius: 99px; background: #000; z-index: 3; }
+  .hm__lock { position: relative; z-index: 2; display: grid; justify-items: center; padding-top: 30px; color: #fff; }
+  .hm__lk { opacity: .85; margin-bottom: 4px; }
+  .hm__date { font-size: .56rem; font-weight: 600; opacity: .9; }
+  .hm__time { font-size: clamp(1.9rem, 2.6vw, 2.3rem); font-weight: 600; letter-spacing: -.03em; line-height: 1.05; }
+  .hm__home { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); width: 36%; height: 4px; border-radius: 99px; background: rgba(255,255,255,.75); z-index: 2; }
+  .hm__note { position: relative; z-index: 2; margin: 14px 6px 0; display: flex; gap: 7px; align-items: flex-start; padding: 8px 9px; border-radius: 14px; background: rgba(255,255,255,.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 8px 20px -10px rgba(0,0,0,.5); opacity: 0; transform: translateY(-14px) scale(.96); transition: opacity .45s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
   .hm__note.on, .hm--static .hm__note { opacity: 1; transform: none; }
-  .hm__app { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(180deg, #4f74ff, #3b5bdb); }
-  .hm__nt { display: grid; gap: 1px; font-size: .74rem; color: var(--ink); min-width: 0; }
-  .hm__nh { display: flex; justify-content: space-between; gap: 8px; }
-  .hm__nh b { font-size: .64rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #5f6672; }
-  .hm__nh small { font-size: .64rem; color: #5f6672; }
+  .hm__app { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; background: linear-gradient(180deg, #4f8bff, #2f6bf0); }
+  .hm__nt { display: grid; gap: 1px; font-size: .6rem; color: #111827; min-width: 0; line-height: 1.3; }
+  .hm__nh { display: flex; justify-content: space-between; gap: 6px; }
+  .hm__nh b { font-size: .52rem; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; color: #4b5563; }
+  .hm__nh small { font-size: .52rem; color: #4b5563; }
   .hm__nt > b { font-weight: 650; }
-  .hm__nt > small { color: #5f6672; font-size: .7rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
+  .hm__nt > small { color: #374151; font-size: .56rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  @media (max-width: 640px) { .hm { padding-right: 0; display: flex; flex-direction: column; } .hm__phone { position: relative; right: auto; bottom: auto; width: 140px; margin: -56px 8px 0 auto; order: 2; } .hm figcaption { order: 3; } }
   .hm figcaption { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-size: .75rem; color: var(--muted); }
   .hm figcaption span { display: inline-flex; align-items: center; gap: .4rem; }
   .hm figcaption i { font-style: normal; display: inline-grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; background: var(--accent); color: #fff; font-size: .62rem; font-weight: 700; }
