@@ -28,6 +28,7 @@ interface Props {
   cta?: { title?: string; text?: string; button?: string };
 }
 const p = Astro.props;
+const hasVis = Astro.slots.has('visual');
 ---
 <Base
   title={p.seoTitle}
@@ -40,14 +41,18 @@ const p = Astro.props;
       <a href="/kontakt/" class="btn btn--accent">Kostenloser Vertriebs-Check <span class="arrow" aria-hidden="true">→</span></a>
       <a href="#leistungsumfang" class="btn btn--ghost">Leistungsumfang</a>
     </div>
-    {Astro.slots.has('visual') && <Fragment slot="visual"><slot name="visual" /></Fragment>}
+    {hasVis
+      ? <Fragment slot="visual"><slot name="visual" /></Fragment>
+      : <Fragment slot="visual"><div class="tldr"><strong>Kurz gesagt</strong><p set:html={p.tldr} /></div></Fragment>}
   </PageHero>
 
-  <section class="section--tight" style="padding-top:0">
-    <div class="wrap">
-      <div class="tldr" style="max-width:820px"><strong>Kurz gesagt</strong><p set:html={p.tldr} /></div>
-    </div>
-  </section>
+  {hasVis && (
+    <section class="section--tight" style="padding-top:0">
+      <div class="wrap">
+        <div class="tldr" style="max-width:820px"><strong>Kurz gesagt</strong><p set:html={p.tldr} /></div>
+      </div>
+    </section>
+  )}
 
   <section class="section">
     <div class="wrap ps" data-reveal>
@@ -116,7 +121,7 @@ const p = Astro.props;
   .ps__col { border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.75rem, 1.2rem + 2vw, 3rem); display: grid; gap: 1.25rem; align-content: start; background: var(--paper); }
   .ps__col h2 { font-size: var(--step-2); }
   .ps__col--sol { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-  .ps__col--sol .eyebrow { color: #9fb0d6; }
+  .ps__col--sol .eyebrow { color: var(--on-dark-soft); }
   .inc { display: grid; gap: 3rem; align-items: start; }
   @media (min-width: 950px) { .inc { grid-template-columns: 1.5fr 1fr; gap: 5rem; } }
   .inc__list { margin-top: 1.5rem; }

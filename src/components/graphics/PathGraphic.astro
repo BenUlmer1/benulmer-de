@@ -65,26 +65,26 @@ const steps = [
   .pg__scene b { font-weight: 650; }
   .pg__q { display: flex; align-items: center; gap: 7px; padding: 7px 11px; border-radius: 99px; background: var(--paper); border: 1px solid var(--line); color: var(--ink-2); }
   .pg__q svg { color: var(--muted); }
-  .pg__res { display: grid; gap: 1px; padding: 7px 10px; border-radius: 10px; border: 1px solid transparent; opacity: .55; }
+  .pg__res { display: grid; gap: 1px; padding: 7px 10px; border-radius: var(--radius-sm); border: 1px solid transparent; opacity: .55; }
   .pg__res--me { opacity: 1; background: var(--accent-soft); border-color: rgba(59,91,219,.45); }
   .pg__res em, .pg__chips em.on { justify-self: start; font-style: normal; font-size: .6rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #fff; background: var(--accent); padding: 2px 7px; border-radius: 99px; margin-bottom: 2px; }
   .pg__rate { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; }
   .pg__rate b { font-size: 1.35rem; letter-spacing: -.02em; }
   .pg__stars { color: #e7a400; letter-spacing: 1px; }
   .pg__rate small { flex-basis: 100%; margin-top: -4px; }
-  .pg__proof { display: flex; gap: 9px; align-items: center; padding: 7px; border-radius: 10px; background: var(--paper); border: 1px solid var(--line); }
+  .pg__proof { display: flex; gap: 9px; align-items: center; padding: 7px; border-radius: var(--radius-sm); background: var(--paper); border: 1px solid var(--line); }
   .pg__proof i { flex: none; width: 38px; height: 30px; border-radius: 6px; background: linear-gradient(90deg, #cfd6e4 50%, #a9b8ee 50%); }
   .pg__checks { display: flex; gap: 10px; flex-wrap: wrap; color: var(--ok); font-weight: 600; font-size: .7rem; }
-  .pg__form { display: grid; gap: 6px; padding: 9px 10px; border-radius: 10px; background: var(--paper); border: 1px solid var(--line); }
+  .pg__form { display: grid; gap: 6px; padding: 9px 10px; border-radius: var(--radius-sm); background: var(--paper); border: 1px solid var(--line); }
   .pg__chips { display: flex; gap: 6px; }
   .pg__chips em { font-style: normal; font-size: .68rem; padding: 4px 9px; border-radius: 99px; border: 1px solid var(--line); background: var(--white); }
   .pg__chips em.on { font-size: .66rem; padding: 4px 9px; margin: 0; text-transform: none; letter-spacing: 0; }
-  .pg__note { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; background: var(--navy); color: #fff; }
-  .pg__note small { color: #aab6cf; }
+  .pg__note { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: var(--radius); background: var(--navy); color: #fff; }
+  .pg__note small { color: var(--on-dark-muted); }
   .pg__note i { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 0 4px rgba(111,140,255,.25); }
 
   .pg__mailh { display: flex; align-items: center; gap: 6px; font-size: .62rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-  .pg__mail { display: flex; gap: 9px; align-items: center; padding: 7px 9px; border-radius: 10px; border: 1px solid var(--line); background: var(--paper); }
+  .pg__mail { display: flex; gap: 9px; align-items: center; padding: 7px 9px; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--paper); }
   .pg__mail > span:not(.pg__ok) { flex: 1; min-width: 0; }
   .pg__mail b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .pg__mail--new { background: var(--accent-soft); border-color: rgba(59,91,219,.45); }
@@ -106,10 +106,10 @@ const steps = [
     .pg__arrow { display: grid; place-items: center; position: absolute; top: 86px; right: -1.3rem; transform: translate(50%, -50%); width: 30px; height: 30px; border-radius: 50%; background: var(--navy); border: 1px solid rgba(255,255,255,.16); color: var(--accent-2); z-index: 2; }
   }
 
-  .pg__k { font-size: .74rem; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; color: #9fb0d6; }
+  .pg__k { font-size: .74rem; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; color: var(--on-dark-soft); }
   .pg__k b { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1rem; letter-spacing: 0; margin-right: .3rem; color: var(--accent-2); }
   .pg__t { font-size: var(--step-1); font-weight: 650; letter-spacing: -.025em; line-height: 1.15; color: #fff; }
-  .pg__d { color: #aab6cf; line-height: 1.6; max-width: 38ch; font-size: .95rem; }
+  .pg__d { color: var(--on-dark-muted); line-height: 1.6; max-width: 38ch; font-size: .95rem; }
 
   /* Die Stationen leuchten nacheinander dezent auf: so liest man die Reihenfolge. */
   @keyframes pgOn { 0%, 100% { box-shadow: 0 20px 40px -24px rgba(0,0,0,.6), 0 0 0 0 rgba(111,140,255,0); } 4%, 20% { box-shadow: 0 20px 40px -24px rgba(0,0,0,.6), 0 0 0 3px rgba(111,140,255,.55); } 26% { box-shadow: 0 20px 40px -24px rgba(0,0,0,.6), 0 0 0 0 rgba(111,140,255,0); } }

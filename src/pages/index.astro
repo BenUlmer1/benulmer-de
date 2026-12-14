@@ -68,22 +68,22 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
       <div class="head head--split" data-reveal>
         <div class="stack">
           <p class="eyebrow">Die Ausgangslage</p>
-          <h2>Wo heute <em class="s">Aufträge</em> verloren gehen.</h2>
+          <h2>Wo heute Aufträge verloren gehen.</h2>
         </div>
         <p class="lead">Selten an der Arbeit selbst. Fast immer auf dem Weg vom ersten Klick bis zur Anfrage.</p>
       </div>
-      <div class="grid grid--3">
-        <article class="card" data-reveal>
+      <div class="cols3">
+        <article data-reveal>
           <span class="num">01</span>
           <h3>Nicht gefunden</h3>
           <p>Google und ChatGPT zeigen andere Betriebe. Sie kommen gar nicht erst in die engere Wahl.</p>
         </article>
-        <article class="card" data-reveal>
+        <article data-reveal>
           <span class="num">02</span>
           <h3>Nicht überzeugt</h3>
           <p>Die Website sieht ordentlich aus, gibt aber keinen Grund, gerade Sie anzufragen.</p>
         </article>
-        <article class="card" data-reveal>
+        <article data-reveal>
           <span class="num">03</span>
           <h3>Untergegangen</h3>
           <p>Anfragen kommen verstreut per Telefon, Mail und WhatsApp. Manche bleiben liegen, und niemand weiß, was wirkt.</p>
@@ -110,7 +110,7 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
       <div class="head head--split" data-reveal>
         <div class="stack">
           <p class="eyebrow">Leistungen</p>
-          <h2>Das System und seine <em class="s">Erweiterungen</em>.</h2>
+          <h2>Das System und seine Erweiterungen.</h2>
         </div>
         <p class="lead">Im Zentrum steht das Anfrage-System. Alles andere baut darauf auf.</p>
       </div>
@@ -132,7 +132,7 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
       <div class="head head--split" data-reveal>
         <div class="stack">
           <p class="eyebrow">Schwerpunkt Handwerk</p>
-          <h2>Für Betriebe, die <em class="s">passende</em> Aufträge wollen.</h2>
+          <h2>Für Betriebe, die passende Aufträge wollen.</h2>
         </div>
         <p class="lead">Weniger Preisvergleicher und Kleinstaufträge, mehr passende Kunden aus Ihrer Region. Mit den Kaufgründen Ihres Gewerks.</p>
       </div>
@@ -156,7 +156,7 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
       <div class="split">
         <div class="stack" data-reveal>
           <p class="eyebrow">Gefunden werden</p>
-          <h2>Sichtbar bei Google. Und dort, wo Kunden <em class="s">heute</em> fragen.</h2>
+          <h2>Sichtbar bei Google. Und dort, wo Kunden heute fragen.</h2>
           <p class="lead">Kunden fragen heute Google und ChatGPT. Ihre Website wird für beides gebaut.</p>
           <ul class="checks">
             <li><b>SEO:</b> eigene Seiten für Leistungen und Orte</li>
@@ -201,7 +201,7 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
       <div class="head head--split" data-reveal>
         <div class="stack">
           <p class="eyebrow">Die Methode</p>
-          <h2>In drei Schritten zu Ihrem <em class="s">System</em>.</h2>
+          <h2>In drei Schritten zu Ihrem System.</h2>
         </div>
         <p class="lead">Klarer Ablauf, fester Preis. Sie wissen immer, wo wir stehen.</p>
       </div>
@@ -224,16 +224,16 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
       <div class="head head--split" data-reveal>
         <div class="stack">
           <p class="eyebrow">Ratgeber</p>
-          <h2>Wissen, das Ihnen <em class="s">vor</em> dem Gespräch hilft.</h2>
+          <h2>Wissen, das Ihnen vor dem Gespräch hilft.</h2>
         </div>
         <p class="lead">Antworten auf die häufigsten Fragen von Unternehmern.</p>
       </div>
-      <div class="grid grid--2 rg">
-        {articles.slice(0, 4).map((a) => (
-          <a class="card rg__c" href={`/ratgeber/${a.slug}/`} data-reveal>
-            <span class="rg__m">{a.readingTime} Min. Lesezeit</span>
+      <div class="rgl">
+        {articles.slice(0, 4).map((a, i) => (
+          <a class="rgl__row" href={`/ratgeber/${a.slug}/`} data-reveal>
+            <span class="rgl__n">0{i + 1}</span>
             <h3>{a.title}</h3>
-            <span class="more">Artikel lesen <span aria-hidden="true">→</span></span>
+            <span class="rgl__m">{a.readingTime} Min. <span aria-hidden="true">→</span></span>
           </a>
         ))}
       </div>
@@ -266,7 +266,7 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
   .hbar__facts li { display: grid; grid-template-columns: 40px 1fr; column-gap: 1rem; row-gap: .25rem; align-content: start; padding: 1.5rem 1.6rem; }
   .hbar__facts li + li { border-top: 1px solid var(--line); }
   @media (min-width: 860px) { .hbar__facts li + li { border-top: 0; border-left: 1px solid var(--line); } }
-  .hbar__i { grid-row: span 2; width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: var(--paper); border: 1px solid var(--line); color: var(--accent); }
+  .hbar__i { grid-row: span 2; width: 40px; height: 40px; border-radius: var(--radius-sm); display: grid; place-items: center; background: var(--paper); border: 1px solid var(--line); color: var(--accent); }
   .hbar__facts strong { font-size: 1.05rem; font-weight: 620; letter-spacing: -0.015em; line-height: 1.3; align-self: center; }
   .hbar__facts small { color: var(--muted); font-size: .92rem; line-height: 1.55; max-width: 34ch; }
   .hbar__trades { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 0; padding-top: 1.5rem; font-size: .95rem; }
@@ -314,14 +314,18 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
 
   .svc__top { display: flex; justify-content: space-between; gap: 1rem; align-items: start; flex-wrap: wrap; }
   .svc__top { flex-direction: column; gap: 1.1rem; }
-  .svc--main { border-top: 3px solid var(--accent); background: linear-gradient(180deg, var(--accent-soft), var(--white) 70%); }
+  .svc--main { background: var(--navy); border-color: var(--navy); color: var(--on-dark); }
+  .svc--main p, .svc--main .svc__parts { color: var(--on-dark-muted); }
+  .svc--main .pill { background: transparent; border-color: var(--line-dark); color: var(--on-dark); }
+  .svc--main .more { color: #fff; }
+  a.svc--main:hover { border-color: var(--accent); }
   @media (min-width: 720px) { .svc--main { grid-column: 1 / -1; } .svc--main p { max-width: 60ch; font-size: var(--step-1); } .svc--main h3 { font-size: var(--step-3); } }
   .svc__parts { font-weight: 560; color: var(--ink-2); letter-spacing: -.01em; }
   .svc__tag { align-self: start; font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); background: var(--white); border: 1px solid rgba(59,91,219,.35); padding: .3rem .7rem; border-radius: 99px; }
-  .svc__top :global(svg) { box-sizing: content-box; padding: 10px; border-radius: 12px; background: var(--paper); border: 1px solid var(--line); }
+  .svc__top :global(svg) { box-sizing: content-box; padding: 10px; border-radius: var(--radius); background: var(--paper); border: 1px solid var(--line); }
   .trades2 { display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
   .trade { position: relative; display: grid; grid-template-columns: 56px 1fr; gap: 0.2rem 1.1rem; align-items: center; padding: 1.3rem 1.4rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); text-decoration: none; transition: border-color .25s, transform .25s, box-shadow .25s; }
-  .trade:hover { border-color: var(--ink); transform: translateY(-3px); box-shadow: var(--shadow); }
+  .trade:hover { border-color: var(--ink); }
   .trade :global(.ti) { grid-row: span 2; }
   .trade__t { font-weight: 640; font-size: var(--step-1); letter-spacing: -0.02em; line-height: 1.2; }
   .trade__d { color: var(--muted); font-size: var(--step--1); padding-right: 1.5rem; }
@@ -357,4 +361,10 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
 
   .faq-grid { display: grid; gap: 3rem; }
   @media (min-width: 950px) { .faq-grid { grid-template-columns: 1fr 1.6fr; gap: 5rem; } .faq-grid > .stack { position: sticky; top: 110px; align-self: start; } }
+  .rgl { border-top: 1px solid var(--line); }
+  .rgl__row { display: grid; grid-template-columns: 3rem 1fr auto; gap: 1rem; align-items: baseline; padding: 1.4rem 0; border-bottom: 1px solid var(--line); text-decoration: none; transition: color .2s; }
+  .rgl__row h3 { font-size: var(--step-1); letter-spacing: -.02em; line-height: 1.3; }
+  .rgl__n { font-family: var(--serif); font-style: italic; font-size: 1.3rem; color: var(--accent); }
+  .rgl__m { font-size: var(--step--1); color: var(--muted); white-space: nowrap; }
+  .rgl__row:hover h3 { color: var(--accent); }
 </style>
