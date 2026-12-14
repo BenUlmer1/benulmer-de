@@ -213,7 +213,8 @@ const showMore = false;
     </div>
   </section>
 
-  <!-- VERGLEICH -->
+{showMore && (<Fragment>
+  {/* VERGLEICH */}
   <section class="section">
     <div class="wrap">
       <div class="head head--split" data-reveal>
@@ -240,6 +241,7 @@ const showMore = false;
       </div>
     </div>
   </section>
+  </Fragment>)}
 
   {showMore && (<Fragment>
   {/* METHODE */}
@@ -267,7 +269,7 @@ const showMore = false;
   </Fragment>)}
 
   <!-- REFERENZEN -->
-  <section class="section white">
+  <section class="section">
     <div class="wrap">
       <div class="head head--split" data-reveal>
         <div class="stack">
@@ -314,7 +316,7 @@ const showMore = false;
   </Fragment>)}
 
   <!-- FAQ -->
-  <section class="section">
+  <section class="section white">
     <div class="wrap faq-grid">
       <div class="stack">
         <p class="eyebrow">FAQ</p>
