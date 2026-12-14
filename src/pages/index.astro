@@ -257,7 +257,7 @@ const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', d
 
 <style>
   .hero { position: relative; isolation: isolate; }
-  .hero__glow { position: absolute; z-index: -1; inset: -20% -10% auto auto; width: min(900px, 90vw); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 60% 40%, rgba(59,91,219,.20), rgba(111,140,255,.08) 40%, transparent 68%); filter: blur(10px); pointer-events: none; animation: glow 14s ease-in-out infinite alternate; }
+  .hero__glow { display: none; position: absolute; z-index: -1; inset: -20% -10% auto auto; width: min(900px, 90vw); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 60% 40%, rgba(59,91,219,.20), rgba(111,140,255,.08) 40%, transparent 68%); filter: blur(10px); pointer-events: none; animation: glow 14s ease-in-out infinite alternate; }
   @keyframes glow { to { transform: translate(-6%, 8%) scale(1.08); } }
   .hero__visual { position: relative; }
   .hbar { margin-top: clamp(3.5rem, 2.5rem + 3vw, 5.5rem); }
