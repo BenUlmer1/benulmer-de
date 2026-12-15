@@ -17,20 +17,23 @@
 /* ───────── Design Tokens ───────── */
 :root {
   /* Farbwelt aus dem Logo: tiefes Navy + Signalblau */
-  --paper: #f4f6fa;
-  --paper-2: #e9edf5;
+  --paper: #f3f6fd;
+  --paper-2: #e7edf9;
   --white: #ffffff;
-  --ink: #0b1630;
+  --ink: #0b1533;
   --ink-2: #1f2b45;
   --muted: #5a6479;
   --line: #dde3ee;
   --line-dark: #263247;
-  --navy: #0f172a;
-  --navy-2: #111f42;
-  --accent: #3b5bdb;
-  --accent-2: #6f8cff;
-  --accent-soft: #e2e8ff;
+  --navy: #0c1631;
+  --navy-2: #13214a;
+  --accent: #4566e8;
+  --accent-2: #8ea6ff;
+  --accent-soft: #e6ecff;
   --on-accent: #ffffff;
+  --coral: #ff7a59;
+  --coral-2: #ff6a45;
+  --on-coral: #0b1533;
   --gold: #c9a86a;
   --on-dark: #eef2fb;
   --on-dark-muted: var(--on-dark-muted);
@@ -126,8 +129,8 @@ em.s, .serif { font-family: var(--serif); font-style: italic; font-weight: 400; 
 .btn:hover { box-shadow: none; }
 .btn .arrow { transition: transform 0.2s ease; }
 .btn:hover .arrow { transform: translateX(3px); }
-.btn--accent { --bg: var(--accent); --fg: var(--on-accent); box-shadow: none; }
-.btn--accent:hover { --bg: #2f49c2; }
+.btn--accent { --bg: var(--coral); --fg: var(--on-coral); box-shadow: none; }
+.btn--accent:hover { --bg: var(--coral-2); }
 .btn--ghost { --bg: transparent; --fg: var(--ink); border-color: var(--line); }
 .dark .btn--ghost { --fg: var(--paper); border-color: var(--line-dark); }
 .dark .btn:not(.btn--accent):not(.btn--ghost) { --bg: var(--paper); --fg: var(--ink); }
@@ -293,3 +296,6 @@ a.card:hover .more span[aria-hidden] { transform: translateX(4px); }
 .scrolled .hdr { box-shadow: 0 1px 0 var(--line), 0 10px 30px -24px rgba(11, 22, 48, 0.35); }
 /* Lesefortschritt */
 .readbar { position: fixed; left: 0; right: 0; top: 0; height: 2px; background: var(--accent); transform-origin: left; transform: scaleX(0); z-index: 70; pointer-events: none; }
+
+/* Coral als kleiner Akzent für Wichtiges */
+.readbar { background: var(--coral); }
