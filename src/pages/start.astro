@@ -137,6 +137,7 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
 .embed .shell{padding:0;min-height:0}.embed .head{max-width:none;margin:0 0 6px;min-height:40px}
 .embed .card{max-width:none;background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;border:1px solid var(--line);box-shadow:0 1px 2px rgba(11,22,48,.04),0 24px 48px -30px rgba(11,22,48,.25);animation:none;padding:clamp(20px,4vw,36px)}
 .embed .below{max-width:none;margin-bottom:4px}
+.alt{display:block;margin-top:10px;padding:13px 14px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px #cfd8f2;text-align:left;font-size:14px;line-height:1.5;color:var(--mut)}.alt b{display:block;color:var(--ink);font-size:15px}
 .opt .tx{display:block}.opt .tx small{display:block;font:400 13.5px/1.4 'Inter Tight',sans-serif;color:var(--mut);margin-top:3px}
 .opt .bdg{display:inline-block;vertical-align:2px;margin-left:8px;padding:3px 8px;border-radius:999px;background:var(--blue);color:#fff;font:600 10.5px/1 'Inter Tight',sans-serif;font-style:normal;letter-spacing:.02em}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -240,14 +241,28 @@ function qHTML(s) {
     <button class="go" id="cont">Weiter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`;
   return `<h1>${s.t}</h1>${s.hint ? `<p class="hint">${s.hint}</p>` : ''}<div class="opts${s.g2 ? ' g2' : ''}" role="group" aria-label="${s.t}">${s.o.map(([l, ic, tint, sub, tag], i) => `<button class="opt${S.a[s.k] === i ? ' sel' : ''}" data-i="${i}" style="--i:${i};${tint}"><span class="ic">${ic}</span><span class="tx">${l}${tag ? `<em class="bdg">${tag}</em>` : ''}${sub ? `<small>${sub}</small>` : ''}</span>${ARROW}<span class="rp"></span></button>`).join('')}</div>`;
 }
-function showQ() { S.view = 'q'; swap(qHTML(STEPS[S.step]), el => { const h = el.querySelector('h1'); h && h.setAttribute('tabindex', '-1'); }); }
+const PLAN = () => {
+  const l = EMBED ? S.a.leistung : null;
+  if (l === 0) return { min: 5000, was: 'Ihr Anfrage-System', o: ['Unter 5.000 €', '5.000 – 8.000 €', '8.000 – 12.000 €', 'Über 12.000 €'] };
+  if (l === 2) return { min: 3000, was: 'Ihr Kundenportal', o: ['Unter 3.000 €', '3.000 – 6.000 €', '6.000 – 12.000 €', 'Über 12.000 €'] };
+  if (l === 1) return { min: 3000, was: 'Ihre neue Website', o: ['Unter 3.000 €', '3.000 – 6.000 €', '6.000 – 12.000 €', 'Über 12.000 €'] };
+  return { min: 3000, was: 'Ihr Anfrage-System', o: ['Unter 3.000 €', '3.000 – 6.000 €', '6.000 – 12.000 €', 'Über 12.000 €'] };
+};
+function applyBudget() {
+  const s = STEPS.find(x => x.k === 'budget'), pl = PLAN();
+  s.t = `Welches Budget planen Sie für ${pl.was} ein?`;
+  s.o = s.o.map((o, i) => [pl.o[i], o[1], o[2]]);
+}
+function showQ() {
+  if (STEPS[S.step].k === 'budget') applyBudget(); S.view = 'q'; swap(qHTML(STEPS[S.step]), el => { const h = el.querySelector('h1'); h && h.setAttribute('tabindex', '-1'); }); }
 
 stage.addEventListener('click', e => {
   const o = e.target.closest('.opt');
   if (o && S.view === 'q') {
     const r = o.getBoundingClientRect(), b = document.createElement('b'); b.style.left = (e.clientX - r.left || r.width / 2) + 'px'; b.style.top = (e.clientY - r.top || r.height / 2) + 'px'; o.querySelector('.rp').appendChild(b);
     stage.querySelectorAll('.opt').forEach(x => x.classList.toggle('sel', x === o));
-    S.a[STEPS[S.step].k] = +o.dataset.i; next(); return;
+    const key = STEPS[S.step].k; if (key === 'leistung' && S.a.leistung !== +o.dataset.i) delete S.a.budget;
+    S.a[key] = +o.dataset.i; next(); return;
   }
   const pm = e.target.closest('.pm');
   if (pm) { const p = Math.max(0, Math.min(100, toPos(S.wert) + (+pm.dataset.d) * 6)); setWert(toVal(p), true); return; }
@@ -275,23 +290,31 @@ function result() {
 }
 function sure() {
   S.view = 'sure';
-  const w = S.a.wert ?? S.wert;
-  swap(`<div class="res"><h1>Kurz ehrlich: Ein Anfrage-System ist <em>keine Standard-Website.</em></h1>
-    <p class="hint">Dahinter steckt deutlich mehr als ein paar schöne Seiten. Das lässt sich für unter 3.000&nbsp;€ nicht seriös umsetzen.</p>
-    <ul class="inc">
-     <li style="--i:0">${CHECK}<span><b>Verkaufspsychologisch aufgebaut</b>Jede Seite führt Besucher gezielt zur Anfrage.</span></li>
-     <li style="--i:1">${CHECK}<span><b>Gefunden bei Google und in KI-Suchen</b>Eigene Seiten für Leistungen und Regionen, SEO und GEO.</span></li>
-     <li style="--i:2">${CHECK}<span><b>Anfragen direkt im Postfach</b>Vorsortiert, auf Wunsch mit automatischer Bestätigung.</span></li>
-     <li style="--i:3">${CHECK}<span><b>Alles im Cockpit</b>Quelle und Status jeder Anfrage auf einen Blick.</span></li>
-    </ul>
-    <p class="roi">Bei Ihrem durchschnittlichen Auftragswert von <b>${fmt(w)}</b> kann sich das System schon mit wenigen zusätzlichen Aufträgen rechnen.</p>
-    <h1 class="q2">Ist ein höherer Rahmen für Sie denkbar?</h1>
-    <div class="opts"><button class="opt" id="sureYes" style="--i:0;--tint:#e6f6ef;--tc:#1f9d6b"><span class="ic">${CHECK}</span><span>Ja, ein höherer Rahmen ist möglich</span>${ARROW}<span class="rp"></span></button>
-    <button class="opt" id="sureNo" style="--i:1;--tint:#eef1f6;--tc:#46506a"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span><span>Nein, es bleibt unter 3.000&nbsp;€</span>${ARROW}<span class="rp"></span></button></div></div>`);
+  const w = S.a.wert ?? S.wert, l = EMBED ? S.a.leistung : null, min = PLAN().min.toLocaleString('de-DE');
+  const TXT = {
+    sys: ['Kurz ehrlich: Ein Anfrage-System ist <em>keine Standard-Website.</em>', `Website, Verbindungen und Cockpit zusammen lassen sich für unter ${min}&nbsp;€ nicht seriös umsetzen.`,
+      [['Verkaufspsychologisch aufgebaut', 'Jede Seite führt Besucher gezielt zur Anfrage.'], ['Gefunden bei Google und in KI-Suchen', 'Eigene Seiten für Leistungen und Regionen, SEO und GEO.'], ['Anfragen direkt im Postfach', 'Vorsortiert, auf Wunsch mit automatischer Bestätigung.'], ['Alles im Cockpit', 'Quelle und Status jeder Anfrage auf einen Blick.']]],
+    web: ['Kurz ehrlich: Das wird <em>keine Standard-Website.</em>', `Eine Website, die wirklich verkauft, lässt sich für unter ${min}&nbsp;€ nicht seriös umsetzen.`,
+      [['Verkaufspsychologisch aufgebaut', 'Texte und Aufbau führen Besucher gezielt zur Anfrage.'], ['Gefunden bei Google und in KI-Suchen', 'Eigene Seiten für Leistungen und Regionen, SEO und GEO.'], ['Durchdachter Anfrageweg', 'Ein Formular, das Kunden vorqualifiziert.'], ['Individuelles Design', 'Kein Baukasten, keine Vorlage.']]],
+    portal: ['Kurz ehrlich: Ein Kundenportal ist <em>individuelle Software.</em>', `Ein sicheres, durchdachtes Portal lässt sich für unter ${min}&nbsp;€ nicht seriös umsetzen.`,
+      [['Sicherer Login mit Rollen', 'Admin- und Kundenansicht mit eigenen Rechten.'], ['Dokumente, Status und Freigaben', 'Alles an einem Ort statt in E-Mails.'], ['Eigene Datenbank', 'Ihre Daten bleiben strukturiert und geschützt.'], ['In Ihrem Design', 'Passend zu Ihrer Marke, auf jedem Gerät.']]],
+  };
+  const [title, lead, list] = TXT[l === 1 ? 'web' : l === 2 ? 'portal' : 'sys'];
+  const opt = (id, ic, tint, label, sub, i) => `<button class="opt" id="${id}" style="--i:${i};${tint}"><span class="ic">${ic}</span><span class="tx">${label}${sub ? `<small>${sub}</small>` : ''}</span>${ARROW}<span class="rp"></span></button>`;
+  const X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  swap(`<div class="res"><h1>${title}</h1>
+    <p class="hint">${lead}</p>
+    <ul class="inc">${list.map(([b, t], i) => `<li style="--i:${i}">${CHECK}<span><b>${b}</b>${t}</span></li>`).join('')}</ul>
+    <p class="roi">Bei Ihrem durchschnittlichen Auftragswert von <b>${fmt(w)}</b> kann sich das schon mit wenigen zusätzlichen Aufträgen rechnen.</p>
+    ${l === 0 ? `<div class="alt"><b>Oder erst einmal klein starten?</b><span>Eine verkaufspsychologische Website gibt es bei uns ab 3.000&nbsp;€. Cockpit und Automatisierung lassen sich später jederzeit ergänzen.</span></div>` : ''}
+    <h1 class="q2">Wie möchten Sie weitermachen?</h1>
+    <div class="opts">${opt('sureYes', CHECK, 'T1', 'Ein höherer Rahmen ist möglich', `ab ${min} €`, 0).replace('T1', '--tint:#e6f6ef;--tc:#1f9d6b')}
+    ${l === 0 ? opt('sureWeb', IC.bau, '--tint:#e7f1fe;--tc:#2f6fe0', 'Mit einer Website starten', 'ab 3.000 €, später erweiterbar', 1) : ''}
+    ${opt('sureNo', X, '--tint:#eef1f6;--tc:#46506a', `Nein, es bleibt unter ${min} €`, '', l === 0 ? 2 : 1)}</div></div>`);
 }
 function nope() {
   S.view = 'no';
-  swap(`<div class="res"><div class="badge" style="background:#eef2fd;color:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></div><h1>Danke für Ihre <em>Ehrlichkeit.</em></h1><p class="hint">Dann passt ein Anfrage-System aktuell noch nicht. In meinem Ratgeber finden Sie viele Tipps, mit denen Sie schon heute mehr Anfragen über Ihre Website holen.</p><a class="go" href="/ratgeber/" style="text-decoration:none">Zum Ratgeber <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>`);
+  swap(`<div class="res"><div class="badge" style="background:#eef2fd;color:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></div><h1>Danke für Ihre <em>Ehrlichkeit.</em></h1><p class="hint">Dann passt ein Projekt bei uns aktuell noch nicht. In meinem Ratgeber finden Sie viele Tipps, mit denen Sie schon heute mehr Anfragen über Ihre Website holen.</p><a class="go" href="/ratgeber/" style="text-decoration:none">Zum Ratgeber <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>`);
 }
 function contact() {
   S.view = 'ok';
@@ -310,7 +333,7 @@ function contact() {
     </form>`, el => { confetti(); });
 }
 stage.addEventListener('input', e => { const t = e.target; if (t.id === 'f-ok') { S.f.ok = t.checked; $('#consWrap').classList.remove('err'); return; } if (t.id && t.id.startsWith('f-')) { S.f[t.id.slice(2)] = t.value; t.closest('.fld').classList.remove('err'); } });
-stage.addEventListener('click', e => { if (e.target.closest('#sureYes')) { S.a.budget = null; S.step = STEPS.length - 1; showQ(); } else if (e.target.closest('#sureNo')) nope(); });
+stage.addEventListener('click', e => { if (e.target.closest('#sureYes')) { S.a.budget = null; S.step = STEPS.length - 1; showQ(); } else if (e.target.closest('#sureWeb')) { S.a.leistung = 1; S.a.budget = null; S.step = STEPS.length - 1; showQ(); } else if (e.target.closest('#sureNo')) nope(); });
 stage.addEventListener('submit', async e => {
   e.preventDefault();
   const need = { name: v => v.trim().length > 1, firma: v => v.trim().length > 1, tel: v => v.replace(/\D/g, '').length >= 6, mail: v => /^\S+@\S+\.\S+$/.test(v) };
