@@ -62,6 +62,17 @@ const crumbs = [{ name: 'Kontakt', path: '/kontakt/' }];
   .kt__direct { display: grid; gap: 0.3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
   .kt__direct a { font-weight: 560; font-size: var(--step-1); text-decoration: none; }
   .kt__fx { position: relative; scroll-margin-top: 100px; }
+  /* Handy & Tablet: Formular nach vorn, Texte darunter */
+  @media (max-width: 999px) {
+    .kt { padding-top: 1rem; }
+    .kt__grid { display: flex; flex-direction: column; align-items: stretch; gap: 1rem; }
+    .kt__side { display: contents; }
+    .kt__side .eyebrow, .kt__side .lead { display: none; }
+    .kt__side h1 { order: 1; font-size: clamp(1.75rem, 1.2rem + 3vw, 2.4rem); margin-top: 0.5rem; }
+    .kt__fx { order: 2; }
+    .kt__next { order: 3; margin-top: 1.5rem; }
+    .kt__direct { order: 4; }
+  }
   .kt__fx iframe { display: block; width: 100%; height: 760px; border: 0; background: transparent; color-scheme: light; }
   .kt__safe { font-size: var(--step--1); color: var(--muted); text-align: center; }
 </style>
