@@ -7,7 +7,7 @@ export default defineConfig({
   build: { format: 'directory', inlineStylesheets: 'always' },
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/danke/'),
+      filter: (page) => !page.includes('/danke/') && !page.includes('/start/'),
       i18n: undefined,
       lastmod: new Date(),
       changefreq: 'monthly',
