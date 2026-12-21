@@ -133,6 +133,10 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
 .roi{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:var(--soft);font-size:14.5px;color:var(--ink);text-align:left}.roi b{color:var(--blue)}
 .res h1.q2{font-size:22px;margin:22px 0 0;text-align:left}
 .res h1{text-align:center}.res .hint{text-align:center}
+.embed,.embed body{height:auto;background:transparent;overflow:hidden}.embed .bgfx,.embed .lg{display:none}
+.embed .shell{padding:0;min-height:0}.embed .head{max-width:none;margin:0 0 6px;min-height:40px}
+.embed .card{max-width:none;background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;border:1px solid var(--line);box-shadow:0 1px 2px rgba(11,22,48,.04),0 24px 48px -30px rgba(11,22,48,.25);animation:none;padding:clamp(20px,4vw,36px)}
+.embed .below{max-width:none;margin-bottom:4px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .cons{display:flex;gap:10px;align-items:flex-start;margin-top:16px;text-align:left;font-size:13px;line-height:1.5;color:var(--mut);cursor:pointer}.cons input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:var(--blue)}.cons a{color:var(--ink)}
 .cons-e{display:none;font-size:13px;color:#c0392b;margin:6px 0 0 30px;text-align:left}.cons.err+.cons-e{display:block}.cons.err span{color:#c0392b}
@@ -194,6 +198,20 @@ const toVal = p => { const v = VMIN * Math.pow(VMAX / VMIN, p / 100); const r = 
 const toPos = v => Math.log(v / VMIN) / Math.log(VMAX / VMIN) * 100;
 const fmt = v => (v >= VMAX ? '100.000 €+' : v.toLocaleString('de-DE') + ' €');
 
+const QS0 = new URLSearchParams(location.search);
+const EMBED = QS0.has('embed');
+if (EMBED) {
+  document.documentElement.classList.add('embed');
+  STEPS[0] = { k: 'leistung', t: 'Worum geht es?', o: [
+    ['Komplettes Anfrage-System', IC.ind, T('#eef2fd', '#3b5bdb')], ['Neue Website oder Relaunch', IC.bau, T('#e7f1fe', '#2f6fe0')], ['Anfragen automatisieren / Cockpit', IC.filt, T('#efeafe', '#6a4fd8')],
+    ['Kundenportal', IC.cal, T('#e6f6ef', '#1f9d6b')], ['Meta Ads / Recruiting', IC.el, T('#fff4dc', '#c98a07')], ['Noch unsicher', IC.q, T('#eef1f6', '#46506a')] ] };
+}
+const toParent = m => { if (EMBED && parent !== window) parent.postMessage(m, location.origin); };
+if (EMBED) {
+  const shell = document.querySelector('.shell');
+  const ro = new ResizeObserver(() => toParent({ fx: 'h', h: Math.ceil(shell.getBoundingClientRect().height) + 2 }));
+  ro.observe(shell);
+}
 const S = { step: 0, a: {}, wert: 5000, f: {}, view: 'q', sent: false };
 const stage = $('#stage');
 
@@ -205,11 +223,12 @@ function progress() {
   $('#mt').textContent = S.view === 'q' ? 'Passt der Vertriebs-Check zu Ihnen?' : S.view === 'sure' ? 'Kurz nachgefragt' : S.view === 'no' ? 'Ihr Ergebnis' : 'Fast geschafft';
   $('#back').classList.toggle('on', (S.view === 'q' && S.step > 0) || (S.view !== 'q' && !S.sent));
 }
+swap.n = 0;
 function swap(html, after) {
   const old = stage.firstElementChild;
   if (old) { old.classList.add('out'); setTimeout(() => old.remove(), 280); }
   const el = document.createElement('div'); el.className = 'step'; el.innerHTML = html; stage.appendChild(el);
-  stage.style.minHeight = ''; progress(); after && after(el); snap();
+  stage.style.minHeight = ''; progress(); after && after(el); snap(); if (swap.n++) toParent({ fx: 'top' });
 }
 function qHTML(s) {
   if (s.slider) return `<h1>${s.t}</h1><p class="hint">${s.hint}</p>
@@ -299,13 +318,14 @@ stage.addEventListener('submit', async e => {
   if (!ok) return;
   const btn = stage.querySelector('button[type=submit]'); btn.disabled = true; btn.style.opacity = '.7';
   const qs = new URLSearchParams(location.search);
+  let src = null; try { src = JSON.parse(sessionStorage.getItem('bu_source') || 'null'); } catch (_) {}
   const utm = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].filter(k => qs.get(k)).map(k => `${k}=${qs.get(k)}`).join('&');
-  const payload = { name: S.f.name, firma: S.f.firma, telefon: S.f.tel, email: S.f.mail, website: S.f.web || '', kapazitaet: LABEL('kap'), branche: LABEL('branche'), auftragswert: LABEL('wert'), mitarbeiter: LABEL('ma'), budget: LABEL('budget') };
+  const payload = { name: S.f.name, firma: S.f.firma, telefon: S.f.tel, email: S.f.mail, website: S.f.web || '', kapazitaet: EMBED ? '' : LABEL('kap'), branche: LABEL('branche'), auftragswert: LABEL('wert'), mitarbeiter: LABEL('ma'), budget: LABEL('budget') };
   const fd = new FormData();
-  Object.entries({ 'form-name': 'vertriebs-check', leistung: 'Vertriebs-Check (Qualifizierungs-Formular)', ...payload, quelle: qs.get('utm_source') || 'Direkt', kanal: qs.get('utm_medium') || '', einstiegsseite: '/start/', referrer: document.referrer || '', utm, datenschutz: 'ja', firma_url: ($('#hp') || {}).value || '' }).forEach(([k, v]) => fd.append(k, v));
+  Object.entries({ 'form-name': 'vertriebs-check', leistung: EMBED ? LABEL('leistung') : 'Vertriebs-Check (Instagram-Formular)', ...payload, quelle: qs.get('utm_source') || (src && src.quelle) || (EMBED ? 'Kontaktseite' : 'Direkt'), kanal: qs.get('utm_medium') || (src && src.kanal) || '', einstiegsseite: (src && src.einstieg) || (EMBED ? '/kontakt/' : '/start/'), referrer: (src && src.referrer) || (EMBED ? '' : document.referrer || ''), utm: utm || (src && src.utm) || '', datenschutz: 'ja', firma_url: ($('#hp') || {}).value || '' }).forEach(([k, v]) => fd.append(k, v));
   let sent = false;
   try { const r = await fetch(CONFIG.endpoint, { method: 'POST', body: fd }); sent = r.ok; } catch (_) { sent = false; }
-  if (sent && typeof window.plausible === 'function') window.plausible('Anfrage', { props: { quelle: qs.get('utm_source') || 'Direkt', leistung: 'Vertriebs-Check' } });
+  if (sent) { const props = { quelle: qs.get('utm_source') || (src && src.quelle) || 'Direkt', leistung: EMBED ? LABEL('leistung') : 'Vertriebs-Check' }; if (typeof window.plausible === 'function') window.plausible('Anfrage', { props }); toParent({ fx: 'sent', props }); }
   S.sent = true; done(payload, sent);
 });
 function done(p, sent) {
@@ -314,7 +334,7 @@ function done(p, sent) {
   swap(`<div class="res"><div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
     <h1>Danke, <em>${esc(p.name.split(' ')[0])}.</em></h1>
     <p class="hint">${sent ? 'Ihre Angaben sind angekommen.' : 'Das Senden hat gerade nicht geklappt. Rufen Sie mich gern direkt an: +49 1578 0947130.'} ${cal ? 'Wählen Sie jetzt noch einen passenden Termin.' : 'Ich melde mich innerhalb eines Werktags bei Ihnen.'}</p>
-    <div class="sum"><div>Branche<b>${esc(p.branche)}</b></div><div>Auftragswert<b>${esc(p.auftragswert)}</b></div><div>Mitarbeiter<b>${esc(p.mitarbeiter)}</b></div><div>Budget<b>${esc(p.budget)}</b></div></div>
+    <div class="sum">${EMBED ? `<div>Anliegen<b>${esc(LABEL('leistung'))}</b></div>` : ''}<div>Branche<b>${esc(p.branche)}</b></div><div>Auftragswert<b>${esc(p.auftragswert)}</b></div><div>Mitarbeiter<b>${esc(p.mitarbeiter)}</b></div><div>Budget<b>${esc(p.budget)}</b></div></div>
     ${cal ? `<a class="go blue" href="${esc(cal)}" style="text-decoration:none">Termin im Kalender wählen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>` : `<div class="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Der Vertriebs-Check dauert 30 Minuten, per Telefon oder Video – ganz wie es Ihnen passt.</span></div>`}</div>`, () => confetti());
 }
 function confetti() {
