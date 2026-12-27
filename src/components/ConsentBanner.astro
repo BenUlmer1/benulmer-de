@@ -11,7 +11,7 @@
       </span>
       <p class="cb__t" id="cb-t">Kurz zu Cookies</p>
     </div>
-    <p class="cb__d" id="cb-d">Wir möchten verstehen, welche Wege zu uns führen, damit wir unsere Website verbessern können. Dafür nutzen wir, nur mit Ihrem Okay, eine kleine Statistik direkt in Ihrem Browser. Ohne Werbung, ohne Weitergabe. <a href="/datenschutz/#einwilligung">Details</a></p>
+    <p class="cb__d" id="cb-d">Ich möchte verstehen, wie Besucher hierher finden. Dafür speichere ich, nur mit Ihrem Okay, die Herkunft Ihres Besuchs in Ihrem Browser. Ohne Werbung, ohne Weitergabe. <a href="/datenschutz/#einwilligung">Details</a></p>
     <div class="cb__b">
       <button type="button" class="cb__btn" data-cb="nein">Ablehnen</button>
       <button type="button" class="cb__btn" data-cb="ja">Akzeptieren</button>
@@ -56,5 +56,6 @@
   .cb__btn:hover, .cb__btn:focus-visible { background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .3); transform: translateY(-1px); }
   .cb__btn:focus-visible { outline: 2px solid #9db0ff; outline-offset: 2px; }
   @keyframes cb-in { from { opacity: 0; transform: translateY(16px) scale(.98); } to { opacity: 1; transform: none; } }
+  @media (max-width: 640px) { .cb__in { max-width: none; gap: .6rem; padding: .95rem; border-radius: 16px; } .cb__top { display: none; } .cb__btn { min-height: 46px; } }
   @media (prefers-reduced-motion: reduce) { .cb__in { animation: none; } }
 </style>

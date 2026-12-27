@@ -1,14 +1,15 @@
 ---
-// Qualifizierungs-Formular für den Vertriebs-Check (Link in der Instagram-Bio). Eigenständige Seite ohne Header/Footer.
+// Landeseite für Instagram (du-Form) mit Einstieg und fünf Fragen. Mit ?embed=1 läuft dasselbe Formular auf /kontakt/ (Sie-Form, ohne Einstieg). Eigenständige Seite ohne Header/Footer.
 // Anfragen gehen an /api/anfrage (Worker: D1 + E-Mail). Nicht in der Sitemap, noindex.
+import VideoCheck from '../components/graphics/VideoCheck.astro';
 ---
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" class="intro">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Passt der Vertriebs-Check zu Ihnen? | Ben Ulmer Webdesign</title>
-<meta name="description" content="Fünf kurze Fragen, dann bekommen Sie Ihren kostenlosen Vertriebs-Check: ein persönliches Video mit ehrlicher Bewertung Ihrer Website.">
+<title>Kostenloser Video-Check | Ben Ulmer Webdesign</title>
+<meta name="description" content="Fünf kurze Fragen, dann bekommst du dein persönliches Video: was auf deiner Website gut ist und wo dir Anfragen verloren gehen.">
 <link rel="canonical" href="https://benulmer-webdesign.de/start/">
 <meta name="robots" content="noindex, follow">
 <meta name="theme-color" content="#f4f6fa">
@@ -18,14 +19,14 @@
 <style is:global>
 @font-face{font-family:'Inter Tight';src:url('/fonts/inter-tight.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:'Instrument Serif';src:url('/fonts/instrument-serif-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
-:root{color-scheme:light;--bg:#f4f6fa;--ink:#0b1630;--txt:#3a4560;--mut:#5a6479;--line:#e3e8f1;--blue:#3b5bdb;--blue2:#2f4bc4;--soft:#eef2fd;--ok:#1f9d6b;--r:22px;--ease:cubic-bezier(.2,.8,.2,1)}
+:root{color-scheme:light;--font:'Inter Tight',system-ui,sans-serif;--navy:#0f172a;--paper:#f4f6fa;--accent:#3b5bdb;--accent-2:#6f8cff;--muted:#5a6479;--shadow-lg:0 20px 40px -24px rgba(11,22,48,.35);--bg:#f4f6fa;--ink:#0b1630;--txt:#3a4560;--mut:#5a6479;--line:#e3e8f1;--blue:#3b5bdb;--blue2:#2f4bc4;--soft:#eef2fd;--ok:#1f9d6b;--r:22px;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 "Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 a{color:inherit}
 em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;color:var(--blue);letter-spacing:0}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
 </style>
 </head>
 <body>
@@ -62,6 +63,36 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
  <span></span>
 </header>
 
+<!-- Einstieg (nur /start/, nicht eingebettet) -->
+<style is:global>
+.lp{display:none}.intro .lp{display:block}.intro .card,.intro .below{display:none}
+.lp{width:100%;max-width:540px;color:var(--txt)}.lp h1{font:600 clamp(33px,9.2vw,46px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.04em;color:var(--ink);margin:4px 0 12px;text-wrap:balance}
+.lp .ld{font-size:17.5px;line-height:1.5;margin:0 0 18px}.lp .go{margin:0}.lp .sm{text-align:center;font-size:14px;color:var(--mut);margin:11px 0 0}
+.lp .vc{margin-top:28px}.lp section{margin-top:44px}.lp h2{font:600 25px/1.15 "Inter Tight",sans-serif;letter-spacing:-.03em;color:var(--ink);margin:0 0 14px}
+.lp .rf{display:grid;grid-template-columns:1fr 1fr;gap:12px}.lp .rf a{text-decoration:none;font-size:14px;color:var(--mut);line-height:1.4}.lp .rf img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:left top;border-radius:12px;border:1px solid var(--line);margin-bottom:8px}.lp .rf b{display:block;color:var(--ink);font-size:15.5px}
+.lp .pp{list-style:none;margin:0;padding:0;border-radius:16px;background:#fff;border:1px solid var(--line)}.lp .pp li{display:flex;justify-content:space-between;gap:14px;padding:15px 16px;color:var(--ink);font-weight:500}.lp .pp li+li{border-top:1px solid var(--line)}.lp .pp b{white-space:nowrap}
+.lp .ab{list-style:none;counter-reset:n;margin:0;padding:0;display:grid;gap:15px}.lp .ab li{counter-increment:n;display:grid;grid-template-columns:34px 1fr;column-gap:12px}.lp .ab li::before{content:counter(n);grid-row:span 2;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700}.lp .ab b{color:var(--ink);font-size:16.5px}.lp .ab span{font-size:15px;color:var(--mut)}
+.lp details{border-top:1px solid var(--line)}.lp details:last-of-type{border-bottom:1px solid var(--line)}.lp summary{list-style:none;cursor:pointer;padding:15px 30px 15px 0;font-weight:600;color:var(--ink);position:relative}.lp summary::-webkit-details-marker{display:none}.lp summary::after{content:"+";position:absolute;right:4px;top:9px;font-size:23px;font-weight:400;color:var(--blue)}.lp details[open] summary::after{content:"–"}.lp details p{margin:0 0 16px}
+.lp .ft{margin-top:34px;text-align:center;font-size:13.5px;color:var(--mut)}.lp .ft a{margin:0 7px}
+</style>
+<div class="lp" id="lp">
+ <h1>Wo verliert deine Website <em>Anfragen?</em></h1>
+ <p class="ld">Ich schau sie mir an und schick dir ein persönliches Video: was gut ist und was ich ändern würde.</p>
+ <button class="go blue" data-go>Video-Check holen</button>
+ <p class="sm">Kostenlos · fünf kurze Fragen · Video in höchstens 2 Werktagen</p>
+ <VideoCheck />
+ <section><h2>Zwei Betriebe, für die ich gebaut habe</h2><div class="rf">
+  <a href="/referenzen/#sander"><img src="/referenzen/sander-desktop.jpg" alt="Website von Sander Bauservice" width="1440" height="900" loading="lazy"><b>Sander Bauservice</b>Sanierung und Ausbau</a>
+  <a href="/referenzen/#sima"><img src="/referenzen/sima-desktop.jpg" alt="Website von SIMA Solutions" width="1440" height="900" loading="lazy"><b>SIMA Solutions</b>Industrie, Spindeltechnik</a></div></section>
+ <section><h2>Was ein Projekt kostet</h2><ul class="pp"><li>Website oder Kundenportal <b>ab 3.000 €</b></li><li>Komplettes Anfrage-System <b>ab 5.000 €</b></li></ul></section>
+ <section><h2>So läuft es ab</h2><ol class="ab"><li><b>Du bekommst dein Video</b><span>per WhatsApp oder E-Mail</span></li><li><b>Wir telefonieren 15 Minuten</b><span>nur wenn du willst</span></li><li><b>Du bekommst ein Angebot</b><span>schriftlich, mit klarem Umfang</span></li></ol></section>
+ <section><h2>Kurz gefragt</h2>
+  <details><summary>Muss ich danach etwas kaufen?</summary><p>Nein. Das Video gehört dir, auch wenn wir nicht zusammenarbeiten.</p></details>
+  <details><summary>Wer sieht das Video?</summary><p>Nur du. Ich veröffentliche nichts ohne deine schriftliche Zustimmung.</p></details>
+  <details><summary>Was passiert mit meinen Daten?</summary><p>Ich nutze sie nur, um deine Anfrage zu bearbeiten. Details stehen in der <a href="/datenschutz/">Datenschutzerklärung</a>.</p></details></section>
+ <section><button class="go blue" data-go>Video-Check holen</button><p class="ft"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></p></section>
+</div>
+
 <!-- Karte -->
 <style is:global>
 .card{position:relative;width:100%;max-width:540px;background:rgba(255,255,255,.88);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);border-radius:var(--r);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 2px 6px rgba(11,22,48,.04),0 30px 60px -28px rgba(11,22,48,.28);padding:20px 18px 18px;overflow:hidden;animation:cin .9s var(--ease) both}
@@ -90,7 +121,7 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
 .opts.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.opts.g2 .opt{flex-direction:column;align-items:flex-start;gap:10px;min-height:96px;padding:13px}.opts.g2 .ar{position:absolute;right:12px;top:14px}
 </style>
 <main class="card" id="card" aria-live="polite">
- <div class="meta"><span id="mt">Passt der Vertriebs-Check zu Ihnen?</span><span id="mn">1 von 5</span></div>
+ <div class="meta"><span id="mt">Video-Check</span><span id="mn">1 von 5</span></div>
  <div class="prog" id="prog" role="progressbar" aria-label="Fortschritt" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"><i></i><i></i><i></i><i></i><i></i></div>
  <div class="stage" id="stage"></div>
 </main>
@@ -184,36 +215,41 @@ const IC = {
   p3: I('<circle cx="12" cy="7.5" r="2.6"/><circle cx="5.5" cy="9.5" r="2.1"/><circle cx="18.5" cy="9.5" r="2.1"/><path d="M7.5 19c0-2.5 2-4.5 4.5-4.5s4.5 2 4.5 4.5M2 18.5c0-2 1.6-3.6 3.5-3.6M22 18.5c0-2-1.6-3.6-3.5-3.6"/>'),
   p4: I('<path d="M3 21V9h7v12M10 21V4h11v17M13 8h2M17 8h1M13 12h2M17 12h1M13 16h2M17 16h1M5 13h3M5 17h3"/>'),
   q: I('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5M12 17h.01"/>'),
+  kue: I('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 11h16M12 11v9M8 7.5h.01M12 7.5h.01M9 14v2M15 14v2"/>'),
+  up: I('<path d="M4 17l5.5-5.5 4 4L20 8M15 8h5v5"/>'),
+  ok: I('<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/>'),
   e1: I('<path d="M8 12h8M7 8h10a3 3 0 0 1 3 3v2a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-2a3 3 0 0 1 3-3z"/>'),
 };
 const T = (bg, c) => `--tint:${bg};--tc:${c}`;
-const STEPS = [
-  { k: 'kap', t: 'Könnten Sie diesen Monat mehr Aufträge annehmen?', o: [
-    ['Ja, wir haben Kapazität', IC.cal, T('#e6f6ef', '#1f9d6b')], ['Nur für bestimmte Aufträge', IC.filt, T('#efeafe', '#6a4fd8')], ['Wir sind ausgebucht', IC.full, T('#fdeeea', '#d0563c')] ] },
-  { k: 'branche', t: 'In welcher Branche sind Sie tätig?', g2: true, o: [
-    ['SHK & Heizung', IC.shk, T('#e7f1fe', '#2f6fe0')], ['Elektro & Solar', IC.el, T('#fff4dc', '#c98a07')], ['Dach & Fassade', IC.dach, T('#fdeeea', '#d0563c')], ['Bau & Sanierung', IC.bau, T('#eef1f6', '#46506a')],
-    ['Schreiner & Innenausbau', IC.holz, T('#f6ede4', '#a2652e')], ['Garten- & Landschaftsbau', IC.gala, T('#e6f6ef', '#1f9d6b')], ['Industrie & Mittelstand', IC.ind, T('#efeafe', '#6a4fd8')], ['Andere Branche', IC.more, T('#eef2fd', '#3b5bdb')] ] },
-  { k: 'wert', t: 'Wie viel ist ein durchschnittlicher Auftrag wert?', hint: 'Schieben oder tippen Sie für eine grobe Schätzung.', slider: true },
-  { k: 'ma', t: 'Wie viele Mitarbeiter hat Ihr Betrieb?', o: [
-    ['1 – 9', IC.p1, T('#eef2fd', '#3b5bdb')], ['10 – 24', IC.p2, T('#eef2fd', '#3b5bdb')], ['25 – 100', IC.p3, T('#eef2fd', '#3b5bdb')], ['Über 100', IC.p4, T('#eef2fd', '#3b5bdb')] ] },
-  { k: 'budget', t: 'Welches Budget planen Sie für Ihr Anfrage-System ein?', hint: 'Ein grober Rahmen genügt. So bereiten wir den Vertriebs-Check passend für Sie vor.', o: [
-    ['Unter 3.000 €', IC.e1, T('#eef1f6', '#46506a')], ['3.000 – 6.000 €', IC.e1, T('#eef2fd', '#3b5bdb')], ['6.000 – 12.000 €', IC.e1, T('#e7f1fe', '#2f6fe0')], ['Über 12.000 €', IC.e1, T('#e6f6ef', '#1f9d6b')] ] },
+const EMBED = new URLSearchParams(location.search).has('embed');
+/* du auf Instagram (/start/), Sie auf der Kontaktseite (eingebettet) */
+const t = (sie, du) => (EMBED ? sie : du);
+const BL = T('#eef2fd', '#3b5bdb');
+const BRANCHE = { k: 'branche', t: t('In welcher Branche sind Sie tätig?', 'Was macht dein Betrieb?'), g2: true, o: [
+    ['Küchenstudio', IC.kue, T('#efeafe', '#6a4fd8')], ['Schreiner & Innenausbau', IC.holz, T('#f6ede4', '#a2652e')], ['Pool & Garten', IC.gala, T('#e6f6ef', '#1f9d6b')], ['Dach, Bau & Sanierung', IC.dach, T('#fdeeea', '#d0563c')],
+    ['Bad & Heizung', IC.shk, T('#e7f1fe', '#2f6fe0')], ['Elektro & Solar', IC.el, T('#fff4dc', '#c98a07')], ['Industrie', IC.ind, T('#eef1f6', '#46506a')], ['Andere Branche', IC.more, BL] ] };
+const ERSTE = EMBED
+  ? { k: 'leistung', t: 'Was möchten Sie aufbauen?', o: [
+      ['Komplettes Anfrage-System', IC.ind, BL, 'Website, Anfragen direkt ins Postfach und Cockpit, ab 5.000 €', 'Empfohlen'],
+      ['Website, die verkauft', IC.bau, T('#e7f1fe', '#2f6fe0'), 'Verkaufspsychologisch aufgebaut, mit SEO und GEO, ab 3.000 €'],
+      ['Kundenportal', IC.cal, T('#e6f6ef', '#1f9d6b'), 'Einzeln oder als Erweiterung zum System, ab 3.000 €'] ] }
+  : { k: 'ziel', t: 'Was soll besser werden?', o: [
+      ['Mehr Anfragen', IC.up, BL], ['Passendere Anfragen', IC.filt, T('#efeafe', '#6a4fd8')], ['Weniger Büroarbeit', IC.cal, T('#e6f6ef', '#1f9d6b')], ['Alles davon', IC.ok, T('#fff4dc', '#c98a07')] ] };
+const REST = [
+  { k: 'ma', t: t('Wie viele Mitarbeiter hat Ihr Betrieb?', 'Wie viele seid ihr?'), o: [
+    ['1 bis 9', IC.p1, BL], ['10 bis 24', IC.p2, BL], ['25 bis 100', IC.p3, BL], ['Über 100', IC.p4, BL] ] },
+  { k: 'wert', t: t('Wie viel ist ein durchschnittlicher Auftrag wert?', 'Was ist ein Auftrag bei euch ungefähr wert?'), hint: 'Eine grobe Schätzung reicht.', slider: true },
+  { k: 'budget', t: '', hint: t('Ein grober Rahmen genügt.', 'Ein grober Rahmen reicht. Websites starten bei 3.000\u00a0€, das komplette Anfrage-System bei 5.000\u00a0€.'), o: [
+    ['', IC.e1, T('#eef1f6', '#46506a')], ['', IC.e1, BL], ['', IC.e1, T('#e7f1fe', '#2f6fe0')], ['', IC.e1, T('#e6f6ef', '#1f9d6b')], [t('Weiß ich noch nicht', 'Weiß ich noch nicht'), IC.q, T('#eef1f6', '#46506a')] ] },
 ];
+const STEPS = EMBED ? [ERSTE, BRANCHE, ...REST] : [BRANCHE, ERSTE, ...REST];
 /* Auftragswert: logarithmische Skala 500 € – 100.000 €+ */
 const VMIN = 500, VMAX = 100000;
 const toVal = p => { const v = VMIN * Math.pow(VMAX / VMIN, p / 100); const r = v < 2000 ? 100 : v < 10000 ? 500 : v < 50000 ? 1000 : 5000; return Math.round(v / r) * r; };
 const toPos = v => Math.log(v / VMIN) / Math.log(VMAX / VMIN) * 100;
 const fmt = v => (v >= VMAX ? '100.000 €+' : v.toLocaleString('de-DE') + ' €');
 
-const QS0 = new URLSearchParams(location.search);
-const EMBED = QS0.has('embed');
-if (EMBED) {
-  document.documentElement.classList.add('embed');
-  STEPS[0] = { k: 'leistung', t: 'Was möchten Sie aufbauen?', o: [
-    ['Komplettes Anfrage-System', IC.ind, T('#eef2fd', '#3b5bdb'), 'Website, Anfragen direkt ins Postfach und Cockpit-Übersicht', 'Empfohlen'],
-    ['Website, die verkauft', IC.bau, T('#e7f1fe', '#2f6fe0'), 'Verkaufspsychologisch aufgebaut, mit SEO und GEO'],
-    ['Kundenportal', IC.cal, T('#e6f6ef', '#1f9d6b'), 'Einzeln oder als Erweiterung zum System'] ] };
-}
+if (EMBED) { document.documentElement.classList.add('embed'); document.documentElement.classList.remove('intro'); }
 const toParent = m => { if (EMBED && parent !== window) parent.postMessage(m, location.origin); };
 if (EMBED) {
   const shell = document.querySelector('.shell');
@@ -228,8 +264,8 @@ function progress() {
   [...$('#prog').children].forEach((b, i) => b.classList.toggle('on', i < n || (S.view === 'q' && i === S.step)));
   $('#prog').setAttribute('aria-valuenow', Math.min(5, S.step + 1));
   $('#mn').textContent = S.view === 'q' ? `${S.step + 1} von 5` : '';
-  $('#mt').textContent = S.view === 'q' ? 'Passt der Vertriebs-Check zu Ihnen?' : S.view === 'sure' ? 'Kurz nachgefragt' : S.view === 'no' ? 'Ihr Ergebnis' : 'Fast geschafft';
-  $('#back').classList.toggle('on', (S.view === 'q' && S.step > 0) || (S.view !== 'q' && !S.sent));
+  $('#mt').textContent = S.view === 'q' ? t('Ihr kostenloser Video-Check', 'Dein kostenloser Video-Check') : S.view === 'sure' ? 'Kurz nachgefragt' : S.view === 'no' ? t('Ihr Ergebnis', 'Dein Ergebnis') : S.view === 'done' ? 'Angekommen' : 'Letzter Schritt';
+  $('#back').classList.toggle('on', (S.view === 'q' && S.step > 0) || (S.view !== 'q' && !S.sent) || (!EMBED && S.view === 'q'));
 }
 swap.n = 0;
 function swap(html, after) {
@@ -246,16 +282,15 @@ function qHTML(s) {
   return `<h1>${s.t}</h1>${s.hint ? `<p class="hint">${s.hint}</p>` : ''}<div class="opts${s.g2 ? ' g2' : ''}" role="group" aria-label="${s.t}">${s.o.map(([l, ic, tint, sub, tag], i) => `<button class="opt${S.a[s.k] === i ? ' sel' : ''}" data-i="${i}" style="--i:${i};${tint}"><span class="ic">${ic}</span><span class="tx">${l}${tag ? `<em class="bdg">${tag}</em>` : ''}${sub ? `<small>${sub}</small>` : ''}</span>${ARROW}<span class="rp"></span></button>`).join('')}</div>`;
 }
 const PLAN = () => {
-  const l = EMBED ? S.a.leistung : null;
-  if (l === 0) return { min: 5000, was: 'Ihr Anfrage-System', o: ['Unter 5.000 €', '5.000 – 8.000 €', '8.000 – 12.000 €', 'Über 12.000 €'] };
-  if (l === 2) return { min: 3000, was: 'Ihr Kundenportal', o: ['Unter 3.000 €', '3.000 – 6.000 €', '6.000 – 12.000 €', 'Über 12.000 €'] };
-  if (l === 1) return { min: 3000, was: 'Ihre neue Website', o: ['Unter 3.000 €', '3.000 – 6.000 €', '6.000 – 12.000 €', 'Über 12.000 €'] };
-  return { min: 3000, was: 'Ihr Anfrage-System', o: ['Unter 3.000 €', '3.000 – 6.000 €', '6.000 – 12.000 €', 'Über 12.000 €'] };
+  const l = EMBED ? S.a.leistung : null, std = ['Unter 3.000 €', '3.000 bis 5.000 €', '5.000 bis 10.000 €', 'Über 10.000 €'];
+  if (l === 0) return { min: 5000, was: 'Ihr Anfrage-System', o: ['Unter 5.000 €', '5.000 bis 8.000 €', '8.000 bis 12.000 €', 'Über 12.000 €'] };
+  if (l === 2) return { min: 3000, was: 'Ihr Kundenportal', o: std };
+  return { min: 3000, was: 'Ihre neue Website', o: std };
 };
 function applyBudget() {
   const s = STEPS.find(x => x.k === 'budget'), pl = PLAN();
-  s.t = `Welches Budget planen Sie für ${pl.was} ein?`;
-  s.o = s.o.map((o, i) => [pl.o[i], o[1], o[2]]);
+  s.t = t(`Welches Budget planen Sie für ${pl.was} ein?`, 'Welcher Rahmen ist für dich denkbar?');
+  s.o = s.o.map((o, i) => [pl.o[i] ?? o[0], o[1], o[2]]);
 }
 function showQ() {
   if (STEPS[S.step].k === 'budget') applyBudget(); S.view = 'q'; swap(qHTML(STEPS[S.step]), el => { const h = el.querySelector('h1'); h && h.setAttribute('tabindex', '-1'); }); }
@@ -309,41 +344,42 @@ function sure() {
   swap(`<div class="res"><h1>${title}</h1>
     <p class="hint">${lead}</p>
     <ul class="inc">${list.map(([b, t], i) => `<li style="--i:${i}">${CHECK}<span><b>${b}</b>${t}</span></li>`).join('')}</ul>
-    <p class="roi">Bei Ihrem durchschnittlichen Auftragswert von <b>${fmt(w)}</b> kann sich das schon mit wenigen zusätzlichen Aufträgen rechnen.</p>
-    ${l === 0 ? `<div class="alt"><b>Oder erst einmal klein starten?</b><span>Eine verkaufspsychologische Website gibt es bei uns ab 3.000&nbsp;€. Cockpit und Automatisierung lassen sich später jederzeit ergänzen.</span></div>` : ''}
-    <h1 class="q2">Wie möchten Sie weitermachen?</h1>
+    <p class="roi">${t('Bei Ihrem durchschnittlichen Auftragswert', 'Bei einem Auftragswert')} von <b>${fmt(w)}</b> kann sich das schon mit wenigen zusätzlichen Aufträgen rechnen.</p>
+    ${l === 0 ? `<div class="alt"><b>Oder erst einmal klein starten?</b><span>Eine verkaufspsychologische Website gibt es bei mir ab 3.000&nbsp;€. Cockpit und Automatisierung lassen sich später jederzeit ergänzen.</span></div>` : ''}
+    <h1 class="q2">${t('Wie möchten Sie weitermachen?', 'Wie willst du weitermachen?')}</h1>
     <div class="opts">${opt('sureYes', CHECK, 'T1', 'Ein höherer Rahmen ist möglich', `ab ${min} €`, 0).replace('T1', '--tint:#e6f6ef;--tc:#1f9d6b')}
     ${l === 0 ? opt('sureWeb', IC.bau, '--tint:#e7f1fe;--tc:#2f6fe0', 'Mit einer Website starten', 'ab 3.000 €, später erweiterbar', 1) : ''}
     ${opt('sureNo', X, '--tint:#eef1f6;--tc:#46506a', `Nein, es bleibt unter ${min} €`, '', l === 0 ? 2 : 1)}</div></div>`);
 }
 function nope() {
   S.view = 'no';
-  swap(`<div class="res"><div class="badge" style="background:#eef2fd;color:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></div><h1>Danke für Ihre <em>Ehrlichkeit.</em></h1><p class="hint">Dann passt ein Projekt bei uns aktuell noch nicht. In meinem Ratgeber finden Sie viele Tipps, mit denen Sie schon heute mehr Anfragen über Ihre Website holen.</p><a class="go" href="/ratgeber/" style="text-decoration:none">Zum Ratgeber <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>`);
+  swap(`<div class="res"><div class="badge" style="background:#eef2fd;color:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></div><h1>Danke für ${t('Ihre', 'deine')} <em>Ehrlichkeit.</em></h1><p class="hint">${t('Dann passt ein Projekt bei mir aktuell noch nicht. In meinem Ratgeber finden Sie Tipps, die Sie selbst umsetzen können.', 'Dann bin ich gerade nicht der Richtige für dich. In meinem Ratgeber findest du Tipps, die du selbst umsetzen kannst.')}</p><a class="go" href="/ratgeber/" style="text-decoration:none">Zum Ratgeber <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>`);
 }
 function contact() {
   S.view = 'ok';
   const cal = !!CONFIG.calendarUrl;
-  swap(`<form class="res" id="cf" novalidate><div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
-    <h1>Passt. Sie bekommen Ihren persönlichen <em>Vertriebs-Check.</em></h1><p class="hint">Ich sehe mir Ihre Website genau an und schicke Ihnen ein kurzes Video mit meiner ehrlichen Bewertung: was schon gut ist und wo Ihnen heute Anfragen verloren gehen.</p>
-    <label class="fld" id="webWrap"><span>Ihre aktuelle Website</span><input id="f-web" type="text" inputmode="url" autocomplete="url" placeholder="ihr-betrieb.de" value="${esc(S.f.web || '')}"${S.f.noweb ? ' disabled' : ''}><span class="e">Bitte geben Sie Ihre Website an, damit ich sie mir ansehen kann.</span></label>
+  swap(`<form class="res" id="cf" novalidate>
+    <h1>${t('Fast fertig. Wohin darf Ihr <em>Video?</em>', 'Fast fertig. Wohin darf dein <em>Video?</em>')}</h1><p class="hint">${t('Ich sehe mir Ihre Website persönlich an. Ihr Video kommt in höchstens 2 Werktagen.', 'Ich schau mir deine Website persönlich an. Dein Video kommt in höchstens 2 Werktagen.')}</p>
+    <label class="fld" id="webWrap"><span>${t('Ihre aktuelle Website', 'Deine Website')}</span><input id="f-web" type="text" inputmode="url" autocomplete="url" placeholder="${t('ihr-betrieb.de', 'dein-betrieb.de')}" value="${esc(S.f.web || '')}"${S.f.noweb ? ' disabled' : ''}><span class="e">${t('Bitte geben Sie Ihre Website an, damit ich sie mir ansehen kann.', 'Bitte trag deine Website ein, damit ich sie mir ansehen kann.')}</span></label>
     <label class="cons nw"><input type="checkbox" id="f-noweb"${S.f.noweb ? ' checked' : ''}><span>Wir haben noch keine Website</span></label>
-    <p class="lbl">Wie möchten Sie Ihr Video erhalten?</p>
+    <p class="lbl">${t('Wie möchten Sie Ihr Video erhalten?', 'Wie willst du dein Video bekommen?')}</p>
     <div class="seg" role="radiogroup" aria-label="Video erhalten per">${['WhatsApp', 'E-Mail'].map(v => `<button type="button" role="radio" aria-checked="${(S.f.via || 'WhatsApp') === v}" class="${(S.f.via || 'WhatsApp') === v ? 'on' : ''}" data-via="${v}">${v === 'WhatsApp' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.6-2-1-1 .8a4 4 0 0 1-2.2-2.2l.8-1-1-2z"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>'}${v}</button>`).join('')}</div>
-    <label class="fld"><span>Ihr Name</span><input id="f-name" autocomplete="name" value="${esc(S.f.name || '')}"><span class="e">Bitte geben Sie Ihren Namen an.</span></label>
-    <label class="fld"><span>Firma</span><input id="f-firma" autocomplete="organization" value="${esc(S.f.firma || '')}"><span class="e">Bitte geben Sie Ihre Firma an.</span></label>
-    <label class="fld"><span>Mobilnummer</span><input id="f-tel" type="tel" inputmode="tel" autocomplete="tel" value="${esc(S.f.tel || '')}"><span class="e">Bitte geben Sie eine Mobilnummer an.</span></label>
-    <label class="fld"><span>E-Mail-Adresse</span><input id="f-mail" type="email" autocomplete="email" value="${esc(S.f.mail || '')}"><span class="e">Bitte prüfen Sie Ihre E-Mail-Adresse.</span></label>
+    <label class="fld"><span>${t('Ihr Name', 'Dein Name')}</span><input id="f-name" autocomplete="name" value="${esc(S.f.name || '')}"><span class="e">Bitte den Namen angeben.</span></label>
+    <label class="fld"><span>Firma</span><input id="f-firma" autocomplete="organization" value="${esc(S.f.firma || '')}"><span class="e">Bitte die Firma angeben.</span></label>
+    <label class="fld"><span>Mobilnummer <small id="telOpt"${(S.f.via || 'WhatsApp') === 'WhatsApp' ? ' hidden' : ''}>(freiwillig)</small></span><input id="f-tel" type="tel" inputmode="tel" autocomplete="tel" value="${esc(S.f.tel || '')}"><span class="e">Für WhatsApp brauche ich die Mobilnummer.</span></label>
+    <label class="fld"><span>E-Mail-Adresse</span><input id="f-mail" type="email" autocomplete="email" value="${esc(S.f.mail || '')}"><span class="e">Bitte die E-Mail-Adresse prüfen.</span></label>
     <p class="hp" aria-hidden="true"><label>Nicht ausfüllen: <input id="hp" name="firma_url" tabindex="-1" autocomplete="off"></label></p>
-    <label class="cons" id="consWrap"><input type="checkbox" id="f-ok"${S.f.ok ? ' checked' : ''}><span>Ich habe die <a href="${CONFIG.datenschutzUrl}">Datenschutzerklärung</a> zur Kenntnis genommen. Meine Angaben werden nur zur Bearbeitung meiner Anfrage verwendet.</span></label><p class="cons-e" id="consE">Bitte bestätigen Sie die Datenschutzerklärung.</p>
+    <label class="cons"><input type="checkbox" id="f-call"${S.f.call ? ' checked' : ''}><span>Ben Ulmer darf mich zu meinem Video anrufen. <small>(freiwillig)</small></span></label>
+    <label class="cons" id="consWrap"><input type="checkbox" id="f-ok"${S.f.ok ? ' checked' : ''}><span>Ich habe die <a href="${CONFIG.datenschutzUrl}">Datenschutzerklärung</a> zur Kenntnis genommen. Meine Angaben werden nur zur Bearbeitung meiner Anfrage verwendet.</span></label><p class="cons-e" id="consE">Bitte die Datenschutzerklärung bestätigen.</p>
     ${cal ? '<p class="warn">Gleich geschafft <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></p>' : ''}
     <button class="go blue" type="submit">${cal ? 'Termin wählen' : 'Video-Check anfordern'} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-    </form>`, el => { confetti(); });
+    </form>`);
 }
-stage.addEventListener('input', e => { const t = e.target; if (t.id === 'f-ok') { S.f.ok = t.checked; $('#consWrap').classList.remove('err'); return; } if (t.id === 'f-noweb') { S.f.noweb = t.checked; const w = $('#f-web'); w.disabled = t.checked; if (t.checked) { w.value = ''; S.f.web = ''; } $('#webWrap').classList.remove('err'); return; } if (t.id && t.id.startsWith('f-')) { S.f[t.id.slice(2)] = t.value; t.closest('.fld').classList.remove('err'); } });
-stage.addEventListener('click', e => { const sv = e.target.closest('[data-via]'); if (sv) { S.f.via = sv.dataset.via; stage.querySelectorAll('[data-via]').forEach(b => { const on = b === sv; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); return; } if (e.target.closest('#sureYes')) { S.a.budget = null; S.step = STEPS.length - 1; showQ(); } else if (e.target.closest('#sureWeb')) { S.a.leistung = 1; S.a.budget = null; S.step = STEPS.length - 1; showQ(); } else if (e.target.closest('#sureNo')) nope(); });
+stage.addEventListener('input', e => { const t = e.target; if (t.id === 'f-call') { S.f.call = t.checked; return; } if (t.id === 'f-ok') { S.f.ok = t.checked; $('#consWrap').classList.remove('err'); return; } if (t.id === 'f-noweb') { S.f.noweb = t.checked; const w = $('#f-web'); w.disabled = t.checked; if (t.checked) { w.value = ''; S.f.web = ''; } $('#webWrap').classList.remove('err'); return; } if (t.id && t.id.startsWith('f-')) { S.f[t.id.slice(2)] = t.value; t.closest('.fld').classList.remove('err'); } });
+stage.addEventListener('click', e => { const sv = e.target.closest('[data-via]'); if (sv) { S.f.via = sv.dataset.via; stage.querySelectorAll('[data-via]').forEach(b => { const on = b === sv; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); $('#telOpt').hidden = S.f.via === 'WhatsApp'; $('#f-tel').closest('.fld').classList.remove('err'); return; } if (e.target.closest('#sureYes')) { S.a.budget = null; S.step = STEPS.length - 1; showQ(); } else if (e.target.closest('#sureWeb')) { S.a.leistung = 1; S.a.budget = null; S.step = STEPS.length - 1; showQ(); } else if (e.target.closest('#sureNo')) nope(); });
 stage.addEventListener('submit', async e => {
   e.preventDefault();
-  const need = { name: v => v.trim().length > 1, firma: v => v.trim().length > 1, tel: v => v.replace(/\D/g, '').length >= 6, mail: v => /^\S+@\S+\.\S+$/.test(v) };
+  const need = { name: v => v.trim().length > 1, firma: v => v.trim().length > 1, tel: v => (S.f.via === 'E-Mail' && !v.trim()) || v.replace(/\D/g, '').length >= 6, mail: v => /^\S+@\S+\.\S+$/.test(v) };
   let ok = true;
   for (const k in need) { if (!need[k](S.f[k] || '')) { ok = false; $('#f-' + k).closest('.fld').classList.add('err'); } }
   if (!S.f.noweb && !/\w\.\w{2,}/.test(S.f.web || '')) { ok = false; $('#webWrap').classList.add('err'); }
@@ -354,22 +390,20 @@ stage.addEventListener('submit', async e => {
   const qs = new URLSearchParams(location.search);
   let src = null; try { src = JSON.parse(sessionStorage.getItem('bu_source') || 'null'); } catch (_) {}
   const utm = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].filter(k => qs.get(k)).map(k => `${k}=${qs.get(k)}`).join('&');
-  const payload = { name: S.f.name, firma: S.f.firma, telefon: S.f.tel, email: S.f.mail, website: S.f.noweb ? 'Noch keine Website' : (S.f.web || ''), video_per: S.f.noweb ? '' : (S.f.via || 'WhatsApp'), kapazitaet: EMBED ? '' : LABEL('kap'), branche: LABEL('branche'), auftragswert: LABEL('wert'), mitarbeiter: LABEL('ma'), budget: LABEL('budget') };
+  const payload = { name: S.f.name, firma: S.f.firma, telefon: S.f.tel || '', email: S.f.mail, website: S.f.noweb ? 'Noch keine Website' : (S.f.web || ''), video_per: S.f.noweb ? '' : (S.f.via || 'WhatsApp'), ziel: EMBED ? '' : LABEL('ziel'), anruf_erlaubt: S.f.call ? 'Ja' : 'Nein', branche: LABEL('branche'), auftragswert: LABEL('wert'), mitarbeiter: LABEL('ma'), budget: LABEL('budget') };
   const fd = new FormData();
-  Object.entries({ 'form-name': 'vertriebs-check', leistung: EMBED ? LABEL('leistung') : 'Vertriebs-Check (Instagram-Formular)', ...payload, quelle: qs.get('utm_source') || (src && src.quelle) || (EMBED ? 'Kontaktseite' : 'Direkt'), kanal: qs.get('utm_medium') || (src && src.kanal) || '', einstiegsseite: (src && src.einstieg) || (EMBED ? '/kontakt/' : '/start/'), referrer: (src && src.referrer) || (EMBED ? '' : document.referrer || ''), utm: utm || (src && src.utm) || '', datenschutz: 'ja', firma_url: ($('#hp') || {}).value || '' }).forEach(([k, v]) => fd.append(k, v));
+  Object.entries({ 'form-name': 'vertriebs-check', leistung: EMBED ? LABEL('leistung') : 'Video-Check (Instagram)', ...payload, quelle: qs.get('utm_source') || (src && src.quelle) || (EMBED ? 'Kontaktseite' : 'Direkt'), kanal: qs.get('utm_medium') || (src && src.kanal) || '', einstiegsseite: (src && src.einstieg) || (EMBED ? '/kontakt/' : '/start/'), referrer: (src && src.referrer) || (EMBED ? '' : document.referrer || ''), utm: utm || (src && src.utm) || '', datenschutz: 'ja', firma_url: ($('#hp') || {}).value || '' }).forEach(([k, v]) => fd.append(k, v));
   let sent = false;
   try { const r = await fetch(CONFIG.endpoint, { method: 'POST', body: fd }); sent = r.ok; } catch (_) { sent = false; }
-  if (sent) { const props = { quelle: qs.get('utm_source') || (src && src.quelle) || 'Direkt', leistung: EMBED ? LABEL('leistung') : 'Vertriebs-Check' }; if (typeof window.plausible === 'function') window.plausible('Anfrage', { props }); toParent({ fx: 'sent', props }); }
+  if (sent) { const props = { quelle: qs.get('utm_source') || (src && src.quelle) || 'Direkt', leistung: EMBED ? LABEL('leistung') : 'Video-Check' }; if (typeof window.plausible === 'function') window.plausible('Anfrage', { props }); toParent({ fx: 'sent', props }); }
   S.sent = true; done(payload, sent);
 });
 function done(p, sent) {
   S.view = 'done';
-  const cal = CONFIG.calendarUrl ? CONFIG.calendarUrl + (CONFIG.calendarUrl.includes('?') ? '&' : '?') + new URLSearchParams({ name: p.name, email: p.email }) : '';
-  swap(`<div class="res"><div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
-    <h1>Danke, <em>${esc(p.name.split(' ')[0])}.</em></h1>
-    <p class="hint">${!sent ? 'Das Senden hat gerade nicht geklappt. Rufen Sie mich gern direkt an: +49 1578 0947130.' : S.f.noweb ? 'Ihre Angaben sind angekommen. Ich melde mich zeitnah bei Ihnen, um Ihr Vorhaben kurz zu besprechen.' : `Ihre Angaben sind angekommen. Ich sehe mir <b>${esc(p.website)}</b> an und schicke Ihnen Ihr persönliches Video per ${esc(p.video_per)}.`}</p>
-    <div class="sum">${EMBED ? `<div>Anliegen<b>${esc(LABEL('leistung'))}</b></div>` : ''}<div>Branche<b>${esc(p.branche)}</b></div><div>Auftragswert<b>${esc(p.auftragswert)}</b></div><div>Mitarbeiter<b>${esc(p.mitarbeiter)}</b></div><div>Budget<b>${esc(p.budget)}</b></div></div>
-    ${cal ? `<a class="go blue" href="${esc(cal)}" style="text-decoration:none">Termin im Kalender wählen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>` : `<ol class="nx"><li><b>Ich analysiere Ihre Website</b>persönlich, nicht automatisiert</li><li><b>Sie bekommen Ihr Video</b>per WhatsApp oder E-Mail</li><li><b>Kurzes Gespräch</b>wir besprechen, was sich für Sie lohnt</li></ol>`}</div>`, () => confetti());
+    swap(`<div class="res"><div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
+    <h1>${sent ? `Danke, <em>${esc(p.name.split(' ')[0])}.</em>` : 'Das hat nicht geklappt.'}</h1>
+    <p class="hint">${!sent ? t('Das Senden hat gerade nicht geklappt. Rufen Sie mich gern direkt an: +49 1578 0947130.', 'Das Senden hat gerade nicht geklappt. Ruf mich gern direkt an: +49 1578 0947130.') : S.f.noweb ? t('Ihre Angaben sind angekommen. Ich melde mich in höchstens 2 Werktagen bei Ihnen.', 'Deine Angaben sind angekommen. Ich melde mich in höchstens 2 Werktagen bei dir.') : t(`Ich sehe mir <b>${esc(p.website)}</b> persönlich an. Ihr Video kommt in höchstens 2 Werktagen per ${esc(p.video_per).replace('-', '\u2011')}.`, `Ich schau mir <b>${esc(p.website)}</b> persönlich an. Dein Video kommt in höchstens 2 Werktagen per ${esc(p.video_per).replace('-', '\u2011')}.`)}</p>
+    ${sent ? `<div class="sum"><div>${t('Meine Nummer', 'Meine Nummer')}<b><a href="tel:+4915780947130">+49 1578 0947130</a></b></div></div><p class="fine">${t('Speichern Sie sich die Nummer am besten ein, dann erkennen Sie mich.', 'Speicher sie dir am besten ein, dann erkennst du mich.')}</p><a class="go" href="/referenzen/#sander" target="_top" style="text-decoration:none">Projekt von Sander Bauservice ansehen</a>` : `<a class="go blue" href="tel:+4915780947130" style="text-decoration:none">Jetzt anrufen</a>`}</div>`, () => { if (sent) confetti(); });
 }
 function confetti() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -379,7 +413,7 @@ function confetti() {
 }
 $('#back').addEventListener('click', () => {
   if (S.view !== 'q') { S.step = STEPS.length - 1; showQ(); return; }
-  if (S.step > 0) { S.step--; showQ(); }
+  if (S.step > 0) { S.step--; showQ(); } else if (!EMBED) intro(true);
 });
 addEventListener('keydown', e => {
   if (S.view !== 'q' || e.target.closest('input')) return;
@@ -389,7 +423,14 @@ addEventListener('keydown', e => {
 });
 
 function snap() {}
-showQ();
+/* Einstieg: erst das Versprechen, dann die Fragen (nur /start/) */
+function intro(on) {
+  document.documentElement.classList.toggle('intro', on);
+  if (on) { S.view = 'intro'; $('#back').classList.remove('on'); } else showQ();
+  scrollTo(0, 0);
+}
+if (EMBED) showQ();
+else { document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { S.step = 0; intro(false); })); S.view = 'intro'; }
 }
 </script>
 </body>

@@ -1,334 +1,152 @@
 ---
+// Startseite. Roter Faden: Was bekomme ich? → Wie funktioniert das? → Wer hat das schon? → Was kostet es? → Wie geht es los?
 import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { services, site } from '../data/site';
+import VideoCheck from '../components/graphics/VideoCheck.astro';
 import { gewerke } from '../data/gewerke';
-import { articles } from '../data/articles';
-import SiteMock from '../components/graphics/SiteMock.astro';
-import PathGraphic from '../components/graphics/PathGraphic.astro';
-import StructureGraphic from '../components/graphics/StructureGraphic.astro';
-import MeasureGraphic from '../components/graphics/MeasureGraphic.astro';
-import SearchGraphic from '../components/graphics/SearchGraphic.astro';
-import ServiceIcon from '../components/graphics/ServiceIcon.astro';
-import TradeIcon from '../components/graphics/TradeIcon.astro';
 import { faqSchema } from '../data/schema';
 
-const faqsAll = [
-  { q: 'Was ist eine verkaufspsychologische Website?', a: 'Eine verkaufspsychologische Website ist so aufgebaut, dass sie Besucher Schritt für Schritt zu einer Entscheidung führt, meist zu einer Anfrage oder einem Anruf. Grundlage sind Erkenntnisse aus Kaufpsychologie und Conversion-Optimierung: ein klares Nutzenversprechen, glaubwürdige Vertrauensbeweise, das Auflösen typischer Einwände und ein einfacher nächster Schritt. Design und Technik folgen dieser Logik, nicht umgekehrt.' },
-  { q: 'Was kostet das Anfrage-System?', a: 'Der Preis richtet sich nach Umfang, Seitenanzahl, Automatisierungen und Funktionen. Nach einem kostenlosen Vertriebs-Check erhalten Sie von uns ein verbindliches Festpreisangebot, ohne Abrechnung nach Stunden und ohne versteckte Nachträge.' },
-  { q: 'Für welche Unternehmen arbeiten Sie?', a: 'Wir arbeiten für Unternehmen mit etwa 10 bis 100 Mitarbeitern, die von Kundenanfragen leben, besonders Handwerks- und Baubetriebe (SHK, Elektro, Dach, Maler, Schreiner, Bau), technische Betriebe und regionale Dienstleister. Unser Sitz ist in der Region Stuttgart, Projekte betreuen wir deutschlandweit.' },
-  { q: 'Wie unterscheidet sich das von einer normalen Webagentur?', a: 'Klassische Webagenturen starten mit Design und Vorlagen. Wir starten mit Ihren Kunden: Was wollen sie wirklich, was hält sie ab, warum entscheiden sie sich für Sie? Erst daraus entstehen Texte, Struktur und Design. Dazu kommen ein klar vereinbartes Ziel, Tracking ab dem ersten Tag und gezielte Optimierung nach dem Livegang.' },
-  { q: 'Können Sie garantieren, dass meine Website mehr Anfragen bringt?', a: 'Nein, und bei jedem Anbieter, der das verspricht, sollten Sie vorsichtig sein. Wie viele Anfragen kommen, hängt auch von Ihrem Markt, Ihrem Angebot und Ihrer Region ab. Was wir zusagen: eine Website, die konsequent auf Anfragen ausgelegt ist, ein klar vereinbartes Ziel und Messung ab dem ersten Tag, damit wir sehen, was wirkt, und gezielt nachbessern können.' },
-  { q: 'Wie lange dauert ein Website-Projekt?', a: 'In der Regel nur wenige Wochen vom Kick-off bis zum Livegang. Schnelle Umsetzung ist fester Teil unseres Ansatzes: Strategie, Texte, Design und Technik kommen aus einer Hand, deshalb entfallen lange Abstimmungsschleifen. Den konkreten Zeitplan erhalten Sie mit dem Angebot.' },
-  { q: 'Wird die Website auch bei Google und in KI-Suchen wie ChatGPT gefunden?', a: 'Jede Website wird von uns technisch für Suchmaschinen (SEO) und für KI-Suchsysteme wie ChatGPT, Perplexity und Google AI Overviews (GEO) aufgebaut: strukturierte Daten nach Schema.org, schnelle Ladezeiten, klare Antworten auf echte Kundenfragen, eine llms.txt-Datei und saubere lokale Signale. Das schafft die Voraussetzungen, gefunden und genannt zu werden. Platzierungen selbst kann niemand seriös zusagen.' },
+const faqs = [
+  { q: 'Was kostet das Anfrage-System?', a: 'Websites und Kundenportale starten bei 3.000 €, das komplette Anfrage-System bei 5.000 €. Der genaue Preis richtet sich nach Umfang, Seitenanzahl, Automatisierungen und Funktionen. Nach dem kostenlosen Video-Check und einem kurzen Gespräch erhalten Sie ein schriftliches Angebot mit klarem Umfang.' },
+  { q: 'Für welche Unternehmen arbeiten Sie?', a: 'Ich arbeite für Unternehmen mit etwa 10 bis 100 Mitarbeitern, die von Kundenanfragen leben, besonders Handwerks- und Baubetriebe (SHK, Elektro, Dach, Maler, Schreiner, Bau), technische Betriebe und regionale Dienstleister. Mein Sitz ist in der Region Stuttgart, Projekte betreue ich deutschlandweit.' },
+  { q: 'Können Sie garantieren, dass meine Website mehr Anfragen bringt?', a: 'Nein, und bei jedem Anbieter, der das verspricht, sollten Sie vorsichtig sein. Wie viele Anfragen kommen, hängt auch von Ihrem Markt, Ihrem Angebot und Ihrer Region ab. Was ich zusage: eine Website, die konsequent auf Anfragen ausgelegt ist, ein klar vereinbartes Ziel und Messung ab dem ersten Tag. So sehen wir, was wirkt, und ich kann gezielt nachbessern.' },
+  { q: 'Wird die Website auch bei Google und in KI-Suchen wie ChatGPT gefunden?', a: 'Jede Website wird technisch für Suchmaschinen (SEO) und für KI-Suchsysteme wie ChatGPT, Perplexity und Google AI Overviews (GEO) aufgebaut: strukturierte Daten nach Schema.org, schnelle Ladezeiten, klare Antworten auf echte Kundenfragen, eine llms.txt-Datei und saubere lokale Signale. Das schafft die Voraussetzungen, gefunden und genannt zu werden. Platzierungen selbst kann niemand seriös zusagen.' },
 ];
-const faqs = [faqsAll[1], faqsAll[2], faqsAll[4], faqsAll[6]];
 const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', dachdecker: 'Dach', maler: 'Maler', schreiner: 'Schreiner', bau: 'Bau', fliesenleger: 'Fliesen', zimmerei: 'Zimmerei', 'garten-und-landschaftsbau': 'GaLaBau', metallbau: 'Metallbau' };
-const compare = [
-  { t: 'Start', them: 'Meist mit einem Design-Entwurf', us: 'Vertriebs-Check und Analyse Ihrer Kunden' },
-  { t: 'Texte', them: 'Oft Ihre Aufgabe', us: 'Schreiben wir nach Verkaufspsychologie' },
-  { t: 'Google & KI-Suche', them: 'Oft ein Zusatzpaket', us: 'SEO und GEO von Anfang an eingebaut' },
-  { t: 'Anfragen', them: 'Meist ein Kontaktformular mit Freitext', us: 'Anfragestrecke, sofort mit allen Angaben im Postfach' },
-  { t: 'Nach dem Livegang', them: 'Projekt ist meist abgeschlossen', us: 'Cockpit mit Quelle und Status, Verbesserung nach echten Zahlen' },
-  { t: 'Preis', them: 'Stundensatz oder Paket', us: 'Festpreis nach dem Vertriebs-Check' },
-  { t: 'Ansprechpartner', them: 'Oft wechselnd je nach Phase', us: 'Ben Ulmer persönlich, vom Check bis zur Betreuung' },
+const weg = [
+  { t: 'Gefunden', p: 'Google und ChatGPT zeigen andere Betriebe.', s: 'Jede Leistung und Region bekommt eine eigene Seite, gebaut für Google, Maps und KI-Antworten.' },
+  { t: 'Überzeugt', p: 'Die Website sieht ordentlich aus, gibt aber keinen Grund, gerade Sie anzufragen.', s: 'Verkaufspsychologischer Aufbau: Projekte, Bewertungen und Antworten auf die häufigsten Bedenken.' },
+  { t: 'Angefragt', p: 'Anfragen kommen verstreut per Telefon, Mail und WhatsApp. Manche bleiben liegen.', s: 'Jede Anfrage kommt vorsortiert in Ihr Postfach, mit allen Angaben und Fotos.' },
+  { t: 'Im Blick', p: 'Niemand weiß, woher die guten Aufträge kommen.', s: 'Das Cockpit zeigt Quelle und Status jeder Anfrage.' },
 ];
 const refs = [
-  { id: 'sander', name: 'Sander Bauservice', branche: 'Bauhandwerk · Sanierung & Ausbau', img: '/referenzen/sander-desktop.jpg' },
-  { id: 'sima', name: 'SIMA Solutions', branche: 'Industrie · Spindeltechnik', img: '/referenzen/sima-desktop.jpg' },
+  { id: 'sander', name: 'Sander Bauservice', branche: 'Sanierung & Ausbau', img: '/referenzen/sander-desktop.jpg', mob: '/referenzen/sander-mobile.jpg', d: 'Viele Gewerke auf einen Blick, Einsatzgebiet mit Karte und ein Formular, das Anfragen vorsortiert.' },
+  { id: 'sima', name: 'SIMA Solutions', branche: 'Industrie · Spindeltechnik', img: '/referenzen/sima-desktop.jpg', mob: '/referenzen/sima-mobile.jpg', d: 'Komplexe Technik verständlich erklärt, mit klarem Weg von der Anfrage bis zur Rücklieferung.' },
 ];
-// Ausgeblendete Abschnitte (Inhalte gibt es auf den Unterseiten). Auf true setzen, um sie wieder zu zeigen.
-const showMore = false;
+const preise = [
+  { t: 'Das Anfrage-System', p: 'ab 5.000 €', href: '/leistungen/anfrage-system/', d: 'Der ganze Weg vom Klick bis ins Postfach.', l: ['Verkaufspsychologische Website', 'SEO und GEO', 'Anfragen direkt ins Postfach', 'Cockpit mit Quelle und Status'], main: true },
+  { t: 'Verkaufspsychologische Website', p: 'ab 3.000 €', href: '/leistungen/verkaufspsychologische-website/', d: 'Der Kern des Systems. Cockpit und Automatik lassen sich später ergänzen.' },
+  { t: 'Kundenportal', p: 'ab 3.000 €', href: '/leistungen/kundenportal/', d: 'Dokumente, Status und Freigaben an einem Ort, für die Zeit nach dem Auftrag.' },
+];
 ---
 <Base
   title="Websites mit System für den Mittelstand | Ben Ulmer Webdesign"
-  description="Verkaufspsychologische Websites mit SEO & GEO, Anfragen direkt ins Postfach und Cockpit. Für Betriebe mit 10–100 Mitarbeitern. Festpreis, Region Stuttgart."
+  description="Verkaufspsychologische Websites mit SEO & GEO, Anfragen direkt ins Postfach und Cockpit. Für Betriebe mit 10–100 Mitarbeitern. Ab 3.000 €, Region Stuttgart."
   schema={[faqSchema(faqs)]}
 >
-  <!-- HERO -->
-  <section class="hero grain">
+  <section class="hero">
     <div class="wrap hero__grid">
       <div class="hero__copy">
-        <p class="eyebrow">Webdesign &amp; Consulting · Region Stuttgart · deutschlandweit</p>
+        <p class="eyebrow">Webdesign · Region Stuttgart</p>
         <h1>Websites, die <em class="s">verkaufen</em>. Mit System.</h1>
-        <p class="lead">Verkaufspsychologische Websites für den Mittelstand: gefunden bei Google und in KI-Suchen, jede Anfrage direkt in Ihrem Postfach, alles im Blick im Cockpit. Für Betriebe mit 10 bis 100 Mitarbeitern.</p>
-        <div class="btn-row">
-          <a href="/kontakt/" class="btn btn--accent">Kostenloser Vertriebs-Check <span class="arrow" aria-hidden="true">→</span></a>
-          <a href="/leistungen/anfrage-system/" class="btn btn--ghost">So funktioniert das System</a>
+        <p class="lead">Verkaufspsychologische Websites für Handwerk und Mittelstand: gefunden bei Google und in KI-Suchen, jede Anfrage direkt in Ihrem Postfach.</p>
+        <div class="hero__cta">
+          <a href="/kontakt/" class="btn btn--accent">Kostenlosen Video-Check holen <span class="arrow" aria-hidden="true">→</span></a>
+          <p>Ich sehe mir Ihre Website an und schicke Ihnen in höchstens 2 Werktagen ein persönliches Video.</p>
         </div>
-        <p class="hero__note">Kostenlos und unverbindlich · 30 Minuten · Sie sehen danach, wo Ihnen heute Anfragen verloren gehen.</p>
       </div>
-      <div class="hero__visual">
-        <SiteMock trade="Ihr Handwerksbetrieb" items={['Wärmepumpe', 'Badsanierung', 'Heizungstausch', 'Kundendienst']} />
-      </div>
+      <VideoCheck />
     </div>
-    <div class="wrap">
-      <div class="hbar" data-reveal>
-        <ul class="hbar__facts" aria-label="Eckdaten">
-          <li><span class="hbar__n">01</span><strong>Komplett aus einer Hand</strong><small>Website, SEO, GEO, Automatik und Cockpit.</small></li>
-          <li><span class="hbar__n">02</span><strong>In wenigen Wochen live</strong><small>Ein Ansprechpartner, keine langen Schleifen.</small></li>
-          <li><span class="hbar__n">03</span><strong>Festpreis</strong><small>Verbindlich nach dem Vertriebs-Check.</small></li>
-        </ul>
-        <p class="hbar__trades">
-          <span class="hbar__l">Stark im Handwerk</span>
-          {gewerke.map((g) => <a href={`/webdesign-handwerker/${g.slug}/`} title={`Webdesign für ${g.name}`}>{shortName[g.slug] ?? g.name}</a>)}
-        </p>
+  </section>
+
+  <section class="section white" id="system">
+    <div class="wrap weg">
+      <div class="weg__head stack">
+        <h2>So wird aus einem Besucher eine <em class="s">Anfrage</em>.</h2>
+        <p class="lead">Aufträge gehen selten an der Arbeit verloren. Fast immer auf dem Weg vom ersten Klick bis zur Anfrage.</p>
+        <p class="weg__more"><a href="/leistungen/anfrage-system/" class="textlink">Das Anfrage-System im Detail →</a></p>
+      </div>
+      <div>
+        <ol class="weg__list" data-weg>
+          {weg.map((w, i) => (
+            <li>
+              <span class="weg__n">{i + 1}</span>
+              <h3>{w.t}</h3>
+              <p class="weg__p"><span class="sr-only">Heute oft: </span>{w.p}</p>
+              <p class="weg__s"><span class="sr-only">Mit System: </span>{w.s}</p>
+            </li>
+          ))}
+        </ol>
+        <details class="more">
+          <summary>Wie Sie bei Google und in KI-Suchen sichtbar werden</summary>
+          <div>
+            <p>Kunden suchen sehr konkret. Google und KI zeigen die Seite, die genau darauf antwortet. Darum bekommt jede wichtige Leistung, jeder Ort und jede Kundenfrage eine eigene Seite.</p>
+            <ul class="checks">
+              <li><b>SEO:</b> eigene Seiten für Leistungen und Orte</li>
+              <li><b>GEO:</b> klare Antworten, die KI-Systeme zitieren</li>
+              <li><b>Lokal:</b> Google-Profil und Bewertungen</li>
+            </ul>
+            <p><a href="/ratgeber/geo-sichtbar-in-chatgpt-und-ki-suche/" class="textlink">Wie GEO funktioniert →</a></p>
+          </div>
+        </details>
       </div>
     </div>
   </section>
 
-  <!-- PROBLEM -->
-  <section class="section">
+  <section class="section" id="projekte">
     <div class="wrap">
-      <div class="head head--split" data-reveal>
-        <div class="stack">
-          <p class="eyebrow">Die Ausgangslage</p>
-          <h2>Wo heute <em class="s">Aufträge</em> verloren gehen.</h2>
-        </div>
-        <p class="lead">Selten an der Arbeit selbst. Fast immer auf dem Weg vom ersten Klick bis zur Anfrage.</p>
-      </div>
-      <div class="cols3">
-        <article data-reveal>
-          <span class="num">01</span>
-          <h3>Nicht gefunden</h3>
-          <p>Google und ChatGPT zeigen andere Betriebe. Sie kommen gar nicht erst in die engere Wahl.</p>
-        </article>
-        <article data-reveal>
-          <span class="num">02</span>
-          <h3>Nicht überzeugt</h3>
-          <p>Die Website sieht ordentlich aus, gibt aber keinen Grund, gerade Sie anzufragen.</p>
-        </article>
-        <article data-reveal>
-          <span class="num">03</span>
-          <h3>Untergegangen</h3>
-          <p>Anfragen kommen verstreut per Telefon, Mail und WhatsApp. Manche bleiben liegen, und niemand weiß, was wirkt.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- UNTERSCHIED -->
-  <section class="section dark">
-    <div class="wrap">
-      <div class="head" data-reveal>
-        <p class="eyebrow">Das Anfrage-System</p>
-        <h2>Nicht nur eine Website. Ein <em class="s">System</em>, das verkauft.</h2>
-        <p class="lead">Vier Bausteine aus einer Hand. <a href="/leistungen/anfrage-system/" class="textlink">Mehr dazu →</a></p>
-      </div>
-      <div data-reveal><PathGraphic /></div>
-    </div>
-  </section>
-
-  <!-- LEISTUNGEN -->
-  <section class="section white">
-    <div class="wrap">
-      <div class="head head--split" data-reveal>
-        <div class="stack">
-          <p class="eyebrow">Leistungen</p>
-          <h2>Das System und seine <em class="s">Erweiterungen</em>.</h2>
-        </div>
-        <p class="lead">Im Zentrum steht das Anfrage-System. Alles andere baut darauf auf.</p>
-      </div>
-      <div class="grid grid--2">
-        {services.map((s) => (
-          <a class={`card svc${(s as any).tag ? ' svc--main' : ''}`} href={(s as any).href ?? `/leistungen/${s.slug}/`} data-reveal>
-            <div class="svc__top"><ServiceIcon name={s.slug} />{(s as any).tag && <span class="svc__tag">{(s as any).tag}</span>}<h3>{s.title}</h3></div>
-            {(s as any).tag ? <p class="svc__parts">Website · SEO &amp; GEO · Anfragen ins Postfach · Cockpit</p> : <p>{s.short}</p>}
-            <span class="more">Mehr erfahren <span aria-hidden="true">→</span></span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  {showMore && (<Fragment>
-  {/* HANDWERK */}
-  <section class="section">
-    <div class="wrap">
-      <div class="head head--split" data-reveal>
-        <div class="stack">
-          <p class="eyebrow">Schwerpunkt Handwerk</p>
-          <h2>Für Betriebe, die <em class="s">passende</em> Aufträge wollen.</h2>
-        </div>
-        <p class="lead">Weniger Preisvergleicher und Kleinstaufträge, mehr passende Kunden aus Ihrer Region. Mit den Kaufgründen Ihres Gewerks.</p>
-      </div>
-      <div class="trades2">
-        {gewerke.map((g) => (
-          <a class="trade" href={`/webdesign-handwerker/${g.slug}/`} data-reveal>
-            <TradeIcon icon={g.icon} />
-            <span class="trade__t">{g.name}</span>
-            <span class="trade__d">{g.leistungen.slice(0, 3).join(' · ')}</span>
-            <span class="trade__a" aria-hidden="true">→</span>
-          </a>
-        ))}
-      </div>
-      <p class="mt-2"><a href="/webdesign-handwerker/" class="textlink">Alles zu Webdesign für Handwerker →</a></p>
-    </div>
-  </section>
-  </Fragment>)}
-
-  <!-- SICHTBARKEIT -->
-  <section class="section">
-    <div class="wrap">
-      <div class="split">
-        <div class="stack" data-reveal>
-          <p class="eyebrow">Gefunden werden</p>
-          <h2>Sichtbar bei Google. Und dort, wo Kunden <em class="s">heute</em> fragen.</h2>
-          <p class="lead">Kunden fragen heute Google und ChatGPT. Ihre Website wird für beides gebaut.</p>
-          <ul class="checks">
-            <li><b>SEO:</b> eigene Seiten für Leistungen und Orte</li>
-            <li><b>GEO:</b> klare Antworten, die KI-Systeme zitieren</li>
-            <li><b>Lokal:</b> Google-Profil und Bewertungen</li>
-          </ul>
-          <div><a href="/ratgeber/geo-sichtbar-in-chatgpt-und-ki-suche/" class="textlink">Wie GEO funktioniert →</a></div>
-        </div>
-        <div data-reveal><SearchGraphic /></div>
-      </div>
-      <div class="struct" data-reveal>
-        <div class="struct__copy stack">
-          <p class="eyebrow">Seitenstruktur</p>
-          <h3 class="h-lg">Für jede Suche Ihrer Kunden die passende Seite.</h3>
-          <p class="muted">Kunden suchen sehr konkret. Google und KI zeigen die Seite, die genau darauf antwortet. Darum bekommt jede wichtige Leistung, jeder Ort und jede Kundenfrage eine eigene Seite.</p>
-        </div>
-        <StructureGraphic />
-      </div>
-    </div>
-  </section>
-
-  <!-- MESSBAR -->
-  <section class="section white">
-    <div class="wrap split">
-      <div data-reveal><MeasureGraphic /></div>
-      <div class="stack" data-reveal>
-        <p class="eyebrow">Postfach &amp; Cockpit</p>
-        <h2>Jede Anfrage im Postfach. Und alles im <em class="s">Cockpit</em>.</h2>
-        <p class="lead">Anfragen kommen sofort per E-Mail zu Ihnen. Im Cockpit sehen Sie dazu, woher sie kommen und was daraus wird.</p>
-        <ul class="checks">
-          <li>Sofort per E-Mail, mit allen Infos und Fotos</li>
-          <li>Auf Wunsch: automatische Bestätigung an Ihren Kunden</li>
-          <li>Quelle und Status jeder Anfrage, datenschutzfreundlich</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-{showMore && (<Fragment>
-  {/* VERGLEICH */}
-  <section class="section">
-    <div class="wrap">
-      <div class="head head--split" data-reveal>
-        <div class="stack">
-          <p class="eyebrow">Der Unterschied</p>
-          <h2>Mehr als eine <em class="s">schöne</em> Website.</h2>
-        </div>
-        <p class="lead">Viele Website-Projekte enden mit dem Livegang. Bei uns fängt dann die Arbeit am Vertrieb erst richtig an.</p>
-      </div>
-      <div class="cmp">
-        <div class="cmp__col cmp__col--them" data-reveal>
-          <p class="cmp__h">Übliches Website-Projekt</p>
-          <ul>
-            {compare.map((r) => (<li><small>{r.t}</small><span>{r.them}</span></li>))}
-          </ul>
-        </div>
-        <div class="cmp__col cmp__col--us" data-reveal>
-          <p class="cmp__h">Anfrage-System <em class="s">von Ben Ulmer</em></p>
-          <ul>
-            {compare.map((r) => (<li><small>{r.t}</small><span>{r.us}</span></li>))}
-          </ul>
-          <a href="/kontakt/" class="btn btn--accent cmp__btn">Kostenloser Vertriebs-Check <span class="arrow" aria-hidden="true">→</span></a>
-        </div>
-      </div>
-    </div>
-  </section>
-  </Fragment>)}
-
-  {showMore && (<Fragment>
-  {/* METHODE */}
-  <section class="section">
-    <div class="wrap">
-      <div class="head head--split" data-reveal>
-        <div class="stack">
-          <p class="eyebrow">Die Methode</p>
-          <h2>In drei Schritten zu Ihrem <em class="s">System</em>.</h2>
-        </div>
-        <p class="lead">Klarer Ablauf, fester Preis. Sie wissen immer, wo wir stehen.</p>
-      </div>
-      <ol class="steps">
-        {[
-          ['Vertriebs-Check', 'Kostenlos: Wir finden gemeinsam, wo heute Anfragen verloren gehen.'],
-          ['Umsetzung', 'Website, SEO, GEO, Automatik und Cockpit. Festpreis, in wenigen Wochen.'],
-          ['Betreuung', 'Wir halten alles am Laufen und verbessern anhand echter Zahlen.'],
-        ].map(([t, d], i) => (
-          <li data-reveal><span class="steps__n">0{i + 1}</span><h3>{t}</h3><p>{d}</p></li>
-        ))}
-      </ol>
-      <p class="mt-2"><a href="/methode/" class="textlink">Unsere Methode im Detail →</a></p>
-    </div>
-  </section>
-  </Fragment>)}
-
-  <!-- REFERENZEN -->
-  <section class="section">
-    <div class="wrap">
-      <div class="head head--split" data-reveal>
-        <div class="stack">
-          <p class="eyebrow">Referenzen</p>
-          <h2>Echte Betriebe, echte <em class="s">Websites</em>.</h2>
-        </div>
-        <p class="lead">Zwei Projekte aus Bauhandwerk und Industrie. Was wir jeweils umgesetzt haben, steht auf der Referenzseite.</p>
-      </div>
+      <div class="hd"><h2>Echte Betriebe, echte <em class="s">Websites</em>.</h2></div>
       <div class="grid grid--2">
         {refs.map((r) => (
-          <a class="card refc" href={`/referenzen/#${r.id}`} data-reveal>
-            <div class="refc__img"><img src={r.img} alt={`Website von ${r.name}`} loading="lazy" width="1440" height="900" /></div>
+          <a class="refc" href={`/referenzen/#${r.id}`} data-reveal>
+            <span class="refc__img">
+              <img src={r.img} alt={`Website von ${r.name}`} loading="lazy" width="1440" height="900" />
+              <img class="refc__m" src={r.mob} alt="" loading="lazy" width="390" height="844" />
+            </span>
             <span class="refc__b">{r.branche}</span>
             <h3>{r.name}</h3>
-            <span class="more">Projekt ansehen <span aria-hidden="true">→</span></span>
+            <p>{r.d}</p>
+            <span class="refc__a">Projekt ansehen →</span>
           </a>
         ))}
       </div>
     </div>
   </section>
 
-  {showMore && (<Fragment>
-  {/* RATGEBER */}
-  <section class="section">
+  <section class="section white" id="preise">
     <div class="wrap">
-      <div class="head head--split" data-reveal>
-        <div class="stack">
-          <p class="eyebrow">Ratgeber</p>
-          <h2>Wissen, das Ihnen <em class="s">vor</em> dem Gespräch hilft.</h2>
-        </div>
-        <p class="lead">Antworten auf die häufigsten Fragen von Unternehmern.</p>
-      </div>
-      <div class="rgl">
-        {articles.slice(0, 4).map((a, i) => (
-          <a class="rgl__row" href={`/ratgeber/${a.slug}/`} data-reveal>
-            <span class="rgl__n">0{i + 1}</span>
-            <h3>{a.title}</h3>
-            <span class="rgl__m">{a.readingTime} Min. <span aria-hidden="true">→</span></span>
+      <div class="hd"><h2>Was es <em class="s">kostet</em>.</h2><p class="lead">Den genauen Preis kennen Sie, bevor Sie zusagen: Sie bekommen ein schriftliches Angebot mit klarem Umfang.</p></div>
+      <div class="pr">
+        {preise.map((p) => (
+          <a class:list={['pr__c', { 'pr__c--main': p.main }]} href={p.href} data-reveal>
+            {p.main && <span class="pr__tag">Komplettsystem</span>}
+            <h3>{p.t}</h3>
+            <strong class="pr__p">{p.p}</strong>
+            <p>{p.d}</p>
+            {p.l && <ul class="checks">{p.l.map((x) => <li>{x}</li>)}</ul>}
+            <span class="pr__a">Was enthalten ist →</span>
           </a>
         ))}
       </div>
+      <p class="pr__x">Außerdem: <a href="/leistungen/meta-ads/">Meta Ads &amp; Lead-Kampagnen</a> und <a href="/webdesign-stuttgart/">Webdesign in Stuttgart</a></p>
+      <div class="tr">
+        <p><a href="/webdesign-handwerker/">Websites für Ihr Gewerk</a></p>
+        <ul>{gewerke.map((g) => <li><a href={`/webdesign-handwerker/${g.slug}/`} title={`Webdesign für ${g.name}`}>{shortName[g.slug] ?? g.name}</a></li>)}</ul>
+      </div>
     </div>
   </section>
-  </Fragment>)}
 
-  <!-- FAQ -->
-  <section class="section white">
-    <div class="wrap faq-grid">
+  <section class="section dark" id="ablauf">
+    <div class="wrap abl">
       <div class="stack">
-        <p class="eyebrow">FAQ</p>
+        <h2>So geht es <em class="s">los</em>.</h2>
+        <p class="lead">Ihr Ansprechpartner ist immer Ben Ulmer persönlich, vom ersten Video bis zur Betreuung.</p>
+        <a href="/kontakt/" class="btn btn--accent">Kostenlosen Video-Check holen <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <ol class="abl__l">
+        <li><b>1</b><div><h3>Sie bekommen Ihr Video</h3><p>Fünf kurze Fragen beantworten. In höchstens 2 Werktagen ist mein Video bei Ihnen.</p></div></li>
+        <li><b>2</b><div><h3>Wir telefonieren 15 Minuten</h3><p>Nur wenn Sie möchten. Sie sagen mir, welcher Punkt Ihnen am wichtigsten ist.</p></div></li>
+        <li><b>3</b><div><h3>Sie erhalten ein Angebot</h3><p>Schriftlich, mit Umfang, Preis und Zeitplan. Die Umsetzung dauert in der Regel wenige Wochen.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="wrap faqg">
+      <div class="stack">
         <h2>Häufige Fragen</h2>
-        <p class="muted">Weitere Antworten finden Sie im <a href="/faq/">FAQ</a>.</p>
-        <dl class="facts">
-          <div><dt>Anbieter</dt><dd>Ben Ulmer Webdesign &amp; Consulting, Region Stuttgart</dd></div>
-          <div><dt>Für</dt><dd>Betriebe mit 10 bis 100 Mitarbeitern, Handwerk und Mittelstand</dd></div>
-          <div><dt>Leistung</dt><dd>Anfrage-System: Website, SEO &amp; GEO, Anfragen ins Postfach, Cockpit</dd></div>
-          <div><dt>Preis</dt><dd>Festpreis nach dem kostenlosen Vertriebs-Check</dd></div>
-          <div><dt>Umsetzung</dt><dd>In wenigen Wochen, danach auf Wunsch laufende Betreuung</dd></div>
-        </dl>
+        <p class="muted">Weitere Antworten finden Sie im <a href="/faq/">FAQ</a> und in der <a href="/methode/">Methode</a>.</p>
       </div>
       <Faq faqs={faqs} />
     </div>
@@ -337,151 +155,85 @@ const showMore = false;
   <CtaBand />
 </Base>
 
-<style>
-  .hero { position: relative; isolation: isolate; }
-  .hero__glow { display: none; position: absolute; z-index: -1; inset: -20% -10% auto auto; width: min(900px, 90vw); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 60% 40%, rgba(59,91,219,.20), rgba(111,140,255,.08) 40%, transparent 68%); filter: blur(10px); pointer-events: none; animation: glow 14s ease-in-out infinite alternate; }
-  @keyframes glow { to { transform: translate(-6%, 8%) scale(1.08); } }
-  .hero__visual { position: relative; }
-  .hbar { margin-top: clamp(3.5rem, 2.5rem + 3vw, 5.5rem); border-top: 1px solid var(--ink); }
-  .hbar__facts { list-style: none; padding: 0; margin: 0; display: grid; }
-  @media (min-width: 860px) { .hbar__facts { grid-template-columns: repeat(3, 1fr); } }
-  .hbar__facts li { display: grid; grid-template-columns: auto 1fr; column-gap: .9rem; row-gap: .2rem; align-items: baseline; padding: 1.5rem 0; }
-  .hbar__facts li + li { border-top: 1px solid var(--line); }
-  @media (min-width: 860px) { .hbar__facts li { padding: 1.6rem 2rem 1.6rem 0; } .hbar__facts li + li { border-top: 0; border-left: 1px solid var(--line); padding-left: 2rem; } }
-  .hbar__n { grid-row: span 2; font-family: var(--serif); font-style: italic; font-size: 1.35rem; line-height: 1; color: var(--accent); }
-  .hbar__facts strong { font-size: 1.05rem; font-weight: 620; letter-spacing: -0.015em; line-height: 1.3; }
-  .hbar__facts small { color: var(--muted); font-size: .92rem; line-height: 1.55; }
-  .hbar__trades { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1.4rem; padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: .9rem; }
-  .hbar__l { font-size: .7rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-right: .4rem; }
-  .hbar__trades a { color: var(--muted); text-decoration: none; font-weight: 500; transition: color .2s; }
-  .hbar__trades a:hover { color: var(--accent); }
-
-  .chip { position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: .5rem; font-size: .78rem; font-weight: 600; padding: .5rem .85rem; border-radius: 99px; background: rgba(255,255,255,.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid var(--line); box-shadow: var(--shadow); white-space: nowrap; animation: float 7s ease-in-out infinite; }
-  .chip i { font-style: normal; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); color: #fff; font-size: .65rem; }
-  .chip--1 { left: -1.5rem; top: -1.1rem; animation-delay: -1s; }
-  .chip--2 { right: -1rem; top: -1.1rem; animation-delay: -2.5s; }
-  .chip--3 { right: 1.5rem; bottom: -2.6rem; animation-delay: -4.5s; }
-  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-  @media (max-width: 999px) { .chip--1 { left: .5rem; } .chip--2 { right: .5rem; } .chip--3 { right: .5rem; } }
-  @media (max-width: 1240px) and (min-width: 1000px) { .chip--1 { display: none; } }
-  @media (max-width: 560px) { .chip { display: none; } }
-  .h-lg { font-size: var(--step-3); line-height: 1.1; }
-  .path { margin-top: clamp(4rem, 3rem + 4vw, 6.5rem); padding-top: clamp(3rem, 2.5rem + 2vw, 4.5rem); border-top: 1px solid var(--line-dark); }
-  .struct { margin-top: clamp(4rem, 3rem + 4vw, 6.5rem); display: grid; gap: 2.5rem; align-items: center; padding: clamp(1.5rem, 1rem + 2.5vw, 3rem); border: 1px solid var(--line); border-radius: calc(var(--radius) * 1.5); background: var(--paper); }
-  @media (min-width: 1000px) { .struct { grid-template-columns: .85fr 1.15fr; gap: 4rem; } }
-
-  .hero { padding-block: clamp(3rem, 2rem + 4vw, 6rem) clamp(1rem, 0.5rem + 1vw, 1.5rem); overflow: hidden; }
-  .hero__grid { display: grid; gap: clamp(3rem, 2rem + 4vw, 5rem); align-items: center; }
-  @media (min-width: 1000px) { .hero__grid { grid-template-columns: 1fr 1.08fr; } }
-  .hero__copy { display: grid; gap: 1.6rem; }
-  .hero h1 { font-size: clamp(2.6rem, 1.8rem + 3.6vw, 4.9rem); }
-  .hero h1 em { color: var(--accent); }
-
-
-
-  .vs { display: grid; gap: 1rem; }
-  @media (min-width: 800px) { .vs { grid-template-columns: 1fr 1fr; } }
-  .vs__col { border: 1px solid var(--line-dark); border-radius: var(--radius); padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); display: grid; gap: 1.5rem; align-content: start; }
-  .vs__col--me { background: rgba(255,255,255,.04); border-color: rgba(111,140,255,.5); border-top: 3px solid var(--accent); }
-  .vs__h { font-size: var(--step-1); font-weight: 620; }
-  .vs .crosses li { color: #8794b0; }
-
-  .steps { list-style: none; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
-  .steps li { display: grid; grid-template-columns: 4rem 1fr; gap: 0.25rem 1.5rem; padding: 1.75rem 0; border-bottom: 1px solid var(--line); }
-  @media (min-width: 900px) { .steps li { grid-template-columns: 6rem 22rem 1fr; align-items: baseline; } }
-  .steps__n { font-family: var(--serif); font-style: italic; font-size: 2rem; color: var(--accent); line-height: 1; }
-  .steps p { color: var(--muted); grid-column: 2 / -1; }
-  @media (min-width: 900px) { .steps p { grid-column: auto; } }
-
-  .svc__top { display: flex; justify-content: space-between; gap: 1rem; align-items: start; flex-wrap: wrap; }
-  .svc__top { flex-direction: column; gap: 1.1rem; }
-  .svc--main { background: var(--navy); border-color: var(--navy); color: var(--on-dark); }
-  .svc--main p, .svc--main .svc__parts { color: var(--on-dark-muted); }
-  .svc--main .pill { background: transparent; border-color: var(--line-dark); color: var(--on-dark); }
-  .svc--main .more { color: #fff; }
-  a.svc--main:hover { border-color: var(--accent); }
-  @media (min-width: 720px) { .svc--main { grid-column: 1 / -1; } .svc--main p { max-width: 60ch; font-size: var(--step-1); } .svc--main h3 { font-size: var(--step-3); } }
-  .svc__parts { font-weight: 560; color: var(--ink-2); letter-spacing: -.01em; }
-  .svc__tag { align-self: start; font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); background: var(--white); border: 1px solid rgba(59,91,219,.35); padding: .3rem .7rem; border-radius: 99px; }
-  .svc__top :global(svg) { box-sizing: content-box; padding: 10px; border-radius: var(--radius); background: var(--paper); border: 1px solid var(--line); }
-  .trades2 { display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
-  .trade { position: relative; display: grid; grid-template-columns: 56px 1fr; gap: 0.2rem 1.1rem; align-items: center; padding: 1.3rem 1.4rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); text-decoration: none; transition: border-color .25s, transform .25s, box-shadow .25s; }
-  .trade:hover { border-color: var(--ink); }
-  .trade :global(.ti) { grid-row: span 2; }
-  .trade__t { font-weight: 640; font-size: var(--step-1); letter-spacing: -0.02em; line-height: 1.2; }
-  .trade__d { color: var(--muted); font-size: var(--step--1); padding-right: 1.5rem; }
-  .trade__a { position: absolute; right: 1.2rem; top: 50%; translate: 0 -50%; color: var(--accent); font-weight: 600; transition: transform .2s; }
-  .trade:hover .trade__a { transform: translateX(4px); }
-  @media (min-width: 1180px) {
-    .trades2 { grid-template-columns: repeat(5, 1fr); }
-    .trade { grid-template-columns: 1fr; align-content: start; gap: .5rem; padding: 1.4rem 1.3rem 1.5rem; }
-    .trade :global(.ti) { grid-row: auto; margin-bottom: .4rem; }
-    .trade__t { font-size: var(--step-0); }
-    .trade__d { padding-right: 0; }
-    .trade__a { top: 1.5rem; translate: none; }
+<script>
+  // Linie neben den vier Stationen wächst beim Scrollen mit. Ohne Skript ist sie einfach vollständig.
+  const w = document.querySelector<HTMLElement>('[data-weg]');
+  if (w) {
+    const items = Array.from(w.children) as HTMLElement[];
+    const upd = () => {
+      const r = w.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (innerHeight * 0.62 - r.top) / r.height));
+      w.style.setProperty('--p', String(p));
+      items.forEach((li) => li.classList.toggle('on', li.offsetTop <= p * r.height + 4));
+    };
+    w.classList.add('live'); upd();
+    addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd);
   }
-  .rg__c h3 { font-size: var(--step-1); }
-  .rg__m { font-size: var(--step--1); color: var(--accent); font-weight: 600; }
+</script>
 
+<style>
+  .hero { padding-block: clamp(1.6rem, .6rem + 4vw, 5.5rem) clamp(2.75rem, 1.5rem + 5vw, 6rem); }
+  .hero__grid { display: grid; gap: 2.25rem; align-items: center; }
+  @media (min-width: 1000px) { .hero__grid { grid-template-columns: 1fr 1fr; gap: 4.5rem; } }
+  .hero__copy { display: grid; gap: 1.15rem; }
+  .hero h1 { font-size: clamp(2.55rem, 1.7rem + 3.6vw, 4.7rem); }
+  .hero__cta { display: grid; gap: .8rem; justify-items: start; margin-top: .35rem; }
+  .hero__cta p { font-size: .95rem; line-height: 1.5; color: var(--muted); max-width: 44ch; }
+  @media (max-width: 640px) { .hero__cta { justify-items: stretch; } .hero__cta .btn, .abl .btn { width: 100%; min-height: 56px; } }
 
-  .split { display: grid; gap: 3rem; align-items: center; }
-  @media (min-width: 950px) { .split { grid-template-columns: 1.1fr 1fr; gap: 5rem; } }
-  .split .lead { max-width: 56ch; }
-  .trades { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-  .trades .pill { font-size: var(--step-0); padding: 0.7rem 1.2rem; }
+  .hd { display: grid; gap: 1rem; margin-bottom: clamp(1.75rem, 1rem + 3vw, 3.5rem); max-width: 760px; }
 
-  .price-teaser { border: 1px solid var(--line); background: var(--white); border-radius: calc(var(--radius) * 1.5); padding: clamp(2rem, 1.5rem + 3vw, 4rem); display: grid; gap: 2.5rem; }
-  @media (min-width: 900px) { .price-teaser { grid-template-columns: 1.2fr 1fr; align-items: center; } }
-  .price-teaser h2 { font-size: var(--step-3); }
-  .price-teaser__nums { display: grid; gap: 0; }
-  .price-teaser__nums { list-style: none; padding: 0; }
-  .price-teaser__nums li { display: grid; padding: 1rem 0; border-bottom: 1px solid var(--line); }
-  .price-teaser__nums li.nb { border: 0; padding-top: 1.5rem; }
-  .price-teaser__nums span { color: var(--muted); }
-  .price-teaser__nums strong { font-size: var(--step-1); letter-spacing: -0.02em; }
+  .weg { display: grid; gap: 2.25rem; }
+  @media (min-width: 950px) { .weg { grid-template-columns: 1fr 1.15fr; gap: 5rem; } .weg__head { position: sticky; top: 120px; align-self: start; } }
+  .weg__list { list-style: none; padding: 0; position: relative; display: grid; gap: 1.9rem; --p: 1; }
+  .weg__list::before, .weg__list::after { content: ''; position: absolute; left: 17px; top: 6px; bottom: 30px; width: 2px; background: var(--line); }
+  .weg__list::after { background: var(--accent); transform-origin: top; transform: scaleY(var(--p)); }
+  .weg__list li { position: relative; padding-left: 3.4rem; }
+  .weg__n { position: absolute; z-index: 1; left: 0; top: 0; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: var(--accent); color: #fff; box-shadow: 0 0 0 5px var(--white); transition: background .3s, color .3s; }
+  .live li:not(.on) .weg__n { background: var(--accent-soft); color: var(--accent); }
+  .weg__list h3 { font-size: 1.4rem; line-height: 36px; }
+  .weg__p { color: var(--muted); }
+  .weg__s { margin-top: .35rem; font-weight: 560; color: var(--ink); }
+  .more { margin-top: 2rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+  .more summary { cursor: pointer; list-style: none; padding: 1.05rem 3rem 1.05rem 1.2rem; font-weight: 600; position: relative; line-height: 1.35; }
+  .more summary::-webkit-details-marker { display: none; }
+  .more summary::after { content: '+'; position: absolute; right: 1.2rem; top: 50%; translate: 0 -50%; font-size: 1.5rem; font-weight: 400; color: var(--accent); }
+  .more[open] summary::after { content: '–'; }
+  .more > div { padding: 0 1.2rem 1.3rem; display: grid; gap: 1rem; color: var(--ink-2); }
 
-  .faq-grid { display: grid; gap: 3rem; }
-  @media (min-width: 950px) { .faq-grid { grid-template-columns: 1fr 1.6fr; gap: 5rem; } .faq-grid > .stack { position: sticky; top: 110px; align-self: start; } }
-  .rgl { border-top: 1px solid var(--line); }
-  .rgl__row { display: grid; grid-template-columns: 3rem 1fr auto; gap: 1rem; align-items: baseline; padding: 1.4rem 0; border-bottom: 1px solid var(--line); text-decoration: none; transition: color .2s; }
-  .rgl__row h3 { font-size: var(--step-1); letter-spacing: -.02em; line-height: 1.3; }
-  .rgl__n { font-family: var(--serif); font-style: italic; font-size: 1.3rem; color: var(--accent); }
-  .rgl__m { font-size: var(--step--1); color: var(--muted); white-space: nowrap; }
-  .rgl__row:hover h3 { color: var(--accent); }
-  .rgl__m span { display: inline-block; transition: transform .25s ease; }
-  .rgl__row:hover .rgl__m span { transform: translateX(4px); }
-  .rgl__row h3 { transition: color .2s, transform .3s ease; }
-  .rgl__row:hover h3 { transform: translateX(6px); }
-  .hero__note { font-size: var(--step--1); color: var(--muted); margin-top: -0.25rem; }
-  .cmp { display: grid; gap: 1.25rem; align-items: stretch; }
-  @media (min-width: 900px) { .cmp { grid-template-columns: 1fr 1.15fr; gap: 1.5rem; align-items: center; } }
-  .cmp__col { border-radius: var(--radius); padding: clamp(1.5rem, 1.2rem + 1.5vw, 2.5rem); }
-  .cmp__col ul { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; }
-  .cmp__col li { display: grid; gap: .2rem; padding: .95rem 0 .95rem 2.1rem; position: relative; border-top: 1px solid var(--line); }
-  .cmp__col li small { font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-  .cmp__h { font-size: var(--step-1); font-weight: 620; letter-spacing: -.02em; }
-  .cmp__col--them { background: var(--white); border: 1px solid var(--line); }
-  .cmp__col--them .cmp__h { color: var(--muted); }
-  .cmp__col--them li span { color: var(--muted); }
-  .cmp__col--them li::before { content: ''; position: absolute; left: .25rem; top: 1.55rem; width: .75rem; height: 1.5px; background: #b8c1d4; }
-  .cmp__col--us { background: var(--navy); color: var(--on-dark); box-shadow: var(--shadow-lg); }
-  @media (min-width: 900px) { .cmp__col--us { padding-block: clamp(2rem, 1.5rem + 2vw, 3rem); } }
-  .cmp__col--us .cmp__h { color: #fff; font-size: var(--step-2); }
-  .cmp__col--us .cmp__h em.s { color: var(--accent-2); }
-  .cmp__col--us li { border-top-color: var(--line-dark); }
-  .cmp__col--us li small { color: var(--on-dark-soft); }
-  .cmp__col--us li span { color: #fff; font-weight: 520; }
-  .cmp__col--us li::before { content: ''; position: absolute; left: 0; top: 1.05rem; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/68% no-repeat; }
-  .cmp__btn { margin-top: 1.75rem; }
-  .refc { padding: 0; gap: .5rem; }
-  .refc__img { aspect-ratio: 16 / 9; overflow: hidden; border-bottom: 1px solid var(--line); }
-  .refc__img img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .6s ease; }
-  .refc:hover .refc__img img { transform: scale(1.02); }
-  .refc__b, .refc h3, .refc .more { margin-inline: clamp(1.25rem, 1rem + 1vw, 1.75rem); }
-  .refc__b { margin-top: .75rem; font-size: var(--step--1); color: var(--muted); }
-  .refc .more { margin-bottom: 1.5rem; }
-  .facts { margin-top: 2rem; display: grid; gap: .8rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
-  .facts div { display: grid; gap: .1rem; }
-  .facts dt { font-size: var(--step--1); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 560; }
-  .facts dd { margin: 0; font-weight: 520; }
+  .refc { display: grid; gap: .45rem; align-content: start; text-decoration: none; }
+  .refc__img { position: relative; display: block; margin-bottom: .8rem; padding-bottom: 1.25rem; }
+  .refc__img img:first-child { width: 100%; aspect-ratio: 1389 / 800; object-fit: cover; object-position: left top; border-radius: var(--radius); border: 1px solid var(--line); }
+  .refc__m { position: absolute; right: 14px; bottom: 0; width: 21%; aspect-ratio: 9 / 18; object-fit: cover; object-position: top; border-radius: 12px; border: 4px solid var(--navy); background: var(--navy); }
+  .refc__b { font-size: .92rem; color: var(--muted); }
+  .refc p { color: var(--ink-2); max-width: 46ch; }
+  .refc__a, .pr__a { font-weight: 600; color: var(--accent); margin-top: .2rem; }
+  .refc:hover h3 { color: var(--accent); }
+
+  .pr { display: grid; gap: 1rem; }
+  @media (min-width: 900px) { .pr { grid-template-columns: 1.25fr 1fr 1fr; gap: 1.25rem; } }
+  .pr__c { display: flex; flex-direction: column; gap: .6rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: calc(var(--radius) * 1.3); background: var(--paper); text-decoration: none; }
+  .pr__c h3 { font-size: 1.3rem; } .pr__c > p { color: var(--muted); }
+  .pr__c:hover { border-color: var(--accent); }
+  .pr__p { font-size: 2rem; letter-spacing: -.04em; line-height: 1.1; }
+  .pr__a { margin-top: auto; padding-top: .5rem; }
+  .pr__c--main { background: var(--navy); border-color: var(--navy); color: #fff; } .pr__c--main > p { color: var(--on-dark-muted); } .pr__c--main .pr__a { color: #b7c5ff; }
+  .pr__c--main .checks { margin-top: .3rem; gap: .5rem; }
+  .pr__tag { align-self: start; font-size: .82rem; font-weight: 600; background: rgba(111,140,255,.2); color: #cdd7ff; padding: .25rem .7rem; border-radius: 99px; }
+  .pr__x { margin-top: 1.4rem; color: var(--muted); } .pr__x a { color: var(--ink); font-weight: 560; }
+  .tr { margin-top: 1.6rem; padding-top: 1.4rem; border-top: 1px solid var(--line); display: grid; gap: .9rem; }
+  .tr p a { font-weight: 600; } .tr ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .tr li a { display: block; padding: .5rem .9rem; border-radius: 99px; background: var(--paper); border: 1px solid var(--line); text-decoration: none; font-size: .95rem; font-weight: 520; }
+  .tr li a:hover { border-color: var(--accent); color: var(--accent); }
+
+  .abl { display: grid; gap: 2.25rem; }
+  @media (min-width: 950px) { .abl { grid-template-columns: 1fr 1.15fr; gap: 5rem; align-items: center; } }
+  .abl .btn { margin-top: 1.6rem; }
+  .abl__l { list-style: none; padding: 0; display: grid; }
+  .abl__l li { display: grid; grid-template-columns: 2.6rem 1fr; gap: .8rem; padding: 1.25rem 0; border-top: 1px solid var(--line-dark); }
+  .abl__l li:last-child { border-bottom: 1px solid var(--line-dark); }
+  .abl__l b { font: italic 400 2rem/1 var(--serif); color: var(--accent-2); } .abl__l h3 { font-size: 1.25rem; } .abl__l p { color: var(--on-dark-muted); margin-top: .35rem; }
+
+  .faqg { display: grid; gap: 1.75rem; }
+  @media (min-width: 950px) { .faqg { grid-template-columns: 1fr 1.6fr; gap: 5rem; } }
 </style>

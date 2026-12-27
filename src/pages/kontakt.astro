@@ -4,8 +4,8 @@ import { site } from '../data/site';
 const crumbs = [{ name: 'Kontakt', path: '/kontakt/' }];
 ---
 <Base
-  title="Kontakt – Kostenlosen Vertriebs-Check anfordern"
-  description="Kostenlosen Vertriebs-Check anfordern: Ben Ulmer analysiert Ihre Website und schickt Ihnen ein persönliches Video mit ehrlicher Bewertung, per WhatsApp oder E-Mail."
+  title="Kontakt – Kostenlosen Video-Check anfordern"
+  description="Kostenlosen Video-Check anfordern: Ben Ulmer analysiert Ihre Website und schickt Ihnen ein persönliches Video mit ehrlicher Bewertung, per WhatsApp oder E-Mail."
   crumbs={crumbs}
   pageType="ContactPage"
 >
@@ -13,15 +13,14 @@ const crumbs = [{ name: 'Kontakt', path: '/kontakt/' }];
     <div class="wrap kt__grid">
       <div class="kt__side">
         <nav class="crumbs" aria-label="Brotkrümelnavigation"><ol><li><a href="/">Start</a></li><li aria-current="page">Kontakt</li></ol></nav>
-        <p class="eyebrow" style="margin-top:3rem">Kontakt</p>
-        <h1>Lassen Sie uns über Ihre <em class="s">Ziele</em> sprechen.</h1>
-        <p class="lead">Beantworten Sie ein paar kurze Fragen und nennen Sie Ihre Website. Ich sehe sie mir genau an und schicke Ihnen ein persönliches Video: was schon gut ist und wo Ihnen heute Anfragen verloren gehen.</p>
+                <h1>Wo verliert Ihre Website <em class="s">Anfragen</em>? Ich zeige es Ihnen im Video.</h1>
+        <p class="lead">Fünf kurze Fragen, dann sehe ich mir Ihre Website an. Ihr persönliches Video kommt in höchstens 2 Werktagen, kostenlos.</p>
         <ol class="kt__next">
           <li><strong>Fünf kurze Fragen</strong><span>dauert etwa eine Minute</span></li>
-          <li><strong>Ich analysiere Ihre Website</strong><span>persönlich, nicht automatisiert</span></li>
-          <li><strong>Ihr Video-Check</strong><span>kostenlos per WhatsApp oder E-Mail</span></li>
-          <li><strong>Kurzes Gespräch</strong><span>wenn es für beide passt</span></li>
+                    <li><strong>Ihr persönliches Video</strong><span>in höchstens 2 Werktagen per WhatsApp oder E-Mail</span></li>
+          <li><strong>15 Minuten Gespräch</strong><span>nur wenn Sie möchten</span></li>
         </ol>
+        <div class="kt__price"><p>Websites und Kundenportale ab 3.000 €, das komplette Anfrage-System ab 5.000 €.</p><p>Umgesetzt unter anderem für <a href="/referenzen/">Sander Bauservice und SIMA Solutions</a>.</p></div>
         <div class="kt__direct">
           <p class="muted">Lieber direkt?</p>
           <a href={`mailto:${site.email}`}>{site.email}</a>
@@ -30,7 +29,7 @@ const crumbs = [{ name: 'Kontakt', path: '/kontakt/' }];
       </div>
 
       <div class="kt__fx">
-        <iframe id="fx" src="/start/?embed=1" title="Formular: Vertriebs-Check anfragen" loading="eager"></iframe>
+        <iframe id="fx" src="/start/?embed=1" title="Formular: Video-Check anfordern" loading="eager"></iframe>
         <noscript><p class="kt__safe">Bitte aktivieren Sie JavaScript oder schreiben Sie direkt an <a href={`mailto:${site.email}`}>{site.email}</a>.</p></noscript>
       </div>
     </div>
@@ -59,6 +58,7 @@ const crumbs = [{ name: 'Kontakt', path: '/kontakt/' }];
   .kt__next li { counter-increment: s; display: grid; grid-template-columns: 2.25rem 1fr; column-gap: 1rem; }
   .kt__next li::before { content: counter(s); grid-row: span 2; width: 2.25rem; height: 2.25rem; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-weight: 600; font-size: 0.9rem; background: var(--white); }
   .kt__next span { color: var(--muted); font-size: var(--step--1); }
+  .kt__price { display: grid; gap: .5rem; color: var(--ink-2); }
   .kt__direct { display: grid; gap: 0.3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
   .kt__direct a { font-weight: 560; font-size: var(--step-1); text-decoration: none; }
   .kt__fx { position: relative; scroll-margin-top: 100px; }
@@ -67,11 +67,13 @@ const crumbs = [{ name: 'Kontakt', path: '/kontakt/' }];
     .kt { padding-top: 1rem; }
     .kt__grid { display: flex; flex-direction: column; align-items: stretch; gap: 1rem; }
     .kt__side { display: contents; }
-    .kt__side .eyebrow, .kt__side .lead { display: none; }
-    .kt__side h1 { order: 1; font-size: clamp(1.75rem, 1.2rem + 3vw, 2.4rem); margin-top: 0.5rem; }
+    .kt__side .crumbs { display: none; }
+    .kt__side .lead { order: 1; font-size: 1.02rem; margin-bottom: .4rem; }
+    .kt__price { order: 4; margin-top: 1.25rem; }
+    .kt__side h1 { order: 1; font-size: clamp(1.7rem, 1.1rem + 2.7vw, 2.4rem); line-height: 1.12; }
     .kt__fx { order: 2; }
     .kt__next { order: 3; margin-top: 1.5rem; }
-    .kt__direct { order: 4; }
+    .kt__direct { order: 5; }
   }
   .kt__fx iframe { display: block; width: 100%; height: 760px; border: 0; background: transparent; color-scheme: light; }
   .kt__safe { font-size: var(--step--1); color: var(--muted); text-align: center; }

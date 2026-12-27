@@ -58,7 +58,7 @@ const crumbs = [{ name: 'Referenzen', path: '/referenzen/' }];
   crumbs={crumbs}
   pageType="CollectionPage"
 >
-  <PageHero eyebrow="Referenzen" title="Websites, die wir <em>gebaut</em> haben." lead="Zwei Betriebe, zwei Aufgaben: ein Bauhandwerker mit vielen Gewerken und ein Industriespezialist mit erklärungsbedürftiger Technik." crumbs={crumbs} />
+  <PageHero eyebrow="Referenzen" title="Websites, die ich <em>gebaut</em> habe." lead="Zwei Betriebe, zwei Aufgaben: ein Bauhandwerker mit vielen Gewerken und ein Industriespezialist mit erklärungsbedürftiger Technik." crumbs={crumbs} />
 
   {cases.map((c, i) => (
     <section class={`section ref ${i % 2 ? 'white' : ''}`} id={c.id} style={i === 0 ? 'padding-top:0' : ''}>
@@ -82,7 +82,7 @@ const crumbs = [{ name: 'Referenzen', path: '/referenzen/' }];
             <p>{c.aufgabe}</p>
           </div>
           <div>
-            <h3>Unsere Umsetzung</h3>
+            <h3>Die Umsetzung</h3>
             <ul class="checks">{c.umsetzung.map((u) => <li>{u}</li>)}</ul>
           </div>
           <a class="btn btn--ghost" href={c.url} target="_blank" rel="noopener" style="align-self:flex-start">Website ansehen <span aria-hidden="true">↗</span></a>

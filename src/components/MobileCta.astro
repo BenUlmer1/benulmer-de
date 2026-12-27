@@ -1,0 +1,26 @@
+---
+// Fester Knopf am unteren Rand (nur Handy). Erscheint, sobald der erste Knopf aus dem Bild ist,
+// und verschwindet bei Cookie-Hinweis, Abschluss-Aufruf und Footer.
+---
+<div class="mc" id="mc" aria-hidden="true" inert><a href="/kontakt/" class="btn btn--accent">Kostenlosen Video-Check holen <span class="arrow" aria-hidden="true">→</span></a></div>
+<script>
+  const mc = document.getElementById('mc') as HTMLElement;
+  const cb = document.getElementById('cb');
+  const near = new Set<Element>();
+  const upd = () => {
+    const on = scrollY > innerHeight * 0.75 && near.size === 0 && (!cb || cb.hidden);
+    mc.classList.toggle('on', on); mc.inert = !on; mc.setAttribute('aria-hidden', String(!on));
+  };
+  const io = new IntersectionObserver((es) => { es.forEach((e) => e.isIntersecting ? near.add(e.target) : near.delete(e.target)); upd(); });
+  document.querySelectorAll('.band, .ftr, [data-hide-mc]').forEach((e) => io.observe(e));
+  if (cb) new MutationObserver(upd).observe(cb, { attributes: true, attributeFilter: ['hidden'] });
+  addEventListener('scroll', upd, { passive: true }); upd();
+</script>
+<style>
+  .mc { display: none; }
+  @media (max-width: 760px) {
+    .mc { display: block; position: fixed; z-index: 45; left: 0; right: 0; bottom: 0; padding: .7rem var(--gutter) calc(.7rem + env(safe-area-inset-bottom)); background: rgba(255,255,255,.94); border-top: 1px solid var(--line); transform: translateY(110%); visibility: hidden; transition: transform .3s ease, visibility 0s .3s; }
+    .mc.on { transform: none; visibility: visible; transition: transform .3s ease; }
+    .mc .btn { width: 100%; min-height: 52px; }
+  }
+</style>

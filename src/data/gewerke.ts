@@ -25,7 +25,7 @@ export type Gewerk = {
 
 const common = {
   noPromise:
-    'Eine bestimmte Zahl an Anfragen kann seriös niemand zusagen, denn sie hängt auch von Markt, Region und Angebot ab. Was wir zusagen: eine Website, die konsequent auf passende Anfragen ausgelegt ist, ein klar vereinbartes Ziel und Messung ab dem ersten Tag.',
+    'Eine bestimmte Zahl an Anfragen kann seriös niemand zusagen, denn sie hängt auch von Markt, Region und Angebot ab. Was ich zusage: eine Website, die konsequent auf passende Anfragen ausgelegt ist, ein klar vereinbartes Ziel und Messung ab dem ersten Tag.',
 };
 
 export const gewerke: Gewerk[] = [
@@ -168,7 +168,7 @@ export const gewerke: Gewerk[] = [
     leistungen: ['Dachsanierung', 'Dachdämmung', 'Dachfenster', 'Flachdach', 'Reparatur & Sturmschaden', 'Zimmerei & Holzbau'],
     faqs: [
       { q: 'Wie bekomme ich mehr Anfragen für Sanierungen statt Reparaturen?', a: 'Indem Sanierung und Dämmung eigene, ausführliche Seiten bekommen, die Ablauf, Nutzen und Förderung erklären und mit Projekten belegen. Reparaturen bekommen einen eigenen, kurzen Weg. So landen die Anfragen dort, wo sie hingehören.' },
-      { q: 'Brauche ich professionelle Fotos?', a: 'Gute Fotos machen bei Dachprojekten viel aus. Oft reichen gut geplante Aufnahmen von Baustellen und Team. Auf Wunsch organisieren wir einen Fotografen oder Drohnenaufnahmen.' },
+      { q: 'Brauche ich professionelle Fotos?', a: 'Gute Fotos machen bei Dachprojekten viel aus. Oft reichen gut geplante Aufnahmen von Baustellen und Team. Auf Wunsch organisiere ich einen Fotografen oder Drohnenaufnahmen.' },
       { q: 'Kann ich Projekte später selbst ergänzen?', a: 'Ja. Auf Wunsch bekommt die Website einen einfachen Bereich, in dem Sie neue Projekte mit Bildern selbst einstellen können.' },
       { q: 'Können Sie garantieren, dass mehr Sanierungsanfragen kommen?', a: common.noPromise },
     ],
@@ -280,7 +280,7 @@ export const gewerke: Gewerk[] = [
     h1: 'Websites für <em>Bauunternehmen</em>, die verkaufen.',
     lead: 'Für Bau- und Sanierungsbetriebe, bei denen jede Anfrage ein großes Projekt sein kann und Vertrauen alles entscheidet.',
     tldr:
-      'Ben Ulmer entwickelt Websites für Bauunternehmen und Sanierungsbetriebe. Schwerpunkte sind Seiten für Neubau, Umbau, Kernsanierung und Gewerbebau, ein transparenter Ablauf vom Vertriebs-Check bis zur Übergabe, Referenzprojekte mit Fakten, eine Anfragestrecke mit Projektdaten und ein Recruiting-Bereich für Bauarbeiter, Poliere und Azubis.',
+      'Ben Ulmer entwickelt Websites für Bauunternehmen und Sanierungsbetriebe. Schwerpunkte sind Seiten für Neubau, Umbau, Kernsanierung und Gewerbebau, ein transparenter Ablauf vom Video-Check bis zur Übergabe, Referenzprojekte mit Fakten, eine Anfragestrecke mit Projektdaten und ein Recruiting-Bereich für Bauarbeiter, Poliere und Azubis.',
     problems: [
       'Bauherren haben Angst vor Kostenexplosion und Verzögerung',
       'Referenzen zeigen Bilder, aber keine Fakten zum Projekt',
@@ -290,7 +290,7 @@ export const gewerke: Gewerk[] = [
     ],
     solutions: [
       'Eigene Seiten für Neubau, Umbau, Sanierung und Gewerbebau',
-      'Transparenter Ablauf vom Vertriebs-Check bis zur Übergabe',
+      'Transparenter Ablauf vom Video-Check bis zur Übergabe',
       'Referenzprojekte mit Fakten, Bildern und Kundenstimme',
       'Anfragestrecke mit Projektart, Ort, Plänen und Zeitraum',
       'Recruiting-Seite für Baustelle, Bauleitung und Ausbildung',

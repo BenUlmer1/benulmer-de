@@ -118,7 +118,7 @@ const four = items.slice(0, 4);
         note.classList.remove('on'); await sleep(700);
       }
     };
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) loop(); }), { threshold: 0.3 });
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) loop(); }), { threshold: 0.1 });
     io.observe(fig);
   });
 </script>
@@ -192,7 +192,7 @@ const four = items.slice(0, 4);
   .hm__nh small { font-size: .52rem; color: #4b5563; }
   .hm__nt > b { font-weight: 650; }
   .hm__nt > small { color: #374151; font-size: .56rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  @media (max-width: 640px) { .hm { padding-right: 0; display: flex; flex-direction: column; } .hm__phone { position: relative; right: auto; bottom: auto; width: 140px; margin: -56px 8px 0 auto; order: 2; } .hm figcaption { order: 3; } }
+  @media (max-width: 640px) { .hm { padding-right: 0; display: flex; flex-direction: column; } .hm__phone { display: none; } .hm figcaption { order: 3; } }
   .hm figcaption { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-size: .75rem; color: var(--muted); }
   .hm figcaption span { display: inline-flex; align-items: center; gap: .4rem; }
   .hm figcaption i { font-style: normal; display: inline-grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; background: var(--accent); color: #fff; font-size: .62rem; font-weight: 700; }

@@ -65,6 +65,7 @@ import Logo from './Logo.astro';
   .ftr__grid { display: grid; gap: 2.5rem; padding-block: 3.5rem; grid-template-columns: 1fr; }
   @media (min-width: 600px) and (max-width: 999px) { .ftr__grid { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 1000px) { .ftr__grid { grid-template-columns: 1.5fr 1fr 1fr 1fr 1.2fr; } }
+  @media (max-width: 599px) { .ftr { padding-top: 2.5rem; } .ftr__grid { grid-template-columns: 1fr 1fr; gap: 2rem 1.25rem; padding-block: 1.5rem 2rem; } .ftr__about, .ftr__grid > div:last-child { grid-column: 1 / -1; } }
   .ftr__about { display: grid; gap: 0.75rem; max-width: 36ch; }
   .ftr__h { font-size: var(--step--1); text-transform: uppercase; letter-spacing: 0.08em; color: #8794b0; margin-bottom: 1rem; }
   .ftr ul { list-style: none; padding: 0; display: grid; gap: 0.55rem; }

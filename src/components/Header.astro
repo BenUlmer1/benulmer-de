@@ -15,7 +15,7 @@ const path = Astro.url.pathname;
         ))}
       </ul>
     </nav>
-    <a href="/kontakt/" class="btn btn--accent hdr__cta">Vertriebs-Check <span class="arrow" aria-hidden="true">→</span></a>
+    <a href="/kontakt/" class="btn btn--accent hdr__cta">Video-Check <span class="arrow" aria-hidden="true">→</span></a>
     <details class="mnav">
       <summary aria-label="Menü öffnen"><span></span><span></span></summary>
       <div class="mnav__panel">
@@ -23,7 +23,7 @@ const path = Astro.url.pathname;
           {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
           <li><a href="/kontakt/">Kontakt</a></li>
         </ul>
-        <a href="/kontakt/" class="btn btn--accent">Kostenloser Vertriebs-Check <span class="arrow">→</span></a>
+        <a href="/kontakt/" class="btn btn--accent">Kostenlosen Video-Check holen <span class="arrow">→</span></a>
       </div>
     </details>
   </div>
@@ -48,5 +48,5 @@ const path = Astro.url.pathname;
   .mnav__panel ul { list-style: none; padding: 0; }
   .mnav__panel li a { display: block; padding: 0.85rem 0; font-size: 1.4rem; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; border-bottom: 1px solid var(--line); }
   @media (max-width: 1080px) { .hdr__nav { display: none; } .hdr__cta { margin-left: auto; } .mnav { display: block; margin-left: 0; } }
-  @media (max-width: 640px) { .hdr__cta { display: none; } .mnav { margin-left: auto; } }
+  @media (max-width: 640px) { .hdr__cta { display: none; } .mnav { margin-left: auto; } .hdr__in { height: 64px; } .mnav__panel { top: 64px; } .hdr { background: var(--paper); } }
 </style>

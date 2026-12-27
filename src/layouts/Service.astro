@@ -17,6 +17,7 @@ interface Props {
   serviceName: string;
   serviceType?: string;
   angebotNote?: string;
+  preis?: string;
   problemTitle: string;
   problems: string[];
   solutionTitle: string;
@@ -38,7 +39,7 @@ const hasVis = Astro.slots.has('visual');
 >
   <PageHero eyebrow={p.eyebrow} title={p.h1} lead={p.lead} crumbs={p.crumbs}>
     <div class="btn-row">
-      <a href="/kontakt/" class="btn btn--accent">Kostenloser Vertriebs-Check <span class="arrow" aria-hidden="true">→</span></a>
+      <a href="/kontakt/" class="btn btn--accent">Kostenlosen Video-Check holen <span class="arrow" aria-hidden="true">→</span></a>
       <a href="#leistungsumfang" class="btn btn--ghost">Leistungsumfang</a>
     </div>
     {hasVis
@@ -93,9 +94,9 @@ const hasVis = Astro.slots.has('visual');
       </div>
       <aside class="price" data-reveal>
         <p class="eyebrow">Ihr Angebot</p>
-        <p class="price__num">Festpreis.</p>
-        <p class="muted" set:html={p.angebotNote ?? 'Nach dem kostenlosen Vertriebs-Check erhalten Sie ein verbindliches Festpreisangebot, zugeschnitten auf Ihr Ziel. Keine Stundenzettel, keine Nachträge.'} />
-        <a href="/kontakt/" class="btn btn--accent">Vertriebs-Check vereinbaren <span class="arrow" aria-hidden="true">→</span></a>
+        <p class="price__num">{p.preis ?? 'ab 3.000 €'}</p>
+        <p class="muted" set:html={p.angebotNote ?? 'Erst bekommen Sie Ihren kostenlosen Video-Check, dann sprechen wir kurz. Danach erhalten Sie ein schriftliches Angebot mit klarem Umfang.'} />
+        <a href="/kontakt/" class="btn btn--accent">Kostenlosen Video-Check holen <span class="arrow" aria-hidden="true">→</span></a>
       </aside>
     </div>
   </section>

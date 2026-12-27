@@ -32,4 +32,4 @@ Vor dem Livegang: alle `TODO` suchen und ersetzen (`grep -rn TODO src`).
 
 ## Gewerke-Seiten
 
-Die Seiten unter `/webdesign-handwerker/<gewerk>/` werden aus `src/data/gewerke.ts` erzeugt. Neues Gewerk = neuer Eintrag dort (eigene Inhalte, keine Kopien). Regeln: keine Garantien, keine Zeitzusagen, keine Preise.
+Die Seiten unter `/webdesign-handwerker/<gewerk>/` werden aus `src/data/gewerke.ts` erzeugt. Neues Gewerk = neuer Eintrag dort (eigene Inhalte, keine Kopien). Regeln: keine Garantien, keine Zeitzusagen. Preise nur als „ab 3.000 €“ / „ab 5.000 €“.

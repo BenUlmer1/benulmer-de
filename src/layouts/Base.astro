@@ -39,6 +39,8 @@ const graph = {
   ],
 };
 import ConsentBanner from '../components/ConsentBanner.astro';
+import MobileCta from '../components/MobileCta.astro';
+const showCta = !['/kontakt/', '/danke/', '/impressum/', '/datenschutz/'].includes(Astro.url.pathname);
 ---
 <!doctype html>
 <html lang="de">
@@ -75,7 +77,6 @@ import ConsentBanner from '../components/ConsentBanner.astro';
   <meta name="geo.placename" content={site.address.city} />
 
   <script type="application/ld+json" set:html={JSON.stringify(graph)} />
-  <script is:inline>document.documentElement.classList.add('js')</script>
   {site.plausibleDomain && (
     <>
       <script is:inline defer data-domain={site.plausibleDomain} src="https://plausible.io/js/script.outbound-links.tagged-events.js"></script>
@@ -91,20 +92,17 @@ import ConsentBanner from '../components/ConsentBanner.astro';
   </main>
   <Footer />
   <ConsentBanner />
+  {showCta && <MobileCta />}
   <script>
     // Sanftes Einblenden beim Scrollen (progressive enhancement, ohne Bibliothek)
-    const els = document.querySelectorAll('[data-reveal]');
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }),
-      { rootMargin: '0px 0px -8% 0px' }
-    );
-    // Geschwister nacheinander einblenden (dezent gestaffelt)
-    els.forEach((el) => {
-      const sib = Array.from(el.parentElement?.children || []).filter((c) => c.hasAttribute('data-reveal'));
-      const i = sib.indexOf(el);
-      if (sib.length > 1 && i > 0) (el as HTMLElement).style.transitionDelay = `${Math.min(i, 5) * 90}ms`;
-      io.observe(el);
-    });
+    // Was schon zu sehen ist, wird nie versteckt. Einblenden beginnt, sobald ein Element den Bildschirm berührt.
+    const els = document.querySelectorAll<HTMLElement>('[data-reveal]');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => entries.forEach((e) => { if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('in'); io.unobserve(e.target); } })
+      );
+      els.forEach((el) => { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('rv'); io.observe(el); } });
+    }
     // Schnörkelwörter: feine Linie zeichnet sich darunter ein
     const ems = document.querySelectorAll('h1 em.s, h2 em.s, h1 em, .pg__t em.s');
     const io2 = new IntersectionObserver(

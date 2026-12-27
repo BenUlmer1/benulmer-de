@@ -18,6 +18,11 @@ export async function handleAnfrage(request, env) {
   if (env.MAIL && env.MAIL_TO) {
     try { await sendeBenachrichtigung(env, data, created); } catch (e) { console.log('Mailversand fehlgeschlagen', e && e.message); }
   }
+  // Bestätigung an den Absender. Nur aktiv, wenn die Variable BESTAETIGUNG auf "an" steht und
+  // Cloudflare an fremde Adressen senden darf. Ein Fehler hier stört die Anfrage nie.
+  if (env.MAIL && env.BESTAETIGUNG === 'an') {
+    try { await sendeBestaetigung(env, data); } catch (e) { console.log('Bestätigung fehlgeschlagen', e && e.message); }
+  }
   return Response.redirect(new URL('/danke/', request.url), 303);
 }
 
@@ -26,6 +31,7 @@ export async function handleAnfrage(request, env) {
 const LABELS = [
   ['name', 'Name'], ['firma', 'Firma'], ['email', 'E-Mail'], ['telefon', 'Telefon'], ['website', 'Website'],
   ['leistung', 'Worum geht es'], ['branche', 'Branche'], ['mitarbeiter', 'Mitarbeiter'], ['budget', 'Budget'],
+  ['ziel', 'Soll besser werden'], ['auftragswert', 'Auftragswert'], ['video_per', 'Video per'], ['anruf_erlaubt', 'Anruf erlaubt'],
   ['zeitraum', 'Zeitraum'], ['nachricht', 'Nachricht'], ['aufmerksam', 'Aufmerksam geworden durch'],
   ['quelle', 'Quelle'], ['kanal', 'Kanal'], ['einstiegsseite', 'Einstiegsseite'], ['referrer', 'Verweis'], ['utm', 'Kampagne'],
 ];
@@ -57,4 +63,15 @@ async function sendeBenachrichtigung(env, data, created) {
     'MIME-Version: 1.0', 'Content-Type: text/plain; charset=utf-8', 'Content-Transfer-Encoding: 8bit', '', text,
   ].join('\r\n');
   await env.MAIL.send(new EmailMessage(from, env.MAIL_TO, raw));
+}
+
+async function sendeBestaetigung(env, data) {
+  const to = fmt(data.email);
+  if (!/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(to)) return;
+  // Keine Eingaben des Absenders in den Text übernehmen, sonst ließe sich das Formular für fremde Werbung missbrauchen.
+  const du = /Instagram/.test(fmt(data.leistung));
+  const text = du
+    ? 'Hi,\n\ndanke für deine Anfrage. Ich schau mir deine Website an und nehme dir ein Video auf. Du bekommst es in höchstens 2 Werktagen.\n\nFalls du etwas Bestimmtes wissen willst, antworte einfach auf diese Mail.\n\nViele Grüße\nBen Ulmer\n+49 1578 0947130'
+    : 'Guten Tag,\n\nvielen Dank für Ihre Anfrage. Ich sehe mir Ihre Website an und nehme Ihnen ein Video auf. Sie bekommen es in höchstens 2 Werktagen.\n\nWenn Sie etwas Bestimmtes wissen möchten, antworten Sie einfach auf diese E-Mail.\n\nViele Grüße\nBen Ulmer\n+49 1578 0947130';
+  await env.MAIL.send({ from: { email: 'anfrage@benulmer-webdesign.de', name: 'Ben Ulmer' }, to, replyTo: 'kontakt@benulmer-webdesign.de', subject: du ? 'Dein Video-Check ist angekommen' : 'Ihr Video-Check ist angekommen', text });
 }
