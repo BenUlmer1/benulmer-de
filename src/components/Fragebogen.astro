@@ -194,14 +194,12 @@ const BL = T('#eef2fd', '#3b5bdb');
 const BRANCHE = { k: 'branche', t: t('In welcher Branche sind Sie tätig?', 'Was macht dein Betrieb?'), g2: true, o: [
     ['Küchenstudio', IC.kue, T('#efeafe', '#6a4fd8')], ['Schreiner & Innenausbau', IC.holz, T('#f6ede4', '#a2652e')], ['Pool & Garten', IC.gala, T('#e6f6ef', '#1f9d6b')], ['Dach, Bau & Sanierung', IC.dach, T('#fdeeea', '#d0563c')],
     ['Bad & Heizung', IC.shk, T('#e7f1fe', '#2f6fe0')], ['Elektro & Solar', IC.el, T('#fff4dc', '#c98a07')], ['Industrie', IC.ind, T('#eef1f6', '#46506a')], ['Andere Branche', IC.more, BL] ] };
-const ERSTE = EMBED
-  ? { k: 'leistung', t: 'Was soll leichter werden?', o: [
-      ['Mehr passende Anfragen', IC.up, BL, 'Komplettes Anfrage-System, ab 5.000 €'],
-      ['Kunden schneller überzeugen', IC.ok, T('#e7f1fe', '#2f6fe0'), 'Website, ab 3.000 €'],
-      ['Weniger Rückfragen von Kunden', IC.cal, T('#e6f6ef', '#1f9d6b'), 'Kundenportal, ab 3.000 €'],
-      ['Weniger Handarbeit im Büro', IC.auto, T('#efeafe', '#6a4fd8'), 'Automation, individuell für Ihren Betrieb'] ] }
-  : { k: 'ziel', t: 'Was soll besser werden?', o: [
-      ['Mehr Anfragen', IC.up, BL], ['Passendere Anfragen', IC.filt, T('#efeafe', '#6a4fd8')], ['Weniger Büroarbeit', IC.cal, T('#e6f6ef', '#1f9d6b')], ['Alles davon', IC.ok, T('#fff4dc', '#c98a07')] ] };
+const ERSTE = { k: 'leistung', t: t('Was brauchen Sie?', 'Was brauchst du?'), o: [
+  ['Eine neue Website', IC.bau, T('#e7f1fe', '#2f6fe0'), 'ab 3.000 €'],
+  ['Ein komplettes Anfrage-System', IC.up, BL, 'Website, Anfragen und Cockpit, ab 5.000 €'],
+  ['Ein Kundenportal', IC.cal, T('#e6f6ef', '#1f9d6b'), 'ab 3.000 €'],
+  ['Eine Automation', IC.auto, T('#efeafe', '#6a4fd8'), t('individuell für Ihren Betrieb', 'individuell für deinen Betrieb')],
+  ['Weiß ich noch nicht', IC.q, T('#eef1f6', '#46506a')] ] };
 const REST = [
   { k: 'ma', t: t('Wie viele Mitarbeiter hat Ihr Betrieb?', 'Wie viele seid ihr?'), o: [
     ['1 bis 9', IC.p1, BL], ['10 bis 24', IC.p2, BL], ['25 bis 100', IC.p3, BL], ['Über 100', IC.p4, BL] ] },
@@ -209,8 +207,8 @@ const REST = [
   { k: 'budget', t: '', hint: t('Ein grober Rahmen genügt.', 'Ein grober Rahmen reicht. Websites starten bei 3.000\u00a0€, das komplette Anfrage-System bei 5.000\u00a0€.'), o: [
     ['', IC.e1, T('#eef1f6', '#46506a')], ['', IC.e1, BL], ['', IC.e1, T('#e7f1fe', '#2f6fe0')], ['', IC.e1, T('#e6f6ef', '#1f9d6b')], [t('Weiß ich noch nicht', 'Weiß ich noch nicht'), IC.q, T('#eef1f6', '#46506a')] ] },
 ];
-const LEIST = ['Komplettes Anfrage-System', 'Website, die verkauft', 'Kundenportal', 'Individuelle Automation'];
-const STEPS = EMBED ? [ERSTE, BRANCHE, ...REST] : [BRANCHE, ERSTE, ...REST];
+const LEIST = ['Website', 'Komplettes Anfrage-System', 'Kundenportal', 'Individuelle Automation', 'Noch offen'];
+const STEPS = [ERSTE, BRANCHE, ...REST];
 /* Auftragswert: logarithmische Skala 500 € – 100.000 €+ */
 const VMIN = 500, VMAX = 100000;
 const toVal = p => { const v = VMIN * Math.pow(VMAX / VMIN, p / 100); const r = v < 2000 ? 100 : v < 10000 ? 500 : v < 50000 ? 1000 : 5000; return Math.round(v / r) * r; };
@@ -243,11 +241,11 @@ function qHTML(s) {
   return `<h2>${s.t}</h2>${s.hint ? `<p class="hint">${s.hint}</p>` : ''}<div class="opts${s.g2 ? ' g2' : ''}" role="group" aria-label="${s.t}">${s.o.map(([l, ic, tint, sub, tag], i) => `<button class="opt${S.a[s.k] === i ? ' sel' : ''}" data-i="${i}" style="--i:${i};${tint}"><span class="ic">${ic}</span><span class="tx">${l}${tag ? `<em class="bdg">${tag}</em>` : ''}${sub ? `<small>${sub}</small>` : ''}</span>${ARROW}</button>`).join('')}</div>`;
 }
 const PLAN = () => {
-  const l = EMBED ? S.a.leistung : null, std = ['Unter 3.000 €', '3.000 bis 5.000 €', '5.000 bis 10.000 €', 'Über 10.000 €'];
-  if (l === 0) return { min: 5000, was: 'Ihr Anfrage-System', o: ['Unter 5.000 €', '5.000 bis 8.000 €', '8.000 bis 12.000 €', 'Über 12.000 €'] };
+  const l = S.a.leistung, std = ['Unter 3.000 €', '3.000 bis 5.000 €', '5.000 bis 10.000 €', 'Über 10.000 €'];
+  if (l === 1) return { min: 5000, was: 'Ihr Anfrage-System', o: ['Unter 5.000 €', '5.000 bis 8.000 €', '8.000 bis 12.000 €', 'Über 12.000 €'] };
   if (l === 3) return { min: 0, was: 'Ihre Automation', o: std };
   if (l === 2) return { min: 3000, was: 'Ihr Kundenportal', o: std };
-  return { min: 3000, was: 'Ihre neue Website', o: std };
+  return { min: 3000, was: l === 4 ? 'Ihr Projekt' : 'Ihre neue Website', o: std };
 };
 function applyBudget() {
   const s = STEPS.find(x => x.k === 'budget'), pl = PLAN();
@@ -290,27 +288,27 @@ function result() {
 }
 function sure() {
   S.view = 'sure';
-  const w = S.a.wert ?? S.wert, l = EMBED ? S.a.leistung : null, min = PLAN().min.toLocaleString('de-DE');
+  const w = S.a.wert ?? S.wert, l = S.a.leistung, min = PLAN().min.toLocaleString('de-DE');
   const TXT = {
     sys: ['Kurz ehrlich: Ein Anfrage-System ist <em>keine Standard-Website.</em>', `Website, Verbindungen und Cockpit zusammen lassen sich für unter ${min}&nbsp;€ nicht seriös umsetzen.`,
       [['Verkaufspsychologisch aufgebaut', 'Jede Seite führt Besucher gezielt zur Anfrage.'], ['Gefunden bei Google und in KI-Suchen', 'Eigene Seiten für Leistungen und Regionen, SEO und GEO.'], ['Anfragen direkt im Postfach', 'Vorsortiert, auf Wunsch mit automatischer Bestätigung.'], ['Alles im Cockpit', 'Quelle und Status jeder Anfrage auf einen Blick.']]],
     web: ['Kurz ehrlich: Das wird <em>keine Standard-Website.</em>', `Eine Website, die wirklich verkauft, lässt sich für unter ${min}&nbsp;€ nicht seriös umsetzen.`,
       [['Verkaufspsychologisch aufgebaut', 'Texte und Aufbau führen Besucher gezielt zur Anfrage.'], ['Gefunden bei Google und in KI-Suchen', 'Eigene Seiten für Leistungen und Regionen, SEO und GEO.'], ['Durchdachter Anfrageweg', 'Ein Formular, das Kunden vorqualifiziert.'], ['Individuelles Design', 'Kein Baukasten, keine Vorlage.']]],
     portal: ['Kurz ehrlich: Ein Kundenportal ist <em>individuelle Software.</em>', `Ein sicheres, durchdachtes Portal lässt sich für unter ${min}&nbsp;€ nicht seriös umsetzen.`,
-      [['Sicherer Login mit Rollen', 'Admin- und Kundenansicht mit eigenen Rechten.'], ['Dokumente, Status und Freigaben', 'Alles an einem Ort statt in E-Mails.'], ['Eigene Datenbank', 'Ihre Daten bleiben strukturiert und geschützt.'], ['In Ihrem Design', 'Passend zu Ihrer Marke, auf jedem Gerät.']]],
+      [['Sicherer Login mit Rollen', 'Admin- und Kundenansicht mit eigenen Rechten.'], ['Dokumente, Status und Freigaben', 'Alles an einem Ort statt in E-Mails.'], ['Eigene Datenbank', 'Alle Daten bleiben strukturiert und geschützt.'], ['Im eigenen Design', 'Passend zur Marke, auf jedem Gerät.']]],
   };
-  const [title, lead, list] = TXT[l === 1 ? 'web' : l === 2 ? 'portal' : 'sys'];
+  const [title, lead, list] = TXT[l === 1 ? 'sys' : l === 2 ? 'portal' : 'web'];
   const opt = (id, ic, tint, label, sub, i) => `<button class="opt" id="${id}" style="--i:${i};${tint}"><span class="ic">${ic}</span><span class="tx">${label}${sub ? `<small>${sub}</small>` : ''}</span>${ARROW}</button>`;
   const X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
   swap(`<div class="res"><h2>${title}</h2>
     <p class="hint">${lead}</p>
     <ul class="inc">${list.map(([b, t], i) => `<li style="--i:${i}">${CHECK}<span><b>${b}</b>${t}</span></li>`).join('')}</ul>
     <p class="roi">${t('Bei Ihrem durchschnittlichen Auftragswert', 'Bei einem Auftragswert')} von <b>${fmt(w)}</b> kann sich das schon mit wenigen zusätzlichen Aufträgen rechnen.</p>
-    ${l === 0 ? `<div class="alt"><b>Oder erst einmal klein starten?</b><span>Eine verkaufspsychologische Website gibt es bei mir ab 3.000&nbsp;€. Cockpit und Automatisierung lassen sich später jederzeit ergänzen.</span></div>` : ''}
+    ${l === 1 ? `<div class="alt"><b>Oder erst einmal klein starten?</b><span>Eine verkaufspsychologische Website gibt es bei mir ab 3.000&nbsp;€. Cockpit und Automatisierung lassen sich später jederzeit ergänzen.</span></div>` : ''}
     <h2 class="q2">${t('Wie möchten Sie weitermachen?', 'Wie willst du weitermachen?')}</h2>
     <div class="opts">${opt('sureYes', CHECK, 'T1', 'Ein höherer Rahmen ist möglich', `ab ${min} €`, 0).replace('T1', '--tint:#e6f6ef;--tc:#1f9d6b')}
-    ${l === 0 ? opt('sureWeb', IC.bau, '--tint:#e7f1fe;--tc:#2f6fe0', 'Mit einer Website starten', 'ab 3.000 €, später erweiterbar', 1) : ''}
-    ${opt('sureNo', X, '--tint:#eef1f6;--tc:#46506a', `Nein, es bleibt unter ${min} €`, '', l === 0 ? 2 : 1)}</div></div>`);
+    ${l === 1 ? opt('sureWeb', IC.bau, '--tint:#e7f1fe;--tc:#2f6fe0', 'Mit einer Website starten', 'ab 3.000 €, später erweiterbar', 1) : ''}
+    ${opt('sureNo', X, '--tint:#eef1f6;--tc:#46506a', `Nein, es bleibt unter ${min} €`, '', l === 1 ? 2 : 1)}</div></div>`);
 }
 function nope() {
   S.view = 'no';
@@ -337,7 +335,7 @@ function contact() {
     </form>`);
 }
 stage.addEventListener('input', e => { const t = e.target; if (t.id === 'f-call') { S.f.call = t.checked; return; } if (t.id === 'f-ok') { S.f.ok = t.checked; $('#consWrap').classList.remove('err'); return; } if (t.id === 'f-noweb') { S.f.noweb = t.checked; const w = $('#f-web'); w.disabled = t.checked; if (t.checked) { w.value = ''; S.f.web = ''; } $('#webWrap').classList.remove('err'); return; } if (t.id && t.id.startsWith('f-')) { S.f[t.id.slice(2)] = t.value; t.closest('.fld').classList.remove('err'); } });
-stage.addEventListener('click', e => { const sv = e.target.closest('[data-via]'); if (sv) { S.f.via = sv.dataset.via; stage.querySelectorAll('[data-via]').forEach(b => { const on = b === sv; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); $('#telOpt').hidden = S.f.via === 'WhatsApp'; $('#f-tel').closest('.fld').classList.remove('err'); return; } if (e.target.closest('#sureYes')) { S.a.budget = null; S.step = STEPS.length - 1; showQ(); } else if (e.target.closest('#sureWeb')) { S.a.leistung = 1; S.a.budget = null; S.step = STEPS.length - 1; showQ(); } else if (e.target.closest('#sureNo')) nope(); });
+stage.addEventListener('click', e => { const sv = e.target.closest('[data-via]'); if (sv) { S.f.via = sv.dataset.via; stage.querySelectorAll('[data-via]').forEach(b => { const on = b === sv; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); $('#telOpt').hidden = S.f.via === 'WhatsApp'; $('#f-tel').closest('.fld').classList.remove('err'); return; } if (e.target.closest('#sureYes')) { S.a.budget = null; S.step = STEPS.length - 1; showQ(); } else if (e.target.closest('#sureWeb')) { S.a.leistung = 0; S.a.budget = null; S.step = STEPS.length - 1; showQ(); } else if (e.target.closest('#sureNo')) nope(); });
 stage.addEventListener('submit', async e => {
   e.preventDefault();
   const need = { name: v => v.trim().length > 1, firma: v => v.trim().length > 1, tel: v => (S.f.via === 'E-Mail' && !v.trim()) || v.replace(/\D/g, '').length >= 6, mail: v => /^\S+@\S+\.\S+$/.test(v) };
@@ -351,12 +349,12 @@ stage.addEventListener('submit', async e => {
   const qs = new URLSearchParams(location.search);
   let src = null; try { src = JSON.parse(sessionStorage.getItem('bu_source') || 'null'); } catch (_) {}
   const utm = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].filter(k => qs.get(k)).map(k => `${k}=${qs.get(k)}`).join('&');
-  const payload = { name: S.f.name, firma: S.f.firma, telefon: S.f.tel || '', email: S.f.mail, website: S.f.noweb ? 'Noch keine Website' : (S.f.web || ''), video_per: S.f.noweb ? '' : (S.f.via || 'WhatsApp'), ziel: EMBED ? '' : LABEL('ziel'), anruf_erlaubt: S.f.call ? 'Ja' : 'Nein', branche: LABEL('branche'), auftragswert: LABEL('wert'), mitarbeiter: LABEL('ma'), budget: LABEL('budget') };
+  const payload = { name: S.f.name, firma: S.f.firma, telefon: S.f.tel || '', email: S.f.mail, website: S.f.noweb ? 'Noch keine Website' : (S.f.web || ''), video_per: S.f.noweb ? '' : (S.f.via || 'WhatsApp'), anruf_erlaubt: S.f.call ? 'Ja' : 'Nein', branche: LABEL('branche'), auftragswert: LABEL('wert'), mitarbeiter: LABEL('ma'), budget: LABEL('budget') };
   const fd = new FormData();
-  Object.entries({ 'form-name': 'vertriebs-check', leistung: EMBED ? LEIST[S.a.leistung] : 'Video-Check (Instagram)', ...payload, quelle: qs.get('utm_source') || (src && src.quelle) || (EMBED ? 'Kontaktseite' : 'Direkt'), kanal: qs.get('utm_medium') || (src && src.kanal) || '', einstiegsseite: (src && src.einstieg) || (EMBED ? '/kontakt/' : '/start/'), referrer: (src && src.referrer) || (EMBED ? '' : document.referrer || ''), utm: utm || (src && src.utm) || '', datenschutz: 'ja', firma_url: ($('#hp') || {}).value || '' }).forEach(([k, v]) => fd.append(k, v));
+  Object.entries({ 'form-name': 'vertriebs-check', leistung: LEIST[S.a.leistung], ...payload, quelle: qs.get('utm_source') || (src && src.quelle) || (EMBED ? 'Kontaktseite' : 'Direkt'), kanal: qs.get('utm_medium') || (src && src.kanal) || '', einstiegsseite: (src && src.einstieg) || (EMBED ? '/kontakt/' : '/start/'), referrer: (src && src.referrer) || (EMBED ? '' : document.referrer || ''), utm: utm || (src && src.utm) || '', datenschutz: 'ja', firma_url: ($('#hp') || {}).value || '' }).forEach(([k, v]) => fd.append(k, v));
   let sent = false;
   try { const r = await fetch(CONFIG.endpoint, { method: 'POST', body: fd }); sent = r.ok; } catch (_) { sent = false; }
-  if (sent) { const props = { quelle: qs.get('utm_source') || (src && src.quelle) || 'Direkt', leistung: EMBED ? LEIST[S.a.leistung] : 'Video-Check' }; if (typeof window.plausible === 'function') window.plausible('Anfrage', { props }); }
+  if (sent) { const props = { quelle: qs.get('utm_source') || (src && src.quelle) || 'Direkt', leistung: LEIST[S.a.leistung] }; if (typeof window.plausible === 'function') window.plausible('Anfrage', { props }); }
   S.sent = true; done(payload, sent);
 });
 function done(p, sent) {

@@ -25,10 +25,10 @@ const refs = [
   { id: 'sima', name: 'SIMA Solutions', branche: 'Industrie · Spindeltechnik', img: '/referenzen/sima-desktop.jpg', mob: '/referenzen/sima-mobile.jpg', d: 'Komplexe Technik, jetzt einfach erklärt.' },
 ];
 const preise = [
-  { q: 'Es kommen zu wenige oder die falschen Anfragen.', t: 'Das Anfrage-System', p: 'ab 5.000 €', href: '/leistungen/anfrage-system/', d: 'Der ganze Weg vom ersten Klick bis in Ihr Postfach.', l: ['Verkaufspsychologische Website', 'SEO und GEO', 'Anfragen direkt ins Postfach', 'Cockpit mit Quelle und Status'], main: true },
-  { q: 'Die Website überzeugt niemanden.', t: 'Website', p: 'ab 3.000 €', href: '/leistungen/verkaufspsychologische-website/' },
-  { q: 'Kunden rufen ständig wegen Terminen an.', t: 'Kundenportal', p: 'ab 3.000 €', href: '/leistungen/kundenportal/', },
-  { q: 'Im Büro machen wir jeden Tag dasselbe von Hand.', t: 'Automationen', p: 'individuell', href: '/leistungen/automationen/' },
+  { t: 'Das Anfrage-System', p: 'ab 5.000 €', href: '/leistungen/anfrage-system/', d: 'Website, Anfragen und Überblick in einem.', l: ['Verkaufspsychologische Website', 'SEO und GEO', 'Anfragen direkt ins Postfach', 'Cockpit mit Quelle und Status'], main: true },
+  { d: 'Klar aufgebaut, für Google und das Handy gemacht.', t: 'Website', p: 'ab 3.000 €', href: '/leistungen/verkaufspsychologische-website/' },
+  { d: 'Status, Dokumente und Unterschrift an einem Ort.', t: 'Kundenportal', p: 'ab 3.000 €', href: '/leistungen/kundenportal/', },
+  { d: 'Nachfassen, Termine und Rechnungen laufen von selbst.', t: 'Automationen', p: 'individuell', href: '/leistungen/automationen/' },
 ];
 ---
 <Base
@@ -107,11 +107,10 @@ const preise = [
 
   <section class="section white" id="preise">
     <div class="wrap">
-      <div class="hd"><h2>Welches Problem soll <em class="s">weg</em>?</h2><p class="lead">Den genauen Preis nennt Ihr schriftliches Angebot.</p></div>
+      <div class="hd"><h2>Leistungen und <em class="s">Preise</em>.</h2><p class="lead">Den genauen Preis nennt Ihr schriftliches Angebot.</p></div>
       <div class="pr">
         {preise.map((p) => (
           <a class:list={['pr__c', { 'pr__c--main': p.main }]} href={p.href} data-reveal>
-            <p class="pr__q">{p.q}</p>
             <h3>{p.t}</h3>
             <strong class="pr__p">{p.p}</strong>
             {p.d && <p>{p.d}</p>}
@@ -216,9 +215,9 @@ const preise = [
   .pr { display: grid; gap: 1rem; }
   @media (min-width: 900px) { .pr { grid-template-columns: 1fr 1.1fr; grid-template-rows: repeat(3, 1fr); gap: 1rem 1.25rem; } .pr__c--main { grid-row: 1 / -1; } }
   .pr__c:not(.pr__c--main) { display: grid; grid-template-columns: 1fr auto; gap: .5rem 1rem; align-content: center; align-items: center; position: relative; }
-  .pr__c:not(.pr__c--main) .pr__q { grid-column: 1 / -1; } .pr__c:not(.pr__c--main) h3 { margin: 0; padding: 0; } .pr__c:not(.pr__c--main) .pr__p { font-size: 1.2rem; letter-spacing: -.02em; } .pr__c:not(.pr__c--main) .pr__a { display: none; }
+  .pr__c:not(.pr__c--main) > p { grid-column: 1 / -1; grid-row: 2; } .pr__c:not(.pr__c--main) .pr__p { font-size: 1.2rem; letter-spacing: -.02em; } .pr__c:not(.pr__c--main) .pr__a { display: none; }
   .pr__c { display: flex; flex-direction: column; gap: .6rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: calc(var(--radius) * 1.3); background: var(--paper); text-decoration: none; }
-  .pr__c h3 { font-size: 1.1rem; margin-top: auto; padding-top: 1rem; color: var(--accent); letter-spacing: -.01em; } .pr__c--main h3 { color: #b7c5ff; } .pr__c .pr__q { font-size: 1.45rem; font-weight: 620; line-height: 1.2; letter-spacing: -.025em; color: var(--ink); text-wrap: balance; } .pr__c--main .pr__q { color: #fff; font-size: clamp(1.45rem, 1.2rem + .8vw, 1.9rem); } .pr__c > p { color: var(--muted); }
+  .pr__c h3 { font-size: 1.45rem; letter-spacing: -.025em; color: var(--ink); } .pr__c--main h3 { color: #fff; font-size: clamp(1.6rem, 1.3rem + .9vw, 2.1rem); } .pr__c > p { color: var(--muted); }
   .pr__c:hover { border-color: var(--accent); }
   .pr__p { font-size: 2rem; letter-spacing: -.04em; line-height: 1.1; }
   .pr__a { padding-top: .5rem; }
