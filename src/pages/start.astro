@@ -1,7 +1,7 @@
 ---
 // Landeseite für Instagram (du-Form) mit Einstieg und fünf Fragen. Mit ?embed=1 läuft dasselbe Formular auf /kontakt/ (Sie-Form, ohne Einstieg). Eigenständige Seite ohne Header/Footer.
 // Anfragen gehen an /api/anfrage (Worker: D1 + E-Mail). Nicht in der Sitemap, noindex.
-import VideoCheck from '../components/graphics/VideoCheck.astro';
+import Loesung from '../components/graphics/Loesung.astro';
 ---
 <!DOCTYPE html>
 <html lang="de" class="intro">
@@ -68,23 +68,23 @@ em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:40
 .lp{display:none}.intro .lp{display:block}.intro .card,.intro .below{display:none}
 .lp{width:100%;max-width:540px;color:var(--txt)}.lp h1{font:600 clamp(33px,9.2vw,46px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.04em;color:var(--ink);margin:4px 0 12px;text-wrap:balance}
 .lp .ld{font-size:17.5px;line-height:1.5;margin:0 0 18px}.lp .go{margin:0}.lp .sm{text-align:center;font-size:14px;color:var(--mut);margin:11px 0 0}
-.lp .vc{margin-top:28px}.lp section{margin-top:44px}.lp h2{font:600 25px/1.15 "Inter Tight",sans-serif;letter-spacing:-.03em;color:var(--ink);margin:0 0 14px}
+.lp .lo{margin-top:28px}.lp section{margin-top:44px}.lp h2{font:600 25px/1.15 "Inter Tight",sans-serif;letter-spacing:-.03em;color:var(--ink);margin:0 0 14px}
 .lp .rf{display:grid;grid-template-columns:1fr 1fr;gap:12px}.lp .rf a{text-decoration:none;font-size:14px;color:var(--mut);line-height:1.4}.lp .rf img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:left top;border-radius:12px;border:1px solid var(--line);margin-bottom:8px}.lp .rf b{display:block;color:var(--ink);font-size:15.5px}
-.lp .pp{list-style:none;margin:0;padding:0;border-radius:16px;background:#fff;border:1px solid var(--line)}.lp .pp li{display:flex;justify-content:space-between;gap:14px;padding:15px 16px;color:var(--ink);font-weight:500}.lp .pp li+li{border-top:1px solid var(--line)}.lp .pp b{white-space:nowrap}
+.lp .pp{list-style:none;margin:0;padding:0;border-radius:16px;background:#fff;border:1px solid var(--line)}.lp .pp li{display:flex;justify-content:space-between;gap:14px;padding:15px 16px;color:var(--ink);font-weight:500}.lp .pp li+li{border-top:1px solid var(--line)}.lp .pp b{white-space:nowrap;flex:none}.lp .pp small{display:block;font-size:14px;font-weight:400;color:var(--mut)}
 .lp .ab{list-style:none;counter-reset:n;margin:0;padding:0;display:grid;gap:15px}.lp .ab li{counter-increment:n;display:grid;grid-template-columns:34px 1fr;column-gap:12px}.lp .ab li::before{content:counter(n);grid-row:span 2;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700}.lp .ab b{color:var(--ink);font-size:16.5px}.lp .ab span{font-size:15px;color:var(--mut)}
 .lp details{border-top:1px solid var(--line)}.lp details:last-of-type{border-bottom:1px solid var(--line)}.lp summary{list-style:none;cursor:pointer;padding:15px 30px 15px 0;font-weight:600;color:var(--ink);position:relative}.lp summary::-webkit-details-marker{display:none}.lp summary::after{content:"+";position:absolute;right:4px;top:9px;font-size:23px;font-weight:400;color:var(--blue)}.lp details[open] summary::after{content:"–"}.lp details p{margin:0 0 16px}
 .lp .ft{margin-top:34px;text-align:center;font-size:13.5px;color:var(--mut)}.lp .ft a{margin:0 7px}
 </style>
 <div class="lp" id="lp">
- <h1>Wo verliert deine Website <em>Anfragen?</em></h1>
- <p class="ld">Ich schau sie mir an und schick dir ein persönliches Video: was gut ist und was ich ändern würde.</p>
+ <h1>Passende Anfragen. <em>Weniger</em> Büroarbeit.</h1>
+ <p class="ld">Ich schau mir deinen Betrieb online an und zeig dir im Video, wo du Anfragen und Zeit verlierst.</p>
  <button class="go blue" data-go>Video-Check holen</button>
  <p class="sm">Kostenlos · fünf kurze Fragen · Video in höchstens 2 Werktagen</p>
- <VideoCheck />
+ <Loesung du />
  <section><h2>Zwei Betriebe, für die ich gebaut habe</h2><div class="rf">
   <a href="/referenzen/#sander"><img src="/referenzen/sander-desktop.jpg" alt="Website von Sander Bauservice" width="1440" height="900" loading="lazy"><b>Sander Bauservice</b>Sanierung und Ausbau</a>
   <a href="/referenzen/#sima"><img src="/referenzen/sima-desktop.jpg" alt="Website von SIMA Solutions" width="1440" height="900" loading="lazy"><b>SIMA Solutions</b>Industrie, Spindeltechnik</a></div></section>
- <section><h2>Was ein Projekt kostet</h2><ul class="pp"><li>Website oder Kundenportal <b>ab 3.000 €</b></li><li>Komplettes Anfrage-System <b>ab 5.000 €</b></li></ul></section>
+ <section><h2>Was die Lösung kostet</h2><ul class="pp"><li><span>Mehr passende Anfragen<small>Website, Anfrageweg und Cockpit</small></span><b>ab 5.000 €</b></li><li><span>Weniger Rückfragen<small>Kundenportal</small></span><b>ab 3.000 €</b></li><li><span>Besser überzeugen<small>nur die Website</small></span><b>ab 3.000 €</b></li></ul></section>
  <section><h2>So läuft es ab</h2><ol class="ab"><li><b>Du bekommst dein Video</b><span>per WhatsApp oder E-Mail</span></li><li><b>Wir telefonieren 15 Minuten</b><span>nur wenn du willst</span></li><li><b>Du bekommst ein Angebot</b><span>schriftlich, mit klarem Umfang</span></li></ol></section>
  <section><h2>Kurz gefragt</h2>
   <details><summary>Muss ich danach etwas kaufen?</summary><p>Nein. Das Video gehört dir, auch wenn wir nicht zusammenarbeiten.</p></details>

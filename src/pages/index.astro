@@ -3,7 +3,7 @@
 import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
-import VideoCheck from '../components/graphics/VideoCheck.astro';
+import Loesung from '../components/graphics/Loesung.astro';
 import { gewerke } from '../data/gewerke';
 import { faqSchema } from '../data/schema';
 
@@ -21,13 +21,13 @@ const weg = [
   { t: 'Im Blick', p: 'Niemand weiß, woher die guten Aufträge kommen.', s: 'Das Cockpit zeigt Quelle und Status jeder Anfrage.' },
 ];
 const refs = [
-  { id: 'sander', name: 'Sander Bauservice', branche: 'Sanierung & Ausbau', img: '/referenzen/sander-desktop.jpg', mob: '/referenzen/sander-mobile.jpg', d: 'Viele Gewerke auf einen Blick, Einsatzgebiet mit Karte und ein Formular, das Anfragen vorsortiert.' },
-  { id: 'sima', name: 'SIMA Solutions', branche: 'Industrie · Spindeltechnik', img: '/referenzen/sima-desktop.jpg', mob: '/referenzen/sima-mobile.jpg', d: 'Komplexe Technik verständlich erklärt, mit klarem Weg von der Anfrage bis zur Rücklieferung.' },
+  { id: 'sander', name: 'Sander Bauservice', branche: 'Sanierung & Ausbau', img: '/referenzen/sander-desktop.jpg', mob: '/referenzen/sander-mobile.jpg', d: 'Viele Gewerke, schwer zu erklären. Jetzt auf einen Blick klar, mit Karte und Formular, das Anfragen vorsortiert.' },
+  { id: 'sima', name: 'SIMA Solutions', branche: 'Industrie · Spindeltechnik', img: '/referenzen/sima-desktop.jpg', mob: '/referenzen/sima-mobile.jpg', d: 'Komplexe Technik, die kaum jemand versteht. Jetzt klar erklärt, mit einfachem Weg zum Angebot.' },
 ];
 const preise = [
-  { t: 'Das Anfrage-System', p: 'ab 5.000 €', href: '/leistungen/anfrage-system/', d: 'Der ganze Weg vom Klick bis ins Postfach.', l: ['Verkaufspsychologische Website', 'SEO und GEO', 'Anfragen direkt ins Postfach', 'Cockpit mit Quelle und Status'], main: true },
-  { t: 'Verkaufspsychologische Website', p: 'ab 3.000 €', href: '/leistungen/verkaufspsychologische-website/', d: 'Der Kern des Systems. Cockpit und Automatik lassen sich später ergänzen.' },
-  { t: 'Kundenportal', p: 'ab 3.000 €', href: '/leistungen/kundenportal/', d: 'Dokumente, Status und Freigaben an einem Ort, für die Zeit nach dem Auftrag.' },
+  { q: 'Es kommen zu wenige oder die falschen Anfragen.', t: 'Das Anfrage-System', p: 'ab 5.000 €', href: '/leistungen/anfrage-system/', d: 'Der ganze Weg: gefunden werden, überzeugen, sortierte Anfragen, Überblick.', l: ['Verkaufspsychologische Website', 'SEO und GEO', 'Anfragen direkt ins Postfach', 'Cockpit mit Quelle und Status'], main: true },
+  { q: 'Meine Website überzeugt niemanden.', t: 'Verkaufspsychologische Website', p: 'ab 3.000 €', href: '/leistungen/verkaufspsychologische-website/', d: 'Sie zeigt in Sekunden, warum Kunden bei Ihnen richtig sind. Später erweiterbar.' },
+  { q: 'Kunden rufen ständig wegen Terminen und Unterlagen an.', t: 'Kundenportal', p: 'ab 3.000 €', href: '/leistungen/kundenportal/', d: 'Kunden sehen Status und Dokumente selbst und unterschreiben am Handy.' },
 ];
 ---
 <Base
@@ -38,15 +38,15 @@ const preise = [
   <section class="hero">
     <div class="wrap hero__grid">
       <div class="hero__copy">
-        <p class="eyebrow">Webdesign · Region Stuttgart</p>
-        <h1>Websites, die <em class="s">verkaufen</em>. Mit System.</h1>
-        <p class="lead">Verkaufspsychologische Websites für Handwerk und Mittelstand: gefunden bei Google und in KI-Suchen, jede Anfrage direkt in Ihrem Postfach.</p>
+        <p class="eyebrow">Webdesign mit System · Region Stuttgart</p>
+        <h1>Passende Anfragen. <br /><em class="s">Weniger</em> Büroarbeit.</h1>
+        <p class="lead">Ich baue Handwerk und Mittelstand das System dahinter: eine Website, die Kunden überzeugt, Anfragen, die sortiert ankommen, und ein Portal, in dem Ihre Kunden unterschreiben.</p>
         <div class="hero__cta">
           <a href="/kontakt/" class="btn btn--accent">Kostenlosen Video-Check holen <span class="arrow" aria-hidden="true">→</span></a>
-          <p>Ich sehe mir Ihre Website an und schicke Ihnen in höchstens 2 Werktagen ein persönliches Video.</p>
+          <p>Ich zeige Ihnen in einem persönlichen Video, wo Ihr Betrieb heute Anfragen und Zeit verliert.</p>
         </div>
       </div>
-      <VideoCheck />
+      <Loesung />
     </div>
   </section>
 
@@ -86,7 +86,7 @@ const preise = [
 
   <section class="section" id="projekte">
     <div class="wrap">
-      <div class="hd"><h2>Echte Betriebe, echte <em class="s">Websites</em>.</h2></div>
+      <div class="hd"><h2>Echte Betriebe, echte <em class="s">Lösungen</em>.</h2></div>
       <div class="grid grid--2">
         {refs.map((r) => (
           <a class="refc" href={`/referenzen/#${r.id}`} data-reveal>
@@ -106,11 +106,11 @@ const preise = [
 
   <section class="section white" id="preise">
     <div class="wrap">
-      <div class="hd"><h2>Was es <em class="s">kostet</em>.</h2><p class="lead">Den genauen Preis kennen Sie, bevor Sie zusagen: Sie bekommen ein schriftliches Angebot mit klarem Umfang.</p></div>
+      <div class="hd"><h2>Welches Problem soll <em class="s">weg</em>?</h2><p class="lead">Sie zahlen für eine Lösung und wissen vorher, was drin ist. Den genauen Preis nennt Ihr schriftliches Angebot.</p></div>
       <div class="pr">
         {preise.map((p) => (
           <a class:list={['pr__c', { 'pr__c--main': p.main }]} href={p.href} data-reveal>
-            {p.main && <span class="pr__tag">Komplettsystem</span>}
+            <p class="pr__q">{p.q}</p>
             <h3>{p.t}</h3>
             <strong class="pr__p">{p.p}</strong>
             <p>{p.d}</p>
@@ -175,8 +175,10 @@ const preise = [
   .hero { padding-block: clamp(1.6rem, .6rem + 4vw, 5.5rem) clamp(2.75rem, 1.5rem + 5vw, 6rem); }
   .hero__grid { display: grid; gap: 2.25rem; align-items: center; }
   @media (min-width: 1000px) { .hero__grid { grid-template-columns: 1fr 1fr; gap: 4.5rem; } }
+  @media (max-width: 640px) { .hero .eyebrow { font-size: .74rem; letter-spacing: .05em; } }
   .hero__copy { display: grid; gap: 1.15rem; }
-  .hero h1 { font-size: clamp(2.55rem, 1.7rem + 3.6vw, 4.7rem); }
+  .hero h1 { font-size: clamp(2.2rem, 10.2vw, 2.7rem); }
+  @media (min-width: 640px) { .hero h1 { font-size: clamp(2.7rem, 1.2rem + 3.1vw, 4rem); } }
   .hero__cta { display: grid; gap: .8rem; justify-items: start; margin-top: .35rem; }
   .hero__cta p { font-size: .95rem; line-height: 1.5; color: var(--muted); max-width: 44ch; }
   @media (max-width: 640px) { .hero__cta { justify-items: stretch; } .hero__cta .btn, .abl .btn { width: 100%; min-height: 56px; } }
@@ -213,13 +215,12 @@ const preise = [
   .pr { display: grid; gap: 1rem; }
   @media (min-width: 900px) { .pr { grid-template-columns: 1.25fr 1fr 1fr; gap: 1.25rem; } }
   .pr__c { display: flex; flex-direction: column; gap: .6rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: calc(var(--radius) * 1.3); background: var(--paper); text-decoration: none; }
-  .pr__c h3 { font-size: 1.3rem; } .pr__c > p { color: var(--muted); }
+  .pr__c h3 { font-size: 1.1rem; margin-top: auto; padding-top: 1rem; color: var(--accent); letter-spacing: -.01em; } .pr__c--main h3 { color: #b7c5ff; } .pr__c .pr__q { font-size: 1.45rem; font-weight: 620; line-height: 1.2; letter-spacing: -.025em; color: var(--ink); text-wrap: balance; } .pr__c--main .pr__q { color: #fff; font-size: clamp(1.45rem, 1.2rem + .8vw, 1.9rem); } .pr__c > p { color: var(--muted); }
   .pr__c:hover { border-color: var(--accent); }
   .pr__p { font-size: 2rem; letter-spacing: -.04em; line-height: 1.1; }
-  .pr__a { margin-top: auto; padding-top: .5rem; }
+  .pr__a { padding-top: .5rem; }
   .pr__c--main { background: var(--navy); border-color: var(--navy); color: #fff; } .pr__c--main > p { color: var(--on-dark-muted); } .pr__c--main .pr__a { color: #b7c5ff; }
   .pr__c--main .checks { margin-top: .3rem; gap: .5rem; }
-  .pr__tag { align-self: start; font-size: .82rem; font-weight: 600; background: rgba(111,140,255,.2); color: #cdd7ff; padding: .25rem .7rem; border-radius: 99px; }
   .pr__x { margin-top: 1.4rem; color: var(--muted); } .pr__x a { color: var(--ink); font-weight: 560; }
   .tr { margin-top: 1.6rem; padding-top: 1.4rem; border-top: 1px solid var(--line); display: grid; gap: .9rem; }
   .tr p a { font-weight: 600; } .tr ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
