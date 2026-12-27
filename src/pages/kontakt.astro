@@ -1,7 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
+import Fragebogen from '../components/Fragebogen.astro';
 import { site } from '../data/site';
 const crumbs = [{ name: 'Kontakt', path: '/kontakt/' }];
+const tel = site.phone.replace(/\s/g, '');
 ---
 <Base
   title="Kontakt – Kostenlosen Video-Check anfordern"
@@ -11,70 +13,40 @@ const crumbs = [{ name: 'Kontakt', path: '/kontakt/' }];
 >
   <section class="kt">
     <div class="wrap kt__grid">
-      <div class="kt__side">
-        <nav class="crumbs" aria-label="Brotkrümelnavigation"><ol><li><a href="/">Start</a></li><li aria-current="page">Kontakt</li></ol></nav>
-                <h1>Wo verliert Ihr Betrieb <em class="s">Anfragen</em>? Ich zeige es Ihnen im Video.</h1>
-        <p class="lead">Fünf kurze Fragen, dann sehe ich mir Ihre Website an. Ihr persönliches Video kommt in höchstens 2 Werktagen, kostenlos.</p>
-        <ol class="kt__next">
-          <li><strong>Fünf kurze Fragen</strong><span>dauert etwa eine Minute</span></li>
-                    <li><strong>Ihr persönliches Video</strong><span>in höchstens 2 Werktagen per WhatsApp oder E-Mail</span></li>
-          <li><strong>15 Minuten Gespräch</strong><span>nur wenn Sie möchten</span></li>
-        </ol>
-        <div class="kt__price"><p>Websites und Kundenportale ab 3.000 €, das komplette Anfrage-System ab 5.000 €.</p><p>Umgesetzt unter anderem für <a href="/referenzen/">Sander Bauservice und SIMA Solutions</a>.</p></div>
-        <div class="kt__direct">
-          <p class="muted">Lieber direkt?</p>
-          <a href={`mailto:${site.email}`}>{site.email}</a>
-          <a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phoneDisplay}</a>
-        </div>
+      <div class="kt__intro">
+        <h1>Wo verliert Ihr Betrieb <em class="s">Anfragen</em> und Zeit?</h1>
+        <p class="lead">Ich zeige es Ihnen im Video. Fünf kurze Fragen genügen.</p>
       </div>
-
-      <div class="kt__fx">
-        <iframe id="fx" src="/start/?embed=1" title="Formular: Video-Check anfordern" loading="eager"></iframe>
-        <noscript><p class="kt__safe">Bitte aktivieren Sie JavaScript oder schreiben Sie direkt an <a href={`mailto:${site.email}`}>{site.email}</a>.</p></noscript>
+      <div class="kt__form"><Fragebogen modus="sie" /></div>
+      <div class="kt__more">
+        <ol>
+          <li>Fragen beantworten, etwa eine Minute</li>
+          <li>Video bekommen, in höchstens 2 Werktagen</li>
+          <li>Kurz telefonieren, nur wenn Sie möchten</li>
+        </ol>
+        <div class="kt__direct">
+          <a href={`tel:${tel}`}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h3l1.600 5-2.100 1.400a12 12 0 0 0 6 6L16 13.400l5 1.600v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/></svg><span><b>Anrufen</b>{site.phoneDisplay}</span></a>
+          <a href={`mailto:${site.email}`}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M3.500 7 12 13l8.500-6"/></svg><span><b>Schreiben</b>{site.email}</span></a>
+        </div>
       </div>
     </div>
   </section>
 </Base>
 
-<script>
-  // Eingebettetes Formular (/start/?embed=1): Höhe anpassen, bei Fragenwechsel nach oben scrollen, Anfrage zählen.
-  const fx = document.getElementById('fx') as HTMLIFrameElement;
-  window.addEventListener('message', (e) => {
-    if (e.origin !== location.origin || e.source !== fx.contentWindow || !e.data) return;
-    const d = e.data;
-    if (d.fx === 'h' && d.h > 200) fx.style.height = d.h + 'px';
-    if (d.fx === 'top') { const r = fx.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * 0.5) window.scrollTo({ top: scrollY + r.top - 90, behavior: 'smooth' }); }
-    if (d.fx === 'sent') { const w = window as any; if (typeof w.plausible === 'function') w.plausible('Anfrage', { props: d.props }); }
-  });
-</script>
-
 <style>
-  .kt { padding-block: clamp(2rem, 1.5rem + 2vw, 3rem) var(--section); }
-  .kt__grid { display: grid; gap: 3rem; align-items: start; }
-  @media (min-width: 1000px) { .kt__grid { grid-template-columns: 1fr 1.15fr; gap: 5rem; } }
-  .kt__side { display: grid; gap: 1.5rem; }
-  .kt__side h1 { font-size: var(--step-4); }
-  .kt__next { list-style: none; padding: 0; counter-reset: s; display: grid; gap: 1rem; margin-top: 1rem; }
-  .kt__next li { counter-increment: s; display: grid; grid-template-columns: 2.25rem 1fr; column-gap: 1rem; }
-  .kt__next li::before { content: counter(s); grid-row: span 2; width: 2.25rem; height: 2.25rem; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-weight: 600; font-size: 0.9rem; background: var(--white); }
-  .kt__next span { color: var(--muted); font-size: var(--step--1); }
-  .kt__price { display: grid; gap: .5rem; color: var(--ink-2); }
-  .kt__direct { display: grid; gap: 0.3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
-  .kt__direct a { font-weight: 560; font-size: var(--step-1); text-decoration: none; }
-  .kt__fx { position: relative; scroll-margin-top: 100px; }
-  /* Handy & Tablet: Formular nach vorn, Texte darunter */
-  @media (max-width: 999px) {
-    .kt { padding-top: 1rem; }
-    .kt__grid { display: flex; flex-direction: column; align-items: stretch; gap: 1rem; }
-    .kt__side { display: contents; }
-    .kt__side .crumbs { display: none; }
-    .kt__side .lead { order: 1; font-size: 1.02rem; margin-bottom: .4rem; }
-    .kt__price { order: 4; margin-top: 1.25rem; }
-    .kt__side h1 { order: 1; font-size: clamp(1.7rem, 1.1rem + 2.7vw, 2.4rem); line-height: 1.12; }
-    .kt__fx { order: 2; }
-    .kt__next { order: 3; margin-top: 1.5rem; }
-    .kt__direct { order: 5; }
+  .kt { padding-block: clamp(1.5rem, .8rem + 3vw, 4.5rem) var(--section); }
+  .kt__grid { display: grid; gap: 1.5rem; }
+  .kt__intro { display: grid; gap: .8rem; }
+  .kt h1 { font-size: clamp(2rem, 1.35rem + 2.7vw, 3.5rem); }
+  .kt__more { display: grid; gap: 1.75rem; margin-top: .75rem; }
+  .kt__more ol { list-style: none; padding: 0; counter-reset: s; display: grid; gap: .8rem; }
+  .kt__more li { counter-increment: s; display: grid; grid-template-columns: 2rem 1fr; gap: .8rem; align-items: center; line-height: 1.35; }
+  .kt__more li::before { content: counter(s); width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: .95rem; }
+  .kt__direct { display: grid; gap: .7rem; }
+  .kt__direct a { display: flex; align-items: center; gap: 1rem; padding: .95rem 1.1rem; border-radius: var(--radius); background: var(--white); border: 1px solid var(--line); text-decoration: none; color: var(--muted); font-size: .98rem; line-height: 1.35; }
+  .kt__direct a:hover { border-color: var(--accent); } .kt__direct svg { flex: none; color: var(--accent); } .kt__direct b { display: block; color: var(--ink); font-weight: 620; }
+  @media (min-width: 1000px) {
+    .kt__grid { grid-template-columns: 1fr 1.1fr; grid-template-rows: auto 1fr; gap: 2.5rem 5rem; }
+    .kt__form { grid-column: 2; grid-row: 1 / 3; } .kt__more { align-content: start; }
   }
-  .kt__fx iframe { display: block; width: 100%; height: 760px; border: 0; background: transparent; color-scheme: light; }
-  .kt__safe { font-size: var(--step--1); color: var(--muted); text-align: center; }
 </style>

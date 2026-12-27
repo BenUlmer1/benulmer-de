@@ -1,0 +1,23 @@
+---
+// Beispiele für Automationen als einfache Wenn-dann-Paare. Reiner Text, dadurch auch für Google lesbar.
+const paare = [
+  ['Angebot seit 3 Tagen offen', 'Freundliche Nachfrage geht raus'],
+  ['Termin ist morgen', 'Kunde bekommt eine Erinnerung'],
+  ['Auftrag unterschrieben', 'Projekt und Aufgaben sind angelegt'],
+  ['Projekt abgeschlossen', 'Bitte um eine Google-Bewertung'],
+];
+---
+<div class="wd">
+  <p class="wd__h">Zum Beispiel</p>
+  <ul>{paare.map(([w, d], i) => (<li style={`--i:${i}`}><span>{w}</span><i aria-label="dann"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i><b>{d}</b></li>))}</ul>
+</div>
+<style>
+  .wd { padding: clamp(1.3rem, 1rem + 1.5vw, 2rem); border-radius: 26px; color: #fff; background: radial-gradient(70% 60% at 90% 0%, #4767ec 0%, rgba(71,103,236,0) 70%), #101a3a; }
+  .wd__h { font-weight: 600; margin-bottom: 1rem; }
+  .wd ul { list-style: none; padding: 0; display: grid; gap: .7rem; }
+  .wd li { display: grid; grid-template-columns: auto 1fr; gap: .15rem .8rem; align-items: center; padding: .95rem 1.1rem; border-radius: 16px; background: #fff; color: var(--ink); }
+  .wd li span { grid-column: 2; color: var(--muted); font-size: .98rem; line-height: 1.35; } .wd li b { grid-column: 2; font-weight: 620; line-height: 1.3; }
+  .wd li i { grid-row: 1 / 3; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); transition: background .3s; }
+  @media (prefers-reduced-motion: no-preference) { .wd li i { animation: wd 8s ease calc(var(--i) * 2s) infinite; } }
+  @keyframes wd { 0%, 28%, to { background: var(--accent-soft); color: var(--accent); } 5%, 20% { background: var(--accent); color: #fff; } }
+</style>

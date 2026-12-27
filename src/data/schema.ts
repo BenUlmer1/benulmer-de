@@ -44,7 +44,7 @@ export function baseGraph() {
         'Webdesign', 'Conversion-Optimierung', 'Verkaufspsychologie', 'Copywriting',
         'Suchmaschinenoptimierung (SEO)', 'Generative Engine Optimization (GEO)', 'Local SEO',
         'Kundenportale', 'Meta Ads', 'Recruiting-Websites', 'Websites für Handwerksbetriebe',
-        'Anfrage-Systeme', 'Vertriebsautomatisierung', 'Lead-Management', 'Marketing-Automatisierung',
+        'Anfrage-Systeme', 'Vertriebsautomatisierung', 'Lead-Management', 'Marketing-Automatisierung', 'Prozessautomatisierung',
       ],
       slogan: site.tagline,
       knowsLanguage: 'de',

@@ -78,6 +78,11 @@ export const services = [
     short: 'Die Erweiterung nach dem Auftrag: Dokumente, Status und Freigaben an einem Ort.',
   },
   {
+    slug: 'automationen',
+    title: 'Automationen',
+    short: 'Individuell für Ihren Betrieb: Nachfassen, Termine, Rechnungen und Datenübertragung laufen von selbst.',
+  },
+  {
     slug: 'meta-ads',
     title: 'Meta Ads & Lead-Kampagnen',
     short: 'Mehr Tempo für das System: Kampagnen auf Facebook und Instagram, die direkt in Ihre Anfragestrecke laufen.',

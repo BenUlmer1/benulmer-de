@@ -69,12 +69,16 @@ const akte = [
     const ease = (x: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
     // Klassen je Zeitpunkt: [Name, ab, bis]
     const F: [string, number, number][] = [['wal', 1500, ENDE], ['sent', 3900, ENDE], ['land', 5700, ENDE], ['offer', 9300, ENDE], ['sign', 10900, ENDE], ['done', 13000, ENDE], ['ret', 14300, ENDE], ['press', 3650, 3950]];
-    const mitte = (sel: string, fx = 0.5, fy = 0.5) => { const a = scr.getBoundingClientRect(), b = q(sel).getBoundingClientRect(), k = a.width / scr.offsetWidth || 1; return [(b.left - a.left + b.width * fx) / k, (b.top - a.top + b.height * fy) / k]; };
+    const merk = new Map<string, number[]>(); addEventListener('resize', () => merk.clear());
+    const box = (sel: string) => { let m = merk.get(sel); if (!m) { const a = scr.getBoundingClientRect(), b = q(sel).getBoundingClientRect(), k = a.width / scr.offsetWidth || 1; m = [(b.left - a.left) / k, (b.top - a.top) / k, b.width / k, b.height / k]; merk.set(sel, m); } return m; };
+    const mitte = (sel: string, fx = 0.5, fy = 0.5) => { const [x, y, w, h] = box(sel); return [x + w * fx, y + h * fy]; };
+    let preisAlt = '';
     const render = (t: number) => {
       const akt = t >= START[2] ? 3 : t >= START[1] ? 2 : 1;
       if (fig.dataset.akt !== String(akt)) fig.dataset.akt = String(akt);
       F.forEach(([n, a, b]) => fig.classList.toggle(n, t >= a && t < b));
-      preis.textContent = (Math.round((18400 + 3500 * ease((t - 1550) / 800)) / 100) * 100).toLocaleString('de-DE') + ' €';
+      const pr = (Math.round((18400 + 3500 * ease((t - 1550) / 800)) / 100) * 100).toLocaleString('de-DE') + ' €';
+      if (pr !== preisAlt) preis.textContent = preisAlt = pr;
       go.forEach((b, i) => { b.classList.toggle('on', akt === i + 1); bars[i].style.transform = `scaleX(${Math.min(1, Math.max(0, (t - START[i]) / ((START[i + 1] ?? ENDE) - START[i])))})`; });
       // Fingerspur
       let p: number[] | null = null;
@@ -92,7 +96,7 @@ const akte = [
       go.forEach((b, i) => b.addEventListener('click', () => zeige(i))); zeige(2); return;
     }
     let t = 0, last = 0, an = false, raf = 0;
-    const tick = (now: number) => { if (!an) return; t += Math.min(60, now - last); last = now; if (t >= ENDE) t = 0; render(t); raf = requestAnimationFrame(tick); };
+    const tick = (now: number) => { if (!an) return; t += Math.min(60, now - last); last = now; if (t >= ENDE) { t = 0; merk.clear(); } render(t); raf = requestAnimationFrame(tick); };
     const lauf = (v: boolean) => { if (v === an) return; an = v; cancelAnimationFrame(raf); if (v) { last = performance.now(); raf = requestAnimationFrame(tick); } };
     go.forEach((b, i) => b.addEventListener('click', () => { t = START[i]; render(t); }));
     render(0);

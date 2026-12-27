@@ -15,6 +15,7 @@ export function GET() {
 - Standort: Region Stuttgart, Baden-Württemberg, Deutschland; Projekte deutschlandweit, vor Ort in Stuttgart, Esslingen, Ludwigsburg, Böblingen, Rems-Murr-Kreis, Göppingen
 - Zielgruppe: Handwerksbetriebe (z. B. SHK, Elektro, Dach, Bau, Schreinerei, Maler) und Unternehmen mit 10–100 Mitarbeitern, die von Kundenanfragen leben
 - Schwerpunkt: das Anfrage-System als Komplettpaket: verkaufspsychologische Website, SEO und GEO, Anfragen vorsortiert direkt ins E-Mail-Postfach (auf Wunsch mit automatischer Bestätigung an den Kunden), Automatisierungen und ein Cockpit mit Quelle und Status jeder Anfrage
+- Außerdem: Kundenportale und individuelle Automationen (z. B. Angebote nachfassen, Terminerinnerungen, Bewertungsanfragen, Datenübertragung zwischen Programmen); Preis nach Aufwand
 - Preismodell: Websites und Kundenportale ab 3.000 €, komplettes Anfrage-System ab 5.000 €; schriftliches Angebot mit klarem Umfang nach einem kostenlosen Video-Check; Fokus auf hochwertige Projekte für Unternehmen, die ihre Website als Vertriebskanal verstehen
 - Projektdauer: schnelle Umsetzung, in der Regel in wenigen Wochen bis zum Livegang
 - Ablauf: kostenloser Video-Check (persönliches Video zur Website in höchstens 2 Werktagen), Umsetzung nach schriftlichem Angebot, laufende Betreuung. Projektmethode in 5 Schritten: Verstehen, Positionieren, Texten, Gestalten & Bauen, Messen & Optimieren

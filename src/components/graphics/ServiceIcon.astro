@@ -23,6 +23,10 @@ const { name, size = 52 } = Astro.props;
     <path d="M28 30h20M28 37h14M28 44h17" />
     <rect class="si__a si__lock" x="12" y="30" width="6" height="6" rx="1" stroke="var(--accent)" />
   </>)}
+  {name === 'automationen' && (<>
+    <rect x="6" y="10" width="20" height="16" rx="4" /><rect x="38" y="38" width="20" height="16" rx="4" />
+    <path d="M26 18h14a8 8 0 0 1 8 8v12" stroke="var(--accent)" /><path d="m43 33 5 5 5-5" stroke="var(--accent)" /><circle cx="16" cy="46" r="7" /><path d="M16 26v13M23 46h15" />
+  </>)}
   {name === 'meta-ads' && (<>
     <circle cx="32" cy="32" r="20" /><circle cx="32" cy="32" r="12" /><circle cx="32" cy="32" r="4" fill="var(--accent)" stroke="var(--accent)" />
     <circle class="si__a si__pulse" cx="32" cy="32" r="20" stroke="var(--accent)" />

@@ -1,0 +1,50 @@
+---
+import Service from '../../layouts/Service.astro';
+import WennDann from '../../components/graphics/WennDann.astro';
+---
+<Service
+  seoTitle="Automationen für Handwerk & Mittelstand"
+  description="Individuelle Automationen für Ihren Betrieb: Angebote nachfassen, Termine, Rechnungen, Bewertungen und Datenübertragung zwischen Programmen. Region Stuttgart."
+  path="/leistungen/automationen/"
+  crumbs={[{ name: 'Leistungen', path: '/leistungen/' }, { name: 'Automationen', path: '/leistungen/automationen/' }]}
+  eyebrow="Automationen"
+  h1="Was sich wiederholt, läuft <em>von selbst</em>."
+  lead="Sie sagen mir, was Sie jeden Tag Zeit kostet. Ich baue die passende Automation."
+  tldr="Ben Ulmer entwickelt individuelle Automationen für Handwerksbetriebe und mittelständische Unternehmen. Typische Beispiele sind das Nachfassen von Angeboten, Terminerinnerungen, Bewertungsanfragen und das Übertragen von Daten zwischen Programmen. Jede Automation wird auf den Ablauf im Betrieb zugeschnitten."
+  serviceName="Individuelle Automationen"
+  serviceType="Prozessautomatisierung"
+  preis="Individuell"
+  angebotNote="Der Preis hängt davon ab, was laufen soll. Nach dem Video-Check und einem kurzen Gespräch erhalten Sie ein schriftliches Angebot mit klarem Umfang."
+  problemTitle="Kommt Ihnen das bekannt vor?"
+  problems={[
+    'Angebote gehen raus, und niemand fasst nach',
+    'Dieselben Daten werden in zwei Programme getippt',
+    'Kunden vergessen Termine oder Unterlagen',
+    'Um Bewertungen bittet nur, wer gerade daran denkt',
+  ]}
+  solutionTitle="Einmal eingerichtet, läuft es mit."
+  solutions={[]}
+  blocksTitle="So entsteht Ihre <em class='s'>Automation</em>."
+  blocks={[
+    { t: 'Zeitfresser finden', d: 'Sie zeigen mir den Ablauf, der am meisten nervt.' },
+    { t: 'Bauen und testen', d: 'Ich setze ihn um und teste mit echten Fällen aus Ihrem Betrieb.' },
+    { t: 'Behalten, was hilft', d: 'Sie sehen, was läuft, und können jederzeit eingreifen.' },
+  ]}
+  includes={[
+    'Aufnahme Ihres heutigen Ablaufs',
+    'Umsetzung passend zu Ihren Programmen',
+    'Test mit echten Fällen',
+    'Meldung, wenn etwas nicht durchläuft',
+    'Kurze Einweisung für Ihr Team',
+    'Auf Wunsch laufende Betreuung',
+  ]}
+  faqs={[
+    { q: 'Was lässt sich in einem Handwerksbetrieb automatisieren?', a: 'Alles, was regelmäßig nach demselben Muster abläuft: Angebote nachfassen, Termine bestätigen und erinnern, Unterlagen anfordern, Rechnungen anstoßen, um Bewertungen bitten oder Daten von einem Programm ins andere übertragen.' },
+    { q: 'Muss ich meine Programme wechseln?', a: 'In der Regel nicht. Ich prüfe zuerst, ob Ihre Programme eine Schnittstelle oder einen Export bieten. Wenn etwas nicht geht, sage ich Ihnen das vor dem Angebot.' },
+    { q: 'Was kostet eine Automation?', a: 'Das hängt vom Ablauf und den beteiligten Programmen ab. Eine einfache Erinnerung ist schnell gebaut, eine Verbindung mehrerer Programme aufwendiger. Sie erhalten vorab ein schriftliches Angebot.' },
+    { q: 'Was passiert, wenn etwas schiefgeht?', a: 'Sie bekommen eine Meldung, wenn ein Schritt nicht durchläuft. Wichtige Schritte wie der Versand von Angeboten lassen sich so bauen, dass Sie vorher freigeben.' },
+  ]}
+  cta={{ title: 'Was kostet Sie jeden Tag Zeit?' }}
+>
+  <WennDann slot="visual" />
+</Service>
