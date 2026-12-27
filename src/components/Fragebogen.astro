@@ -205,10 +205,19 @@ const REST = [
     ['1 bis 9', IC.p1, BL], ['10 bis 24', IC.p2, BL], ['25 bis 100', IC.p3, BL], ['Über 100', IC.p4, BL] ] },
   { k: 'wert', t: t('Wie viel ist ein durchschnittlicher Auftrag wert?', 'Was ist ein Auftrag bei euch ungefähr wert?'), hint: 'Eine grobe Schätzung reicht.', slider: true },
   { k: 'budget', t: '', hint: t('Ein grober Rahmen genügt.', 'Ein grober Rahmen reicht. Websites starten bei 3.000\u00a0€, das komplette Anfrage-System bei 5.000\u00a0€.'), o: [
-    ['', IC.e1, T('#eef1f6', '#46506a')], ['', IC.e1, BL], ['', IC.e1, T('#e7f1fe', '#2f6fe0')], ['', IC.e1, T('#e6f6ef', '#1f9d6b')], [t('Weiß ich noch nicht', 'Weiß ich noch nicht'), IC.q, T('#eef1f6', '#46506a')] ] },
+    ['', IC.e1, T('#eef1f6', '#46506a')], ['', IC.e1, BL], ['', IC.e1, T('#e7f1fe', '#2f6fe0')], ['', IC.e1, T('#e6f6ef', '#1f9d6b')]] },
 ];
 const LEIST = ['Website', 'Komplettes Anfrage-System', 'Kundenportal', 'Individuelle Automation', 'Noch offen'];
-const STEPS = [ERSTE, BRANCHE, ...REST];
+// Bei einer Automation zählt die grobe Richtung statt des Auftragswerts. So bleiben es immer fünf Fragen.
+const RICHTUNG = { k: 'automation', t: t('Was soll automatisch laufen?', 'Was soll automatisch laufen?'), hint: 'Eine grobe Richtung reicht.', o: [
+  ['Angebote und Nachfassen', IC.up, BL],
+  ['Termine und Erinnerungen', IC.cal, T('#e6f6ef', '#1f9d6b')],
+  ['Rechnungen und Zahlungen', IC.e1, T('#fff4dc', '#c98a07')],
+  ['Daten zwischen Programmen', IC.auto, T('#efeafe', '#6a4fd8')],
+  ['Anfragen und Kundenkontakt', IC.filt, T('#e7f1fe', '#2f6fe0')],
+  ['Etwas anderes', IC.more, T('#eef1f6', '#46506a')] ] };
+let STEPS;
+const setSteps = () => { STEPS = S.a.leistung === 3 ? [ERSTE, RICHTUNG, BRANCHE, ...REST.filter(x => x.k !== 'wert')] : [ERSTE, BRANCHE, ...REST]; };
 /* Auftragswert: logarithmische Skala 500 € – 100.000 €+ */
 const VMIN = 500, VMAX = 100000;
 const toVal = p => { const v = VMIN * Math.pow(VMAX / VMIN, p / 100); const r = v < 2000 ? 100 : v < 10000 ? 500 : v < 50000 ? 1000 : 5000; return Math.round(v / r) * r; };
@@ -216,6 +225,7 @@ const toPos = v => Math.log(v / VMIN) / Math.log(VMAX / VMIN) * 100;
 const fmt = v => (v >= VMAX ? '100.000 €+' : v.toLocaleString('de-DE') + ' €');
 
 const S = { step: 0, a: {}, wert: 5000, f: {}, view: 'q', sent: false };
+setSteps();
 const stage = $('#stage');
 
 function progress() {
@@ -250,6 +260,7 @@ const PLAN = () => {
 function applyBudget() {
   const s = STEPS.find(x => x.k === 'budget'), pl = PLAN();
   s.t = t(`Welches Budget planen Sie für ${pl.was} ein?`, 'Welcher Rahmen ist für dich denkbar?');
+  if (!EMBED) s.hint = S.a.leistung === 3 ? 'Ein grober Rahmen reicht.' : 'Ein grober Rahmen reicht. Websites starten bei 3.000\u00a0€, das komplette Anfrage-System bei 5.000\u00a0€.';
   s.o = s.o.map((o, i) => [pl.o[i] ?? o[0], o[1], o[2]]);
 }
 function showQ() {
@@ -259,7 +270,7 @@ stage.addEventListener('click', e => {
   const o = e.target.closest('.opt');
   if (o && S.view === 'q') {
         stage.querySelectorAll('.opt').forEach(x => x.classList.toggle('sel', x === o));
-    const key = STEPS[S.step].k; if (key === 'leistung' && S.a.leistung !== +o.dataset.i) delete S.a.budget;
+    const key = STEPS[S.step].k; if (key === 'leistung' && S.a.leistung !== +o.dataset.i) delete S.a.budget; if (key === 'leistung') { S.a.leistung = +o.dataset.i; setSteps(); }
     S.a[key] = +o.dataset.i; next(); return;
   }
   const pm = e.target.closest('.pm');
@@ -349,7 +360,7 @@ stage.addEventListener('submit', async e => {
   const qs = new URLSearchParams(location.search);
   let src = null; try { src = JSON.parse(sessionStorage.getItem('bu_source') || 'null'); } catch (_) {}
   const utm = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].filter(k => qs.get(k)).map(k => `${k}=${qs.get(k)}`).join('&');
-  const payload = { name: S.f.name, firma: S.f.firma, telefon: S.f.tel || '', email: S.f.mail, website: S.f.noweb ? 'Noch keine Website' : (S.f.web || ''), video_per: S.f.noweb ? '' : (S.f.via || 'WhatsApp'), anruf_erlaubt: S.f.call ? 'Ja' : 'Nein', branche: LABEL('branche'), auftragswert: LABEL('wert'), mitarbeiter: LABEL('ma'), budget: LABEL('budget') };
+  const payload = { name: S.f.name, firma: S.f.firma, telefon: S.f.tel || '', email: S.f.mail, website: S.f.noweb ? 'Noch keine Website' : (S.f.web || ''), video_per: S.f.noweb ? '' : (S.f.via || 'WhatsApp'), anruf_erlaubt: S.f.call ? 'Ja' : 'Nein', ...(S.a.leistung === 3 ? { automation: LABEL('automation') } : { auftragswert: LABEL('wert') }), branche: LABEL('branche'), ansprache: EMBED ? 'Sie' : 'du', mitarbeiter: LABEL('ma'), budget: LABEL('budget') };
   const fd = new FormData();
   Object.entries({ 'form-name': 'vertriebs-check', leistung: LEIST[S.a.leistung], ...payload, quelle: qs.get('utm_source') || (src && src.quelle) || (EMBED ? 'Kontaktseite' : 'Direkt'), kanal: qs.get('utm_medium') || (src && src.kanal) || '', einstiegsseite: (src && src.einstieg) || (EMBED ? '/kontakt/' : '/start/'), referrer: (src && src.referrer) || (EMBED ? '' : document.referrer || ''), utm: utm || (src && src.utm) || '', datenschutz: 'ja', firma_url: ($('#hp') || {}).value || '' }).forEach(([k, v]) => fd.append(k, v));
   let sent = false;

@@ -30,7 +30,7 @@ export async function handleAnfrage(request, env) {
 // MAIL_TO ist ein Secret im Cloudflare-Dashboard, damit die private Adresse nicht im Repo steht.
 const LABELS = [
   ['name', 'Name'], ['firma', 'Firma'], ['email', 'E-Mail'], ['telefon', 'Telefon'], ['website', 'Website'],
-  ['leistung', 'Worum geht es'], ['branche', 'Branche'], ['mitarbeiter', 'Mitarbeiter'], ['budget', 'Budget'],
+  ['leistung', 'Worum geht es'], ['automation', 'Automatisiert werden soll'], ['branche', 'Branche'], ['mitarbeiter', 'Mitarbeiter'], ['budget', 'Budget'],
   ['ziel', 'Soll besser werden'], ['auftragswert', 'Auftragswert'], ['video_per', 'Video per'], ['anruf_erlaubt', 'Anruf erlaubt'],
   ['zeitraum', 'Zeitraum'], ['nachricht', 'Nachricht'], ['aufmerksam', 'Aufmerksam geworden durch'],
   ['quelle', 'Quelle'], ['kanal', 'Kanal'], ['einstiegsseite', 'Einstiegsseite'], ['referrer', 'Verweis'], ['utm', 'Kampagne'],
@@ -42,7 +42,7 @@ async function sendeBenachrichtigung(env, data, created) {
   const wer = fmt(data.firma) || fmt(data.name) || 'Unbekannt';
   const subject = `Neue Anfrage: ${fmt(data.leistung) || 'Website'} – ${wer}`.replace(/[\r\n]+/g, ' ').slice(0, 180);
   const zeit = new Date(created).toLocaleString('de-DE', { timeZone: 'Europe/Berlin' });
-  const known = new Set(LABELS.map(([k]) => k).concat('datenschutz'));
+  const known = new Set(LABELS.map(([k]) => k).concat('datenschutz', 'ansprache'));
   const zeilen = LABELS.filter(([k]) => fmt(data[k])).map(([k, l]) => `${l}: ${fmt(data[k])}`)
     .concat(Object.keys(data).filter((k) => !known.has(k) && fmt(data[k])).map((k) => `${k}: ${fmt(data[k])}`));
   const text = `Neue Anfrage über benulmer-webdesign.de (${zeit} Uhr)\n\n${zeilen.join('\n')}\n\nDie Anfrage steht auch im Cockpit. Antworten Sie einfach auf diese E-Mail, um dem Kunden zu schreiben.`;
@@ -69,7 +69,7 @@ async function sendeBestaetigung(env, data) {
   const to = fmt(data.email);
   if (!/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(to)) return;
   // Keine Eingaben des Absenders in den Text übernehmen, sonst ließe sich das Formular für fremde Werbung missbrauchen.
-  const du = /Instagram/.test(fmt(data.leistung));
+  const du = fmt(data.ansprache) === 'du';
   const text = du
     ? 'Hi,\n\ndanke für deine Anfrage. Ich schau mir deine Website an und nehme dir ein Video auf. Du bekommst es in höchstens 2 Werktagen.\n\nFalls du etwas Bestimmtes wissen willst, antworte einfach auf diese Mail.\n\nViele Grüße\nBen Ulmer\n+49 1578 0947130'
     : 'Guten Tag,\n\nvielen Dank für Ihre Anfrage. Ich sehe mir Ihre Website an und nehme Ihnen ein Video auf. Sie bekommen es in höchstens 2 Werktagen.\n\nWenn Sie etwas Bestimmtes wissen möchten, antworten Sie einfach auf diese E-Mail.\n\nViele Grüße\nBen Ulmer\n+49 1578 0947130';
