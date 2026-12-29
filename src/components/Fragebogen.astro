@@ -1,14 +1,15 @@
 ---
-// Fragebogen für den Video-Check. Läuft direkt in der Seite (kein iframe): modus="du" auf /start/, modus="sie" auf /kontakt/.
+// Fragebogen für den Video-Check. Läuft direkt in der Seite (kein iframe): modus="start" auf /start/, modus="kontakt" auf /kontakt/. Beide sprechen den Besucher mit du an.
 // Anfragen gehen an /api/anfrage (Worker: Datenbank + E-Mail). Alle Stile stehen unter .fx, damit sie nichts anderes beeinflussen.
-interface Props { modus: 'du' | 'sie' }
+// Auf /kontakt/ stehen keine Einstiegspreise. Nur wenn das Budget nicht reicht, nennt sure() den Mindestpreis.
+interface Props { modus: 'start' | 'kontakt' }
 const { modus } = Astro.props;
 ---
 <div class="fx" id="fx" data-modus={modus}>
  <button type="button" class="back" id="back" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Zurück</button>
  <div class="card" id="card">
-  <div class="meta"><span id="mt">Video-Check</span><span id="mn">1 von 5</span></div>
-  <div class="prog" id="prog" role="progressbar" aria-label="Fortschritt" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="meta"><span id="mt">{modus === 'kontakt' ? 'Frage 1 von 5' : 'Video-Check'}</span><span id="mn">{modus === 'kontakt' ? 'etwa eine Minute' : '1 von 5'}</span></div>
+  <div class="prog" id="prog" role="progressbar" aria-label="Fortschritt" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"><i></i><i></i><i></i><i></i><i></i>{modus === 'kontakt' && <svg class="lauf" id="lauf" viewBox="0 0 112 118" aria-hidden="true"><g stroke="currentColor" stroke-width="10" stroke-linecap="round" fill="none"><path d="M42 7l4 22"/><path d="M17 21l16 12"/><path d="M6 48h24"/></g><path d="M48 46c0-3 3.3-4.6 5.6-2.700l49 40.600c2.400 2 1 5.900-2.100 5.900H80.400l10.700 20.400c.9 1.700.2 3.700-1.500 4.500l-7 3.400c-1.700.8-3.700.1-4.500-1.600L67.300 96 54 108.200c-2.200 2-5.900.5-5.900-2.500z" fill="currentColor"/></svg>}</div>
   <div class="stage" id="stage" aria-live="polite"></div>
  </div>
  <div class="below"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>Kostenlos</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>Persönliches Video</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>Unverbindlich</span></div>
@@ -145,6 +146,30 @@ const { modus } = Astro.props;
 .fx .go.blue:hover{background:var(--blue2)}
 }
 .fx .step.first{animation:none}
+/* Kontaktseite */
+.fx[data-modus="kontakt"] .card{padding:24px 18px 20px;box-shadow:0 0 0 1px #e1e7f4,0 40px 80px -40px rgba(30,52,140,.45)}
+.fx[data-modus="kontakt"] form.res h2,.fx[data-modus="kontakt"] form.res .hint{text-align:left;margin-left:0}
+.fx .opt .ar{flex:none}
+.fx[data-modus="kontakt"] .meta{padding-right:2px}
+.fx[data-modus="kontakt"] .prog{position:relative;margin:18px 0 30px}
+.fx[data-modus="kontakt"] .prog i{height:6px;border-radius:6px}
+.fx .lauf{position:absolute;top:-3px;width:27px;height:auto;margin-left:-23px;color:var(--ink);overflow:visible;transition:left .7s cubic-bezier(.3,1.3,.4,1);filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff)}
+.fx .lauf g{color:var(--blue);transform-box:fill-box;transform-origin:100% 100%}.fx .lauf.klick g{animation:fx-klick .5s .55s ease-out both}
+@keyframes fx-klick{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.25);opacity:1}100%{transform:none;opacity:1}}
+.fx[data-modus="kontakt"] .step h2{font-size:clamp(27px,7.4vw,37px);text-wrap:balance}
+.fx[data-modus="kontakt"] .step h2 em{font-size:1.08em}
+.fx .opts.til{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fx .opt.kachel{flex-direction:column;align-items:stretch;gap:0;padding:0;border-radius:18px;overflow:hidden}
+.fx .opt.kachel .bild{display:block;overflow:hidden}.fx .opt.kachel .bild svg{display:block;width:100%;max-width:200px;height:auto;margin:0 auto}
+.fx .opt.kachel .tx{padding:12px 13px 14px;font-weight:600;font-size:16px;line-height:1.25;letter-spacing:-.01em}
+.fx .opt.kachel .mv{transition:transform .35s var(--ease)}
+.fx .opt.kachel.sel{box-shadow:0 0 0 2.5px var(--blue)}
+.fx .opt.breit{grid-column:1/-1;border-radius:18px}
+.fx[data-modus="kontakt"] .opt{border-radius:18px}.fx[data-modus="kontakt"] .opt .ic{width:44px;height:44px;border-radius:13px}.fx[data-modus="kontakt"] .opt .ic svg{width:23px;height:23px}
+.fx[data-modus="kontakt"] .go{border-radius:16px}
+@media(min-width:700px){.fx .opt.kachel .tx{padding:14px 17px 17px;font-size:17.5px}.fx .opt.kachel .bild svg{max-width:172px}}
+@media(hover:hover){.fx .opt.kachel:hover .mv{transform:translateY(-3px)}}
+@media(min-width:700px){.fx[data-modus="kontakt"] .card{padding:32px 30px 30px}}
 </style>
 
 <script is:inline>
@@ -187,29 +212,29 @@ const IC = {
 };
 const T = (bg, c) => `--tint:${bg};--tc:${c}`;
 const ROOT = document.getElementById('fx');
-/* Sie auf der Kontaktseite, du auf /start/ */
-const EMBED = ROOT.dataset.modus === 'sie';
-const t = (sie, du) => (EMBED ? sie : du);
+/* t(Text auf /kontakt/, Text auf /start/) */
+const EMBED = ROOT.dataset.modus === 'kontakt';
+const t = (kontakt, start) => (EMBED ? kontakt : start);
 const BL = T('#eef2fd', '#3b5bdb');
-const BRANCHE = { k: 'branche', t: t('In welcher Branche sind Sie tätig?', 'Was macht dein Betrieb?'), g2: true, o: [
+const BRANCHE = { k: 'branche', t: t('In welcher <em>Branche</em> arbeitest du?', 'Was macht dein Betrieb?'), g2: true, o: [
     ['Küchenstudio', IC.kue, T('#efeafe', '#6a4fd8')], ['Schreiner & Innenausbau', IC.holz, T('#f6ede4', '#a2652e')], ['Pool & Garten', IC.gala, T('#e6f6ef', '#1f9d6b')], ['Dach, Bau & Sanierung', IC.dach, T('#fdeeea', '#d0563c')],
     ['Bad & Heizung', IC.shk, T('#e7f1fe', '#2f6fe0')], ['Elektro & Solar', IC.el, T('#fff4dc', '#c98a07')], ['Industrie', IC.ind, T('#eef1f6', '#46506a')], ['Andere Branche', IC.more, BL] ] };
-const ERSTE = { k: 'leistung', t: t('Was brauchen Sie?', 'Was brauchst du?'), o: [
-  ['Eine neue Website', IC.bau, T('#e7f1fe', '#2f6fe0'), 'ab 3.000 €'],
-  ['Ein komplettes Anfrage-System', IC.up, BL, 'Website, Anfragen und Cockpit, ab 5.000 €'],
-  ['Ein Kundenportal', IC.cal, T('#e6f6ef', '#1f9d6b'), 'ab 3.000 €'],
-  ['Eine Automation', IC.auto, T('#efeafe', '#6a4fd8'), t('individuell für Ihren Betrieb', 'individuell für deinen Betrieb')],
-  ['Weiß ich noch nicht', IC.q, T('#eef1f6', '#46506a')] ] };
+const ERSTE = { k: 'leistung', t: t('Was <em>brauchst</em> du?', 'Was brauchst du?'), o: [
+  ['Eine neue Website', IC.bau, T('#e7f1fe', '#2f6fe0'), t('Neu gebaut oder grundlegend überarbeitet', 'ab 3.000 €')],
+  ['Ein komplettes Anfrage-System', IC.up, BL, t('Website, Anfragen und Cockpit aus einer Hand', 'Website, Anfragen und Cockpit, ab 5.000 €')],
+  ['Ein Kundenportal', IC.cal, T('#e6f6ef', '#1f9d6b'), t('Status, Dokumente und Unterschrift an einem Ort', 'ab 3.000 €')],
+  ['Eine Automation', IC.auto, T('#efeafe', '#6a4fd8'), t('Wiederkehrende Büroarbeit läuft von selbst', 'individuell für deinen Betrieb')],
+  ['Weiß ich noch nicht', IC.q, T('#eef1f6', '#46506a'), t('Das klären wir gemeinsam', '')] ] };
 const REST = [
-  { k: 'ma', t: t('Wie viele Mitarbeiter hat Ihr Betrieb?', 'Wie viele seid ihr?'), o: [
+  { k: 'ma', t: t('Wie viele <em>Mitarbeiter</em> hat dein Betrieb?', 'Wie viele seid ihr?'), o: [
     ['1 bis 9', IC.p1, BL], ['10 bis 24', IC.p2, BL], ['25 bis 100', IC.p3, BL], ['Über 100', IC.p4, BL] ] },
-  { k: 'wert', t: t('Wie viel ist ein durchschnittlicher Auftrag wert?', 'Was ist ein Auftrag bei euch ungefähr wert?'), hint: 'Eine grobe Schätzung reicht.', slider: true },
+  { k: 'wert', t: t('Was ist ein <em>Auftrag</em> bei dir ungefähr wert?', 'Was ist ein Auftrag bei euch ungefähr wert?'), hint: 'Eine grobe Schätzung reicht.', slider: true },
   { k: 'budget', t: '', hint: t('Ein grober Rahmen genügt.', 'Ein grober Rahmen reicht. Websites starten bei 3.000\u00a0€, das komplette Anfrage-System bei 5.000\u00a0€.'), o: [
     ['', IC.e1, T('#eef1f6', '#46506a')], ['', IC.e1, BL], ['', IC.e1, T('#e7f1fe', '#2f6fe0')], ['', IC.e1, T('#e6f6ef', '#1f9d6b')]] },
 ];
 const LEIST = ['Website', 'Komplettes Anfrage-System', 'Kundenportal', 'Individuelle Automation', 'Noch offen'];
 // Bei einer Automation zählt die grobe Richtung statt des Auftragswerts. So bleiben es immer fünf Fragen.
-const RICHTUNG = { k: 'automation', t: t('Was soll automatisch laufen?', 'Was soll automatisch laufen?'), hint: 'Eine grobe Richtung reicht.', o: [
+const RICHTUNG = { k: 'automation', t: t('Was soll <em>automatisch</em> laufen?', 'Was soll automatisch laufen?'), hint: 'Eine grobe Richtung reicht.', o: [
   ['Angebote und Nachfassen', IC.up, BL],
   ['Termine und Erinnerungen', IC.cal, T('#e6f6ef', '#1f9d6b')],
   ['Rechnungen und Zahlungen', IC.e1, T('#fff4dc', '#c98a07')],
@@ -230,10 +255,12 @@ const stage = $('#stage');
 
 function progress() {
   const n = S.view === 'q' ? S.step : 5;
-  [...$('#prog').children].forEach((b, i) => b.classList.toggle('on', i < n || (S.view === 'q' && i === S.step)));
+  const lauf = $('#lauf');
+  if (lauf) { lauf.style.left = `${Math.min(5, S.view === 'q' ? S.step + 1 : 5) * 20}%`; lauf.classList.remove('klick'); void lauf.getBoundingClientRect(); lauf.classList.add('klick'); }
+  [...$('#prog').querySelectorAll('i')].forEach((b, i) => b.classList.toggle('on', i < n || (S.view === 'q' && i === S.step)));
   $('#prog').setAttribute('aria-valuenow', Math.min(5, S.step + 1));
-  $('#mn').textContent = S.view === 'q' ? `${S.step + 1} von 5` : '';
-  $('#mt').textContent = S.view === 'q' ? t('Ihr kostenloser Video-Check', 'Dein kostenloser Video-Check') : S.view === 'sure' ? 'Kurz nachgefragt' : S.view === 'no' ? t('Ihr Ergebnis', 'Dein Ergebnis') : S.view === 'done' ? 'Angekommen' : 'Letzter Schritt';
+  $('#mn').textContent = S.view === 'q' ? t(S.step ? '' : 'etwa eine Minute', `${S.step + 1} von 5`) : '';
+  $('#mt').textContent = S.view === 'q' ? t(`Frage ${S.step + 1} von 5`, 'Dein kostenloser Video-Check') : S.view === 'sure' ? 'Kurz nachgefragt' : S.view === 'no' ? 'Dein Ergebnis' : S.view === 'done' ? 'Angekommen' : 'Letzter Schritt';
   $('#back').classList.toggle('on', (S.view === 'q' && S.step > 0) || (S.view !== 'q' && !S.sent) || (!EMBED && S.view === 'q'));
 }
 swap.n = 0;
@@ -241,25 +268,40 @@ function swap(html, after) {
   stage.innerHTML = `<div class="step${swap.n ? "" : " first"}">${html}</div>`;
   progress(); after && after(stage.firstElementChild);
   // Nach dem Tippen steht die nächste Frage immer oben im Bild, ohne Nachrutschen
-  if (swap.n++) { const top = ROOT.getBoundingClientRect().top; if (innerWidth < 1000 || top < 70) scrollTo({ top: scrollY + top - (EMBED ? 72 : 16), behavior: 'instant' }); }
+  if (swap.n++) { const top = ROOT.getBoundingClientRect().top; if (EMBED || innerWidth < 1000 || top < 70) scrollTo({ top: scrollY + top - (EMBED ? (innerWidth > 640 ? 86 : 72) : 16), behavior: 'instant' }); }
+}
+const nurText = h => h.replace(/<[^>]+>/g, '');
+/* Kleine Bilder für die erste Frage auf /kontakt/ */
+const BILD = [
+  ['#e4edff', 'Neu oder überarbeitet', '<rect x="22" y="13" width="86" height="62" rx="7" fill="#fff"/><path d="M22 20a7 7 0 0 1 7-7h72a7 7 0 0 1 7 7v4H22z" fill="#0b1630"/><circle cx="29.500" cy="18.500" r="1.600" fill="#8fa6ff"/><circle cx="35" cy="18.500" r="1.600" fill="#8fa6ff"/><rect x="30" y="33" width="34" height="5" rx="2.500" fill="#0b1630"/><rect x="30" y="42" width="26" height="3.500" rx="1.700" fill="#c3cee6"/><rect class="mv" x="30" y="52" width="25" height="10" rx="4" fill="#3b5bdb"/><rect x="72" y="32" width="28" height="35" rx="4" fill="#9db4ff"/><path d="M72 60l9-10 7 7 5-4 7 7v3a4 4 0 0 1-4 4H76a4 4 0 0 1-4-4z" fill="#3b5bdb"/><circle cx="92" cy="41" r="3.500" fill="#fff"/>'],
+  ['#0f1c49', 'Website, Anfragen, Cockpit', '<path d="M42 44h16M74 44h14" stroke="#7d97ff" stroke-width="2.500" stroke-dasharray="3 4" stroke-linecap="round"/><rect x="12" y="24" width="32" height="40" rx="5" fill="#fff"/><rect x="17" y="30" width="22" height="13" rx="2.500" fill="#9db4ff"/><rect x="17" y="48" width="15" height="3" rx="1.500" fill="#c3cee6"/><rect x="17" y="54.500" width="22" height="5" rx="2.500" fill="#3b5bdb"/><g class="mv"><rect x="54" y="35" width="24" height="18" rx="4" fill="#3b5bdb"/><path d="M57.500 39.500l8.500 6 8.500-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="86" y="24" width="32" height="40" rx="5" fill="#fff"/><rect x="92" y="47" width="5" height="11" rx="1.500" fill="#9db4ff"/><rect x="99.500" y="40" width="5" height="18" rx="1.500" fill="#6f8cff"/><rect x="107" y="32" width="5" height="26" rx="1.500" fill="#3b5bdb"/>'],
+  ['#dcf3e8', 'Status und Unterschrift', '<rect x="43" y="8" width="44" height="86" rx="9" fill="#0b1630"/><rect x="46.500" y="11.500" width="37" height="80" rx="6" fill="#fff"/><circle cx="54" cy="24" r="3.500" fill="#1f9d6b"/><rect x="61" y="22" width="17" height="4" rx="2" fill="#c9d8d1"/><circle cx="54" cy="35" r="3.500" fill="#1f9d6b"/><rect x="61" y="33" width="13" height="4" rx="2" fill="#c9d8d1"/><rect x="50.500" y="45" width="29" height="22" rx="4" fill="#eaf7f1"/><path class="mv" d="M54 59c3-8 6-8 5-2s4 2 6-2 3 5 6 1 3 0 5 0" fill="none" stroke="#0b1630" stroke-width="1.800" stroke-linecap="round"/><circle cx="92" cy="30" r="10" fill="#1f9d6b"/><path d="M87.500 30.500l3.200 3.200 6-6.500" fill="none" stroke="#fff" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/>'],
+  ['#ebe5ff', 'Büroarbeit läuft von selbst', '<rect x="16" y="20" width="44" height="19" rx="6" fill="#fff"/><circle cx="25.500" cy="29.500" r="4" fill="#6a4fd8"/><rect x="33" y="27.500" width="20" height="4" rx="2" fill="#cfc4f3"/><rect x="70" y="49" width="44" height="19" rx="6" fill="#fff"/><circle cx="79.500" cy="58.500" r="4" fill="#1f9d6b"/><rect x="87" y="56.500" width="20" height="4" rx="2" fill="#cfc4f3"/><path d="M60 29.500h20a10 10 0 0 1 10 10V46" fill="none" stroke="#6a4fd8" stroke-width="2.500" stroke-linecap="round"/><path d="M86 43l4 4.500 4-4.500" fill="none" stroke="#6a4fd8" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/><g class="mv"><circle cx="38" cy="58" r="11" fill="#6a4fd8"/><path d="M40 50.500l-6 8.500h4.500l-1.500 6.500 6-8.500h-4.500z" fill="#fff"/></g>'],
+];
+const STUFE = n => `<svg viewBox="0 0 24 24" fill="currentColor">${[0, 1, 2, 3].map(i => `<rect x="${3 + i * 4.8}" y="${15 - i * 3.6}" width="3.500" height="${5 + i * 3.6}" rx="1.300" opacity="${i <= n ? 1 : .22}"/>`).join('')}</svg>`;
+function ersteHTML(s) {
+  return `<h2>${s.t}</h2><div class="opts til" role="group" aria-label="${nurText(s.t)}">${s.o.map(([l, ic, tint], i) => { const b = BILD[i], sel = S.a[s.k] === i ? ' sel' : '';
+    return b ? `<button class="opt kachel${sel}" data-i="${i}"><span class="bild" style="background:${b[0]}"><svg viewBox="0 0 130 82" aria-hidden="true">${b[2]}</svg></span><span class="tx">${l.replace(/^Eine? (neue |komplettes )?/, '')}<small>${b[1]}</small></span></button>`
+      : `<button class="opt breit${sel}" data-i="${i}" style="${tint}"><span class="ic">${ic}</span><span class="tx">${l}</span>${ARROW}</button>`; }).join('')}</div>`;
 }
 function qHTML(s) {
+  if (EMBED && s.k === 'leistung') return ersteHTML(s);
   if (s.slider) return `<h2>${s.t}</h2><p class="hint">${s.hint}</p>
     <div class="val"><button class="pm" data-d="-1" aria-label="Weniger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button><div class="num" id="num" role="status">${fmt(S.wert)}</div><button class="pm" data-d="1" aria-label="Mehr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
-    <input class="rng" id="rng" type="range" min="0" max="100" step="0.5" value="${toPos(S.wert)}" aria-label="${s.t}" style="--v:${toPos(S.wert)}%"><div class="ends"><span>500 €</span><span>100.000 €+</span></div>
+    <input class="rng" id="rng" type="range" min="0" max="100" step="0.5" value="${toPos(S.wert)}" aria-label="${nurText(s.t)}" style="--v:${toPos(S.wert)}%"><div class="ends"><span>500 €</span><span>100.000 €+</span></div>
     <button class="go" id="cont">Weiter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`;
-  return `<h2>${s.t}</h2>${s.hint ? `<p class="hint">${s.hint}</p>` : ''}<div class="opts${s.g2 ? ' g2' : ''}" role="group" aria-label="${s.t}">${s.o.map(([l, ic, tint, sub, tag], i) => `<button class="opt${S.a[s.k] === i ? ' sel' : ''}" data-i="${i}" style="--i:${i};${tint}"><span class="ic">${ic}</span><span class="tx">${l}${tag ? `<em class="bdg">${tag}</em>` : ''}${sub ? `<small>${sub}</small>` : ''}</span>${ARROW}</button>`).join('')}</div>`;
+  return `<h2>${s.t}</h2>${s.hint ? `<p class="hint">${s.hint}</p>` : ''}<div class="opts${s.g2 ? ' g2' : ''}" role="group" aria-label="${nurText(s.t)}">${s.o.map(([l, ic, tint, sub, tag], i) => `<button class="opt${S.a[s.k] === i ? ' sel' : ''}" data-i="${i}" style="--i:${i};${tint}"><span class="ic">${EMBED && s.k === 'budget' ? STUFE(i) : ic}</span><span class="tx">${l}${tag ? `<em class="bdg">${tag}</em>` : ''}${sub ? `<small>${sub}</small>` : ''}</span>${ARROW}</button>`).join('')}</div>`;
 }
 const PLAN = () => {
   const l = S.a.leistung, std = ['Unter 3.000 €', '3.000 bis 5.000 €', '5.000 bis 10.000 €', 'Über 10.000 €'];
-  if (l === 1) return { min: 5000, was: 'Ihr Anfrage-System', o: ['Unter 5.000 €', '5.000 bis 8.000 €', '8.000 bis 12.000 €', 'Über 12.000 €'] };
-  if (l === 3) return { min: 0, was: 'Ihre Automation', o: std };
-  if (l === 2) return { min: 3000, was: 'Ihr Kundenportal', o: std };
-  return { min: 3000, was: l === 4 ? 'Ihr Projekt' : 'Ihre neue Website', o: std };
+  if (l === 1) return { min: 5000, was: 'dein Anfrage-System', o: ['Unter 5.000 €', '5.000 bis 8.000 €', '8.000 bis 12.000 €', 'Über 12.000 €'] };
+  if (l === 3) return { min: 0, was: 'deine Automation', o: std };
+  if (l === 2) return { min: 3000, was: 'dein Kundenportal', o: std };
+  return { min: 3000, was: l === 4 ? 'dein Projekt' : 'deine neue Website', o: std };
 };
 function applyBudget() {
   const s = STEPS.find(x => x.k === 'budget'), pl = PLAN();
-  s.t = t(`Welches Budget planen Sie für ${pl.was} ein?`, 'Welcher Rahmen ist für dich denkbar?');
+  s.t = t(`Welches <em>Budget</em> planst du für ${pl.was} ein?`, 'Welcher Rahmen ist für dich denkbar?');
   if (!EMBED) s.hint = S.a.leistung === 3 ? 'Ein grober Rahmen reicht.' : 'Ein grober Rahmen reicht. Websites starten bei 3.000\u00a0€, das komplette Anfrage-System bei 5.000\u00a0€.';
   s.o = s.o.map((o, i) => [pl.o[i] ?? o[0], o[1], o[2]]);
 }
@@ -300,12 +342,13 @@ function result() {
 function sure() {
   S.view = 'sure';
   const w = S.a.wert ?? S.wert, l = S.a.leistung, min = PLAN().min.toLocaleString('de-DE');
+  const EHR = t('', 'Kurz ehrlich: ');
   const TXT = {
-    sys: ['Kurz ehrlich: Ein Anfrage-System ist <em>keine Standard-Website.</em>', `Website, Verbindungen und Cockpit zusammen lassen sich für unter ${min}&nbsp;€ nicht seriös umsetzen.`,
+    sys: [EHR + 'Ein Anfrage-System ist <em>keine Standard-Website.</em>', `Website, Verbindungen und Cockpit zusammen lassen sich für unter ${min}&nbsp;€ nicht seriös umsetzen.`,
       [['Verkaufspsychologisch aufgebaut', 'Jede Seite führt Besucher gezielt zur Anfrage.'], ['Gefunden bei Google und in KI-Suchen', 'Eigene Seiten für Leistungen und Regionen, SEO und GEO.'], ['Anfragen direkt im Postfach', 'Vorsortiert, auf Wunsch mit automatischer Bestätigung.'], ['Alles im Cockpit', 'Quelle und Status jeder Anfrage auf einen Blick.']]],
-    web: ['Kurz ehrlich: Das wird <em>keine Standard-Website.</em>', `Eine Website, die wirklich verkauft, lässt sich für unter ${min}&nbsp;€ nicht seriös umsetzen.`,
+    web: [EHR + 'Das wird <em>keine Standard-Website.</em>', `Eine Website, die wirklich verkauft, lässt sich für unter ${min}&nbsp;€ nicht seriös umsetzen.`,
       [['Verkaufspsychologisch aufgebaut', 'Texte und Aufbau führen Besucher gezielt zur Anfrage.'], ['Gefunden bei Google und in KI-Suchen', 'Eigene Seiten für Leistungen und Regionen, SEO und GEO.'], ['Durchdachter Anfrageweg', 'Ein Formular, das Kunden vorqualifiziert.'], ['Individuelles Design', 'Kein Baukasten, keine Vorlage.']]],
-    portal: ['Kurz ehrlich: Ein Kundenportal ist <em>individuelle Software.</em>', `Ein sicheres, durchdachtes Portal lässt sich für unter ${min}&nbsp;€ nicht seriös umsetzen.`,
+    portal: [EHR + 'Ein Kundenportal ist <em>individuelle Software.</em>', `Ein sicheres, durchdachtes Portal lässt sich für unter ${min}&nbsp;€ nicht seriös umsetzen.`,
       [['Sicherer Login mit Rollen', 'Admin- und Kundenansicht mit eigenen Rechten.'], ['Dokumente, Status und Freigaben', 'Alles an einem Ort statt in E-Mails.'], ['Eigene Datenbank', 'Alle Daten bleiben strukturiert und geschützt.'], ['Im eigenen Design', 'Passend zur Marke, auf jedem Gerät.']]],
   };
   const [title, lead, list] = TXT[l === 1 ? 'sys' : l === 2 ? 'portal' : 'web'];
@@ -314,27 +357,27 @@ function sure() {
   swap(`<div class="res"><h2>${title}</h2>
     <p class="hint">${lead}</p>
     <ul class="inc">${list.map(([b, t], i) => `<li style="--i:${i}">${CHECK}<span><b>${b}</b>${t}</span></li>`).join('')}</ul>
-    <p class="roi">${t('Bei Ihrem durchschnittlichen Auftragswert', 'Bei einem Auftragswert')} von <b>${fmt(w)}</b> kann sich das schon mit wenigen zusätzlichen Aufträgen rechnen.</p>
+    <p class="roi">${t('Bei deinem durchschnittlichen Auftragswert', 'Bei einem Auftragswert')} von <b>${fmt(w)}</b> kann sich das schon mit wenigen zusätzlichen Aufträgen rechnen.</p>
     ${l === 1 ? `<div class="alt"><b>Oder erst einmal klein starten?</b><span>Eine verkaufspsychologische Website gibt es bei mir ab 3.000&nbsp;€. Cockpit und Automatisierung lassen sich später jederzeit ergänzen.</span></div>` : ''}
-    <h2 class="q2">${t('Wie möchten Sie weitermachen?', 'Wie willst du weitermachen?')}</h2>
+    <h2 class="q2">${t('Wie möchtest du weitermachen?', 'Wie willst du weitermachen?')}</h2>
     <div class="opts">${opt('sureYes', CHECK, 'T1', 'Ein höherer Rahmen ist möglich', `ab ${min} €`, 0).replace('T1', '--tint:#e6f6ef;--tc:#1f9d6b')}
     ${l === 1 ? opt('sureWeb', IC.bau, '--tint:#e7f1fe;--tc:#2f6fe0', 'Mit einer Website starten', 'ab 3.000 €, später erweiterbar', 1) : ''}
     ${opt('sureNo', X, '--tint:#eef1f6;--tc:#46506a', `Nein, es bleibt unter ${min} €`, '', l === 1 ? 2 : 1)}</div></div>`);
 }
 function nope() {
   S.view = 'no';
-  swap(`<div class="res"><div class="badge" style="background:#eef2fd;color:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></div><h2>Danke für ${t('Ihre', 'deine')} <em>Ehrlichkeit.</em></h2><p class="hint">${t('Dann passt ein Projekt bei mir aktuell noch nicht. In meinem Ratgeber finden Sie Tipps, die Sie selbst umsetzen können.', 'Dann bin ich gerade nicht der Richtige für dich. In meinem Ratgeber findest du Tipps, die du selbst umsetzen kannst.')}</p><a class="go" href="/ratgeber/" style="text-decoration:none">Zum Ratgeber <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>`);
+  swap(`<div class="res"><div class="badge" style="background:#eef2fd;color:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></div><h2>Danke für deine <em>Ehrlichkeit.</em></h2><p class="hint">${t('Dann passt ein Projekt bei mir aktuell noch nicht. In meinem Ratgeber findest du Tipps, die du selbst umsetzen kannst.', 'Dann bin ich gerade nicht der Richtige für dich. In meinem Ratgeber findest du Tipps, die du selbst umsetzen kannst.')}</p><a class="go" href="/ratgeber/" style="text-decoration:none">Zum Ratgeber <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>`);
 }
 function contact() {
   S.view = 'ok';
   const cal = !!CONFIG.calendarUrl;
   swap(`<form class="res" id="cf" novalidate>
-    <h2>${t('Fast fertig. Wohin darf Ihr <em>Video?</em>', 'Fast fertig. Wohin darf dein <em>Video?</em>')}</h2><p class="hint">${t('Ich sehe mir Ihre Website persönlich an. Ihr Video kommt in höchstens 2 Werktagen.', 'Ich schau mir deine Website persönlich an. Dein Video kommt in höchstens 2 Werktagen.')}</p>
-    <label class="fld" id="webWrap"><span>${t('Ihre aktuelle Website', 'Deine Website')}</span><input id="f-web" type="text" inputmode="url" autocomplete="url" placeholder="${t('ihr-betrieb.de', 'dein-betrieb.de')}" value="${esc(S.f.web || '')}"${S.f.noweb ? ' disabled' : ''}><span class="e">${t('Bitte geben Sie Ihre Website an, damit ich sie mir ansehen kann.', 'Bitte trag deine Website ein, damit ich sie mir ansehen kann.')}</span></label>
+    <h2>${t('Wohin darf ich dein <em>Video</em> schicken?', 'Fast fertig. Wohin darf dein <em>Video?</em>')}</h2><p class="hint">${t('Ich sehe mir deine Website persönlich an. Dein Video kommt in höchstens 2 Werktagen.', 'Ich schau mir deine Website persönlich an. Dein Video kommt in höchstens 2 Werktagen.')}</p>
+    <label class="fld" id="webWrap"><span>${t('Deine aktuelle Website', 'Deine Website')}</span><input id="f-web" type="text" inputmode="url" autocomplete="url" placeholder="${t('dein-betrieb.de', 'dein-betrieb.de')}" value="${esc(S.f.web || '')}"${S.f.noweb ? ' disabled' : ''}><span class="e">${t('Bitte gib deine Website an, damit ich sie mir ansehen kann.', 'Bitte trag deine Website ein, damit ich sie mir ansehen kann.')}</span></label>
     <label class="cons nw"><input type="checkbox" id="f-noweb"${S.f.noweb ? ' checked' : ''}><span>Wir haben noch keine Website</span></label>
-    <p class="lbl">${t('Wie möchten Sie Ihr Video erhalten?', 'Wie willst du dein Video bekommen?')}</p>
+    <p class="lbl">${t('Wie möchtest du dein Video erhalten?', 'Wie willst du dein Video bekommen?')}</p>
     <div class="seg" role="radiogroup" aria-label="Video erhalten per">${['WhatsApp', 'E-Mail'].map(v => `<button type="button" role="radio" aria-checked="${(S.f.via || 'WhatsApp') === v}" class="${(S.f.via || 'WhatsApp') === v ? 'on' : ''}" data-via="${v}">${v === 'WhatsApp' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.6-2-1-1 .8a4 4 0 0 1-2.2-2.2l.8-1-1-2z"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>'}${v}</button>`).join('')}</div>
-    <label class="fld"><span>${t('Ihr Name', 'Dein Name')}</span><input id="f-name" autocomplete="name" value="${esc(S.f.name || '')}"><span class="e">Bitte den Namen angeben.</span></label>
+    <label class="fld"><span>${t('Dein Name', 'Dein Name')}</span><input id="f-name" autocomplete="name" value="${esc(S.f.name || '')}"><span class="e">Bitte den Namen angeben.</span></label>
     <label class="fld"><span>Firma</span><input id="f-firma" autocomplete="organization" value="${esc(S.f.firma || '')}"><span class="e">Bitte die Firma angeben.</span></label>
     <label class="fld"><span>Mobilnummer <small id="telOpt"${(S.f.via || 'WhatsApp') === 'WhatsApp' ? ' hidden' : ''}>(freiwillig)</small></span><input id="f-tel" type="tel" inputmode="tel" autocomplete="tel" value="${esc(S.f.tel || '')}"><span class="e">Für WhatsApp brauche ich die Mobilnummer.</span></label>
     <label class="fld"><span>E-Mail-Adresse</span><input id="f-mail" type="email" autocomplete="email" value="${esc(S.f.mail || '')}"><span class="e">Bitte die E-Mail-Adresse prüfen.</span></label>
@@ -360,7 +403,7 @@ stage.addEventListener('submit', async e => {
   const qs = new URLSearchParams(location.search);
   let src = null; try { src = JSON.parse(sessionStorage.getItem('bu_source') || 'null'); } catch (_) {}
   const utm = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].filter(k => qs.get(k)).map(k => `${k}=${qs.get(k)}`).join('&');
-  const payload = { name: S.f.name, firma: S.f.firma, telefon: S.f.tel || '', email: S.f.mail, website: S.f.noweb ? 'Noch keine Website' : (S.f.web || ''), video_per: S.f.noweb ? '' : (S.f.via || 'WhatsApp'), anruf_erlaubt: S.f.call ? 'Ja' : 'Nein', ...(S.a.leistung === 3 ? { automation: LABEL('automation') } : { auftragswert: LABEL('wert') }), branche: LABEL('branche'), ansprache: EMBED ? 'Sie' : 'du', mitarbeiter: LABEL('ma'), budget: LABEL('budget') };
+  const payload = { name: S.f.name, firma: S.f.firma, telefon: S.f.tel || '', email: S.f.mail, website: S.f.noweb ? 'Noch keine Website' : (S.f.web || ''), video_per: S.f.noweb ? '' : (S.f.via || 'WhatsApp'), anruf_erlaubt: S.f.call ? 'Ja' : 'Nein', ...(S.a.leistung === 3 ? { automation: LABEL('automation') } : { auftragswert: LABEL('wert') }), branche: LABEL('branche'), ansprache: 'du', mitarbeiter: LABEL('ma'), budget: LABEL('budget') };
   const fd = new FormData();
   Object.entries({ 'form-name': 'vertriebs-check', leistung: LEIST[S.a.leistung], ...payload, quelle: qs.get('utm_source') || (src && src.quelle) || (EMBED ? 'Kontaktseite' : 'Direkt'), kanal: qs.get('utm_medium') || (src && src.kanal) || '', einstiegsseite: (src && src.einstieg) || (EMBED ? '/kontakt/' : '/start/'), referrer: (src && src.referrer) || (EMBED ? '' : document.referrer || ''), utm: utm || (src && src.utm) || '', datenschutz: 'ja', firma_url: ($('#hp') || {}).value || '' }).forEach(([k, v]) => fd.append(k, v));
   let sent = false;
@@ -372,8 +415,8 @@ function done(p, sent) {
   S.view = 'done';
     swap(`<div class="res"><div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
     <h2>${sent ? `Danke, <em>${esc(p.name.split(' ')[0])}.</em>` : 'Das hat nicht geklappt.'}</h2>
-    <p class="hint">${!sent ? t('Das Senden hat gerade nicht geklappt. Rufen Sie mich gern direkt an: +49 1578 0947130.', 'Das Senden hat gerade nicht geklappt. Ruf mich gern direkt an: +49 1578 0947130.') : S.f.noweb ? t('Ihre Angaben sind angekommen. Ich melde mich in höchstens 2 Werktagen bei Ihnen.', 'Deine Angaben sind angekommen. Ich melde mich in höchstens 2 Werktagen bei dir.') : t(`Ich sehe mir <b>${esc(p.website)}</b> persönlich an. Ihr Video kommt in höchstens 2 Werktagen per ${esc(p.video_per).replace('-', '\u2011')}.`, `Ich schau mir <b>${esc(p.website)}</b> persönlich an. Dein Video kommt in höchstens 2 Werktagen per ${esc(p.video_per).replace('-', '\u2011')}.`)}</p>
-    ${sent ? `<div class="sum"><div>${t('Meine Nummer', 'Meine Nummer')}<b><a href="tel:+4915780947130">+49 1578 0947130</a></b></div></div><p class="fine">${t('Speichern Sie sich die Nummer am besten ein, dann erkennen Sie mich.', 'Speicher sie dir am besten ein, dann erkennst du mich.')}</p><a class="go" href="/referenzen/#sander" style="text-decoration:none">Projekt von Sander Bauservice ansehen</a>` : `<a class="go blue" href="tel:+4915780947130" style="text-decoration:none">Jetzt anrufen</a>`}</div>`, () => { if (sent) confetti(); });
+    <p class="hint">${!sent ? t('Das Senden hat gerade nicht geklappt. Ruf mich gern direkt an: +49 1578 0947130.', 'Das Senden hat gerade nicht geklappt. Ruf mich gern direkt an: +49 1578 0947130.') : S.f.noweb ? t('Deine Angaben sind angekommen. Ich melde mich in höchstens 2 Werktagen bei dir.', 'Deine Angaben sind angekommen. Ich melde mich in höchstens 2 Werktagen bei dir.') : t(`Ich sehe mir <b>${esc(p.website)}</b> persönlich an. Dein Video kommt in höchstens 2 Werktagen per ${esc(p.video_per).replace('-', '\u2011')}.`, `Ich schau mir <b>${esc(p.website)}</b> persönlich an. Dein Video kommt in höchstens 2 Werktagen per ${esc(p.video_per).replace('-', '\u2011')}.`)}</p>
+    ${sent ? `<div class="sum"><div>${t('Meine Nummer', 'Meine Nummer')}<b><a href="tel:+4915780947130">+49 1578 0947130</a></b></div></div><p class="fine">${t('Speichere dir die Nummer am besten ein, dann erkennst du mich.', 'Speicher sie dir am besten ein, dann erkennst du mich.')}</p><a class="go" href="/referenzen/#sander" style="text-decoration:none">Projekt von Sander Bauservice ansehen</a>` : `<a class="go blue" href="tel:+4915780947130" style="text-decoration:none">Jetzt anrufen</a>`}</div>`, () => { if (sent) confetti(); });
 }
 function confetti() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;

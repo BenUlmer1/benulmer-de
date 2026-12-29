@@ -1,52 +1,196 @@
 ---
+// Kontaktseite in du-Form. Einstiegspreise stehen hier bewusst nicht. Nur bei zu kleinem Budget nennt der Fragebogen den Mindestpreis.
 import Base from '../layouts/Base.astro';
 import Fragebogen from '../components/Fragebogen.astro';
 import { site } from '../data/site';
 const crumbs = [{ name: 'Kontakt', path: '/kontakt/' }];
+const refs = [
+  { id: 'sander', name: 'Sander Bauservice', d: 'Viele Gewerke, auf einen Blick klar.' },
+  { id: 'sima', name: 'SIMA Solutions', d: 'Komplexe Technik, einfach erklärt.' },
+];
 const tel = site.phone.replace(/\s/g, '');
 ---
 <Base
   title="Kontakt – Kostenlosen Video-Check anfordern"
-  description="Kostenlosen Video-Check anfordern: Ben Ulmer analysiert Ihre Website und schickt Ihnen ein persönliches Video mit ehrlicher Bewertung, per WhatsApp oder E-Mail."
+  description="Kostenlosen Video-Check anfordern: Ben Ulmer analysiert deine Website und schickt dir ein persönliches Video mit ehrlicher Bewertung, per WhatsApp oder E-Mail."
   crumbs={crumbs}
   pageType="ContactPage"
 >
   <section class="kt">
-    <div class="wrap kt__grid">
+    <div class="wrap kt__in">
       <div class="kt__intro">
-        <h1>Ihr kostenloser <em class="s">Video-Check</em>.</h1>
-        <p class="lead">Ich sehe mir Ihre Website an und schicke Ihnen ein persönliches Video dazu.</p>
+        <h1>Dein kostenloser <em class="s">Video-Check</em>.</h1>
+        <p class="lead">Ich zeige dir in einem persönlichen Video, was auf deiner Website gut ist und wo dir Anfragen verloren gehen.</p>
       </div>
-      <div class="kt__form"><Fragebogen modus="sie" /></div>
-      <div class="kt__more">
-        <ol>
-          <li>Fünf kurze Fragen, etwa eine Minute</li>
-          <li>Video bekommen, in höchstens 2 Werktagen</li>
-          <li>Kurz telefonieren, nur wenn Sie möchten</li>
-        </ol>
-        <div class="kt__direct">
-          <a href={`tel:${tel}`}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h3l1.600 5-2.100 1.400a12 12 0 0 0 6 6L16 13.400l5 1.600v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/></svg><span><b>Anrufen</b>{site.phoneDisplay}</span></a>
-          <a href={`mailto:${site.email}`}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M3.500 7 12 13l8.500-6"/></svg><span><b>Schreiben</b>{site.email}</span></a>
+      <div class="kt__form"><Fragebogen modus="kontakt" /></div>
+    </div>
+  </section>
+
+  <section class="ka">
+    <div class="wrap">
+      <h2>So läuft dein Check <em class="s">ab</em>.</h2>
+      <ol>
+        <li><b>Fünf kurze Fragen</b><span>Dauert etwa eine Minute.</span></li>
+        <li><b>Dein Video kommt</b><span>In höchstens 2 Werktagen, per WhatsApp oder E-Mail.</span></li>
+        <li><b>Wir telefonieren, wenn du möchtest</b><span>Das Video gehört dir in jedem Fall.</span></li>
+      </ol>
+      <details class="kv">
+        <summary><span class="kv__i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z" /></svg></span>Beispiel ansehen: So sieht dein Video aus</summary>
+      <figure class="vc" id="vc">
+        <div class="vc__p">
+          <div class="vc__s" aria-hidden="true">
+            <img src="/szene/nussbaum.webp" alt="" />
+            <div class="vc__n"><b>Muster Küchen</b><i></i><i></i><i></i></div>
+            <p class="vc__h">Herzlich willkommen auf unserer Website</p>
+            <span class="vc__t"></span><span class="vc__t vc__t--k"></span>
+            <span class="vc__k">Kontakt</span>
+            <span class="vc__r vc__r1"></span><span class="vc__r vc__r2"></span><span class="vc__r vc__r3"></span>
+            <span class="vc__b vc__b1">Sagt noch nicht, was du anbietest.</span>
+            <span class="vc__b vc__b2 gut">Starkes Bild. Das bleibt.</span>
+            <span class="vc__b vc__b3">Den Weg zur Anfrage findet hier kaum jemand.</span>
+            <svg class="vc__c" viewBox="44 38 64 74"><path d="M48 46c0-3 3.3-4.6 5.6-2.7l49 40.6c2.4 2 1 5.9-2.1 5.9H80.4l10.7 20.4c.9 1.700.2 3.700-1.500 4.500l-7 3.400c-1.700.8-3.700.1-4.500-1.600L67.300 96 54 108.200c-2.200 2-5.900.5-5.900-2.500z" fill="#3b5bdb" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke" /></svg>
+          </div>
+          <div class="vc__l">
+            <button type="button" id="vcb" aria-label="Animation anhalten"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="an" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z" /><path class="ab" d="M8 5l11 7-11 7z" /></svg></button>
+            <span class="vc__bar"><i></i></span>
+            <span class="vc__w" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
         </div>
+        <figcaption>Beispiel: So gehe ich im Video durch deine Website.</figcaption>
+      </figure>
+      </details>
+      <div class="ka__d">
+        <p>Lieber direkt?</p>
+        <a href={`tel:${tel}`}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h3l1.600 5-2.100 1.400a12 12 0 0 0 6 6L16 13.400l5 1.600v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z" /></svg>{site.phoneDisplay}</a>
+        <a href={`mailto:${site.email}`}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.500" /><path d="M3.500 7 12 13l8.500-6" /></svg>{site.email}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="kr">
+    <div class="wrap">
+      <h2>Echte Betriebe, echte <em class="s">Lösungen</em>.</h2>
+      <div class="kr__grid">
+        {refs.map((r) => (
+          <a href={`/referenzen/#${r.id}`}>
+            <span class="kr__i"><img src={`/referenzen/${r.id}-desktop.jpg`} alt={`Website von ${r.name}`} width="1440" height="900" loading="lazy" /><img class="kr__m" src={`/referenzen/${r.id}-mobile.jpg`} alt="" width="390" height="844" loading="lazy" /></span>
+            <b>{r.name}</b><span>{r.d}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="kf">
+    <div class="wrap kf__grid">
+      <h2>Kurz <em class="s">gefragt</em>.</h2>
+      <div>
+        <details open><summary>Muss ich danach etwas kaufen?</summary><p>Nein. Das Video gehört dir, auch wenn wir nicht zusammenarbeiten.</p></details>
+        <details><summary>Was schaust du dir genau an?</summary><p>Ob dein Angebot sofort klar ist, wie deine Seite am Handy wirkt und wie leicht der Besucher dir eine Anfrage schicken kann. Du siehst im Video, was gut ist und was ich ändern würde.</p></details>
+        <details><summary>Wie geht es nach dem Video weiter?</summary><p>Wenn du möchtest, telefonieren wir etwa 15 Minuten. Danach bekommst du ein schriftliches Angebot mit klarem Umfang. Ich rufe nur an, wenn du das im Formular erlaubst.</p></details>
+        <details><summary>Wer sieht das Video?</summary><p>Nur du. Ich veröffentliche nichts ohne deine schriftliche Zustimmung.</p></details>
+        <details><summary>Ich habe noch keine Website. Geht das trotzdem?</summary><p>Ja. Gib das im Formular einfach an, dann melde ich mich in höchstens 2 Werktagen bei dir.</p></details>
+        <details><summary>Was passiert mit meinen Daten?</summary><p>Ich nutze sie nur, um deine Anfrage zu bearbeiten. Details stehen in der <a href="/datenschutz/">Datenschutzerklärung</a>.</p></details>
       </div>
     </div>
   </section>
 </Base>
 
+<script>
+  const vc = document.getElementById('vc')!, knopf = document.getElementById('vcb')!;
+  knopf.addEventListener('click', () => {
+    const aus = vc.classList.toggle('aus');
+    knopf.setAttribute('aria-label', aus ? 'Animation abspielen' : 'Animation anhalten');
+  });
+</script>
+
 <style>
-  .kt { padding-block: clamp(1.5rem, .8rem + 3vw, 4.5rem) var(--section); }
-  .kt__grid { display: grid; gap: 1.5rem; }
+  /* Oben zählt nur das Formular. Das Beispielvideo erklärt weiter unten den Ablauf. */
+  .kt { padding-block: clamp(1.8rem, 1rem + 3vw, 4rem) clamp(1.8rem, 1rem + 2.6vw, 3.6rem); }
+  .kt__in { display: grid; grid-template-columns: minmax(0, 42.5rem); justify-content: center; gap: clamp(1.4rem, 1rem + 1.4vw, 2.2rem); }
   .kt__intro { display: grid; gap: .8rem; }
-  .kt h1 { font-size: clamp(2rem, 1.35rem + 2.7vw, 3.5rem); }
-  .kt__more { display: grid; gap: 1.75rem; margin-top: .75rem; }
-  .kt__more ol { list-style: none; padding: 0; counter-reset: s; display: grid; gap: .8rem; }
-  .kt__more li { counter-increment: s; display: grid; grid-template-columns: 2rem 1fr; gap: .8rem; align-items: center; line-height: 1.35; }
-  .kt__more li::before { content: counter(s); width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: .95rem; }
-  .kt__direct { display: grid; gap: .7rem; }
-  .kt__direct a { display: flex; align-items: center; gap: 1rem; padding: .95rem 1.1rem; border-radius: var(--radius); background: var(--white); border: 1px solid var(--line); text-decoration: none; color: var(--muted); font-size: .98rem; line-height: 1.35; }
-  .kt__direct a:hover { border-color: var(--accent); } .kt__direct svg { flex: none; color: var(--accent); } .kt__direct b { display: block; color: var(--ink); font-weight: 620; }
+  .kt h1 { font-size: clamp(2.2rem, 1.6rem + 2.3vw, 3.15rem); }
+  .kt h1 em { color: var(--accent); }
+  .kt .lead { font-size: clamp(1.06rem, 1rem + .35vw, 1.28rem); }
+
+  .vc { margin: 0; container-type: inline-size; }
+  .vc figcaption { margin-top: .85rem; color: var(--muted); font-size: .95rem; }
+  .vc__p { border-radius: 20px; overflow: hidden; background: #070d22; border: 1px solid rgba(255, 255, 255, .16); box-shadow: 0 40px 70px -40px rgba(11, 22, 48, .6); }
+  .vc__s { position: relative; aspect-ratio: 16 / 9.6; overflow: hidden; background: #fbf9f6; color: #2b2520; }
+  .vc__s > img { position: absolute; right: 0; top: 11%; width: 50%; height: 89%; object-fit: cover; }
+  .vc__n { position: absolute; inset: 0 0 auto; height: 11%; background: #fff; border-bottom: 1px solid #ece6df; display: flex; align-items: center; gap: 3cqw; padding: 0 5cqw; font-size: 2.9cqw; }
+  .vc__n b { margin-right: auto; font-weight: 700; } .vc__n i { width: 7cqw; height: .9cqw; border-radius: 1cqw; background: #d8cfc5; }
+  .vc__h { position: absolute; left: 5%; top: 20%; width: 42%; font-size: 4.7cqw; line-height: 1.12; font-weight: 640; letter-spacing: -.03em; }
+  .vc__t { position: absolute; left: 5%; top: 57%; width: 36%; height: 1.1cqw; border-radius: 1cqw; background: #e2dad1; } .vc__t--k { top: 62%; width: 27%; }
+  .vc__k { position: absolute; left: 5%; bottom: 7%; font-size: 2.7cqw; color: #9b9085; text-decoration: underline; }
+  .vc__r { position: absolute; border: 2px solid #e2603f; border-radius: 10px; opacity: 0; animation: vcr 13.5s ease infinite; }
+  .vc__r1 { left: 2.5%; top: 16.500%; width: 46%; height: 37%; opacity: 1; }
+  .vc__r2 { right: 2%; top: 15%; width: 46%; height: 80%; border-color: #22a06f; animation-delay: 4.5s; }
+  .vc__r3 { left: 2.5%; bottom: 3.500%; width: 17%; height: 13%; animation-delay: 9s; }
+  .vc__b { position: absolute; width: max-content; max-width: 50%; padding: .5rem .75rem; border-radius: 12px; background: #e2603f; background: #c9472a; color: #fff; font-size: clamp(12.500px, 2.900cqw, 16px); line-height: 1.28; font-weight: 600; box-shadow: 0 12px 26px -12px rgba(0, 0, 0, .55); opacity: 0; animation: vcb 13.5s cubic-bezier(.2, .8, .2, 1) infinite; }
+  .vc__b.gut { background: #17794f; }
+  .vc__b1 { left: 24%; top: 57%; opacity: 1; } .vc__b2 { right: 7%; top: 22%; animation-delay: 4.5s; } .vc__b3 { left: 23%; bottom: 6%; animation-delay: 9s; }
+  .vc__c { position: absolute; left: 0; top: 0; width: 6.4cqw; min-width: 24px; height: auto; transform: translate(33cqw, 24cqw); filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .35)); animation: vcc 13.5s cubic-bezier(.5, 0, .2, 1) infinite; overflow: visible; }
+  .vc__l { display: flex; align-items: center; gap: .9rem; padding: .35rem 1rem .35rem .4rem; }
+  .vc__l button { width: 44px; height: 44px; flex: none; border: 0; border-radius: 50%; background: none; color: #fff; cursor: pointer; display: grid; place-items: center; } .vc__l button svg { width: 24px; }
+  .vc__l button:hover { background: rgba(255, 255, 255, .12); }
+  .ab, .aus .an { display: none; } .aus .ab { display: block; }
+  .vc__bar { flex: 1; height: 4px; border-radius: 4px; background: rgba(255, 255, 255, .22); overflow: hidden; } .vc__bar i { display: block; height: 100%; background: #7d97ff; transform: scaleX(.3); transform-origin: left; animation: vcp 13.5s linear infinite; }
+  .vc__w { display: flex; align-items: center; gap: 3px; height: 20px; } .vc__w i { width: 3px; height: 100%; border-radius: 3px; background: #a9bbff; transform: scaleY(.35); animation: vcw .9s ease-in-out infinite alternate; }
+  .vc__w i:nth-child(2) { animation-delay: -.5s; } .vc__w i:nth-child(3) { animation-delay: -.2s; } .vc__w i:nth-child(4) { animation-delay: -.7s; } .vc__w i:nth-child(5) { animation-delay: -.35s; }
+  .aus * { animation-play-state: paused !important; }
+  @keyframes vcr { 0%, 5% { opacity: 0; } 8%, 30% { opacity: 1; } 33%, 100% { opacity: 0; } }
+  @keyframes vcb { 0%, 7% { opacity: 0; transform: translateY(10px) scale(.96); } 11%, 30% { opacity: 1; transform: none; } 33%, 100% { opacity: 0; transform: none; } }
+  @keyframes vcc { 0%, 30% { transform: translate(33cqw, 24cqw); } 37%, 63% { transform: translate(72cqw, 36cqw); } 70%, 96% { transform: translate(13cqw, 49.5cqw); } 100% { transform: translate(33cqw, 24cqw); } }
+  @keyframes vcp { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes vcw { to { transform: scaleY(1); } }
+
+  .ka { padding-block: clamp(1.6rem, 1rem + 2.2vw, 3.2rem); }
+  .ka h2, .kr h2, .kf h2 { font-size: var(--step-4); }
+  .ka h2 em, .kr h2 em, .kf h2 em { color: var(--accent); }
+  .ka ol { list-style: none; padding: 0; counter-reset: s; display: grid; margin-top: 1.9rem; }
+  .kv { margin-top: .6rem; border-block: 1px solid var(--line); }
+  .kv summary { list-style: none; cursor: pointer; position: relative; display: flex; align-items: center; gap: .9rem; padding: 1rem 2.5rem 1rem 0; font-weight: 620; line-height: 1.35; }
+  .kv summary::-webkit-details-marker { display: none; }
+  .kv summary::after { content: '+'; position: absolute; right: .3rem; top: 50%; transform: translateY(-50%); font-size: 1.5rem; font-weight: 400; line-height: 1; color: var(--accent); }
+  .kv[open] summary::after { content: '–'; }
+  .kv__i { flex: none; width: 2.7rem; height: 2.7rem; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; } .kv__i svg { width: 20px; }
+  .kv .vc { max-width: 680px; margin: .5rem auto 1.8rem; }
+  .ka li { position: relative; counter-increment: s; display: grid; align-content: start; gap: .15rem; padding: .3rem 0 2rem 4rem; line-height: 1.4; }
+  .ka li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 2.7rem; height: 2.7rem; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; font-weight: 700; font-size: 1.1rem; }
+  .ka li:not(:last-child)::after { content: ''; position: absolute; left: calc(1.350rem - 1px); top: 3.1rem; bottom: .4rem; width: 2px; background: var(--accent-soft); }
+  .ka li b { font-size: 1.22rem; font-weight: 640; letter-spacing: -.02em; line-height: 1.25; } .ka li span { color: var(--muted); }
+  .ka__d { display: grid; gap: .7rem; margin-top: 2.2rem; }
+  .ka__d p { font-weight: 640; font-size: 1.1rem; }
+  .ka__d a { display: flex; align-items: center; gap: .8rem; min-height: 56px; padding: .6rem 1.1rem; border-radius: var(--radius); background: var(--white); border: 1px solid var(--line); font-weight: 620; text-decoration: none; overflow-wrap: anywhere; transition: border-color .2s; }
+  .ka__d a:hover { border-color: var(--accent); } .ka__d svg { flex: none; color: var(--accent); }
+
+  .kr { padding-block: clamp(1.6rem, 1rem + 2.2vw, 3.2rem); }
+  .kr__grid { display: grid; gap: 2.4rem; margin-top: 2rem; }
+  .kr__grid a { display: grid; text-decoration: none; line-height: 1.4; }
+  .kr__i { position: relative; display: block; margin-bottom: 1.5rem; padding-right: 4%; }
+  .kr__i img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; border-radius: var(--radius); border: 1px solid var(--line); box-shadow: var(--shadow-lg); }
+  .kr__i .kr__m { position: absolute; right: 0; bottom: -.9rem; width: 23%; aspect-ratio: 9 / 18; border: 4px solid var(--navy); border-radius: 16px; transition: transform .35s ease; }
+  .kr__grid a:hover .kr__m { transform: translateY(-8px); }
+  .kr__grid b { font-size: 1.3rem; font-weight: 640; letter-spacing: -.02em; } .kr__grid a > span:last-child { color: var(--muted); }
+
+  .kf { padding-block: clamp(1.6rem, 1rem + 2.2vw, 3.2rem) var(--section); }
+  .kf__grid { display: grid; gap: 1.5rem; }
+  .kf details { border-top: 1px solid var(--line); } .kf details:last-of-type { border-bottom: 1px solid var(--line); }
+  .kf summary { list-style: none; cursor: pointer; position: relative; padding: 1.1rem 2.5rem 1.1rem 0; font-weight: 600; line-height: 1.4; }
+  .kf summary::-webkit-details-marker { display: none; }
+  .kf summary::after { content: '+'; position: absolute; right: .3rem; top: .7rem; font-size: 1.5rem; font-weight: 400; color: var(--accent); }
+  .kf details[open] summary::after { content: '–'; }
+  .kf details p { padding: 0 2.5rem 1.2rem 0; color: var(--muted); max-width: 60ch; }
+
+  @media (min-width: 700px) { .kr__grid { grid-template-columns: 1fr 1fr; } .ka__d { grid-template-columns: auto auto auto 1fr; align-items: center; gap: 1rem; } }
+  @media (min-width: 760px) { .kt__intro { text-align: center; justify-items: center; } }
+  @media (min-width: 860px) {
+    .ka ol { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+    .ka li { padding: 3.9rem 0 1.6rem; }
+    .ka li:not(:last-child)::after { left: 3.5rem; right: -1.7rem; top: 1.35rem; bottom: auto; width: auto; height: 2px; }
+  }
   @media (min-width: 1000px) {
-    .kt__grid { grid-template-columns: 1fr 1.1fr; grid-template-rows: auto 1fr; gap: 2.5rem 5rem; }
-    .kt__form { grid-column: 2; grid-row: 1 / 3; } .kt__more { align-content: start; }
+    .kf__grid { grid-template-columns: 1fr 1.6fr; gap: 5rem; }
   }
 </style>
