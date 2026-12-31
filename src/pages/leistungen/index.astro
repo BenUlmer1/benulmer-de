@@ -12,18 +12,18 @@ const crumbs = [{ name: 'Leistungen', path: '/leistungen/' }];
   pageType="CollectionPage"
 >
   <PageHero eyebrow="Leistungen" title="Das Anfrage-System und seine <em>Erweiterungen</em>." lead="Mehr passende Anfragen, weniger Handarbeit. Alles aus einer Hand." crumbs={crumbs} />
-  <section class="section" style="padding-top:0">
+  <section class="section">
     <div class="wrap grid grid--2">
       {services.map((s) => (
-        <a class="card" href={(s as any).href ?? `/leistungen/${s.slug}/`} data-reveal style={(s as any).tag ? 'grid-column:1/-1;border-top:3px solid var(--accent)' : ''}>
-          <h2 style="font-size:var(--step-3)">{s.title}</h2>
+        <a class="card" href={(s as any).href ?? `/leistungen/${s.slug}/`} data-reveal style={(s as any).tag ? 'grid-column:1/-1' : ''}>
+          <h2 style="font-size:clamp(1.3rem, 1rem + 1.1vw, 2rem)">{s.title}</h2>
           <p>{s.short}</p>
           <span class="more">Details ansehen <span aria-hidden="true">→</span></span>
         </a>
       ))}
     </div>
   </section>
-  <section class="section white">
+  <section class="section soft">
     <div class="wrap--narrow prose">
       <h2>Was alle Leistungen gemeinsam haben</h2>
       <p>Egal ob System, Portal oder Automation: Jedes Projekt beginnt mit der Frage, was Ihre Kunden zum Kauf bewegt und wo heute Anfragen verloren gehen. Jede Anfrage landet direkt in Ihrem Postfach und im Cockpit. So sehen Sie, was wirkt, und ich verbessere anhand echter Zahlen.</p>

@@ -54,9 +54,9 @@ const showCta = !['/kontakt/', '/danke/', '/impressum/', '/datenschutz/'].includ
   <link rel="canonical" href={canonical} />
   <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
   <meta name="author" content={site.person} />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#0b1136" />
 
-  <link rel="preload" href={home ? '/fonts/special-gothic-expanded-one.woff2' : '/fonts/inter-tight.woff2'} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={'/fonts/special-gothic-expanded-one.woff2'} as="font" type="font/woff2" crossorigin />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="alternate" type="text/plain" title="LLM-Zusammenfassung" href="/llms.txt" />
@@ -88,7 +88,7 @@ const showCta = !['/kontakt/', '/danke/', '/impressum/', '/datenschutz/'].includ
 </head>
 <body>
   <a class="skip" href="#main">Zum Inhalt springen</a>
-  {home ? <slot name="header" /> : <Header />}
+  {home ? <slot name="header" /> : <Header light={Astro.url.pathname === '/kontakt/'} />}
   <main id="main">
     <slot />
   </main>
@@ -105,16 +105,6 @@ const showCta = !['/kontakt/', '/danke/', '/impressum/', '/datenschutz/'].includ
       );
       els.forEach((el) => { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('rv'); io.observe(el); } });
     }
-    // Schnörkelwörter: feine Linie zeichnet sich darunter ein
-    const ems = document.querySelectorAll('h1 em.s, h2 em.s, h1 em, .pg__t em.s');
-    const io2 = new IntersectionObserver(
-      (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('drawn'); io2.unobserve(e.target); } }),
-      { rootMargin: '0px 0px -12% 0px' }
-    );
-    ems.forEach((el) => io2.observe(el));
-    // Kopfzeile bekommt beim Scrollen eine feine Kante
-    const setScrolled = () => document.documentElement.classList.toggle('scrolled', window.scrollY > 8);
-    setScrolled(); addEventListener('scroll', setScrolled, { passive: true });
     // Lesefortschritt bei Ratgeber-Artikeln
     const prose = document.querySelector('article .prose');
     if (prose) {

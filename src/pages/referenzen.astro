@@ -61,7 +61,7 @@ const crumbs = [{ name: 'Referenzen', path: '/referenzen/' }];
   <PageHero eyebrow="Referenzen" title="Websites, die ich <em>gebaut</em> habe." lead="Zwei Betriebe, zwei Aufgaben: ein Bauhandwerker mit vielen Gewerken und ein Industriespezialist mit erklärungsbedürftiger Technik." crumbs={crumbs} />
 
   {cases.map((c, i) => (
-    <section class={`section ref ${i % 2 ? 'white' : ''}`} id={c.id} style={i === 0 ? 'padding-top:0' : ''}>
+    <section class={`section ref ${i % 2 ? 'soft' : ''}`} id={c.id}>
       <div class={`wrap ref__grid ${i % 2 ? 'ref__grid--flip' : ''}`}>
         <a class="ref__shot" href={c.url} target="_blank" rel="noopener" data-reveal aria-label={`Website von ${c.name} öffnen`}>
           <div class="browser">
@@ -101,18 +101,19 @@ const crumbs = [{ name: 'Referenzen', path: '/referenzen/' }];
     .ref__grid--flip .ref__shot { order: 2; }
   }
   .ref__shot { position: relative; display: block; padding: 0 0 2.5rem 0; text-decoration: none; }
-  .browser { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: 0 30px 60px -25px rgba(10,20,48,.35); transition: transform .4s ease; }
+  .browser { background: var(--white); border-radius: var(--radius); overflow: hidden; transition: transform .4s ease; }
   
   .browser__bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: var(--paper-2); border-bottom: 1px solid var(--line); }
   .browser__bar span { width: 10px; height: 10px; border-radius: 50%; background: #c9d1e0; }
   .browser__bar em { font-style: normal; font-size: .78rem; color: var(--muted); margin-left: 10px; background: var(--white); padding: 3px 12px; border-radius: 99px; }
   .browser img { display: block; width: 100%; aspect-ratio: 1389 / 800; object-fit: cover; object-position: top; }
-  .phone { position: absolute; right: -0.5rem; bottom: 0; width: 26%; min-width: 110px; border: 6px solid #0f172a; border-radius: 22px; overflow: hidden; background: #0f172a; box-shadow: 0 25px 50px -20px rgba(10,20,48,.5); }
+  .phone { position: absolute; right: -0.5rem; bottom: 0; width: 26%; min-width: 110px; border: 6px solid #0b1136; border-radius: 22px; overflow: hidden; background: #0b1136; box-shadow: 0 25px 50px -20px rgba(10,20,48,.5); }
   .ref__grid--flip .phone { right: auto; left: -0.5rem; }
   .phone img { display: block; width: 100%; aspect-ratio: 9 / 19; object-fit: cover; object-position: top; }
   .ref__logo { height: 48px; width: auto; max-width: 220px; object-fit: contain; object-position: left; }
   .ref__text h2 { font-size: var(--step-3); margin: 0; }
-  .ref__text h3 { font-size: var(--step-0); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin-bottom: .4rem; }
-  .ref__region { color: var(--muted); margin-top: -.5rem; }
+  .ref__text > * + * { margin-top: 1.5rem; }
+  .ref__text h3 { font-size: var(--step-0); font-family: var(--font); font-weight: 600; font-size: 1.25rem; letter-spacing: 0; margin-bottom: .4rem; }
+  .ref__region { color: var(--muted); margin-top: .5rem !important; } .soft .pill { background: var(--white); }
   .lead-s { font-size: var(--step-1); line-height: 1.5; }
 </style>

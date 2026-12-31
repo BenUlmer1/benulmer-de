@@ -14,12 +14,12 @@ const crumbs = [{ name: 'Über uns', path: '/ueber-uns/' }];
 >
   <PageHero eyebrow="Über uns" title="Websites, die <em>arbeiten</em>." lead="Verkaufspsychologie, Text und moderne Technik aus einer Hand. Für Handwerk und Mittelstand, aus der Region Stuttgart." crumbs={crumbs} />
 
-  <section class="section" style="padding-top:0">
+  <section class="section">
     <div class="wrap about">
       <figure class="about__img" data-reveal>
         <!-- TODO: Professionelles Portrait als /public/ben-ulmer.jpg ablegen und <img> einkommentieren -->
         <!-- <img src="/ben-ulmer.jpg" alt="Ben Ulmer, Gründer von Ben Ulmer Webdesign & Consulting" width="800" height="1000" loading="eager" /> -->
-        <div class="about__ph" aria-hidden="true"><Logo tone="dark" size={46} /></div>
+        <div class="about__ph" aria-hidden="true"><Logo tone="dark" size={52} tagline /></div>
         <figcaption>Ben Ulmer, Gründer und Inhaber · Region Stuttgart</figcaption>
       </figure>
       <div class="prose" data-reveal>
@@ -60,6 +60,7 @@ const crumbs = [{ name: 'Über uns', path: '/ueber-uns/' }];
   @media (min-width: 950px) { .about { grid-template-columns: 0.9fr 1.3fr; gap: 5rem; } .about__img { position: sticky; top: 110px; } }
   .about__img { display: grid; gap: 0.75rem; }
   .about__img img, .about__ph { border-radius: calc(var(--radius) * 1.3); aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
-  .about__ph { background: var(--navy); display: grid; place-items: center; position: relative; }
+  .about__ph { background: var(--accent); display: grid; place-items: center; position: relative; }
+  @media (max-width: 949px) { .about__ph { aspect-ratio: 16 / 9; } }
   .about__img figcaption { font-size: var(--step--1); color: var(--muted); }
 </style>

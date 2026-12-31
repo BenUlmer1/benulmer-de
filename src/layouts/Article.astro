@@ -37,7 +37,7 @@ const tSub = _m ? _m[2] : '';
         </div>
       </div>
     </header>
-    <div class="wrap--narrow">
+    <div class="wrap--narrow ab">
       <div class="tldr"><strong>Das Wichtigste in Kürze</strong><div set:html={tldr} /></div>
       <div class="prose mt-3"><slot /></div>
       {faqs.length > 0 && (
@@ -60,7 +60,7 @@ const tSub = _m ? _m[2] : '';
       <h2 style="font-size:var(--step-3);margin-bottom:2rem">Weiterlesen</h2>
       <div class="grid grid--3">
         {others.map((o) => (
-          <a class="card" href={`/ratgeber/${o.slug}/`}><h3 style="font-size:var(--step-1)">{o.title}</h3><p>{o.readingTime} Min. Lesezeit</p><span class="more">Lesen →</span></a>
+          <a class="card" href={`/ratgeber/${o.slug}/`}><h3 style="font-size:1.35rem">{o.title}</h3><p>{o.readingTime} Min. Lesezeit</p><span class="more">Lesen</span></a>
         ))}
       </div>
     </div>
@@ -68,15 +68,17 @@ const tSub = _m ? _m[2] : '';
   <CtaBand />
 </Base>
 <style>
-  .ah { padding-block: clamp(2rem, 1.5rem + 2vw, 3rem) 3rem; }
-  .ah h1 { font-size: clamp(2rem, 1.5rem + 2.4vw, 3.6rem); margin-top: 3rem; }
-  .ah__sub { display: block; margin-top: .5rem; font-size: .5em; font-weight: 560; letter-spacing: -.015em; line-height: 1.25; color: var(--muted); }
-  .ah .lead { margin-top: 1.5rem; max-width: none; }
-  .ah__meta { display: flex; gap: 0.9rem; align-items: center; margin-top: 2rem; font-size: var(--step--1); color: var(--muted); }
-  .ah__meta a { text-decoration: none; color: var(--ink); }
-  .ah__av { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--ink); color: var(--paper); font-weight: 700; font-size: 0.8rem; }
-  .ah__av--lg { width: 64px; height: 64px; font-size: 1.1rem; }
-  .author { display: flex; gap: 1.25rem; align-items: flex-start; margin-top: 4rem; padding: 1.75rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+  .ah { background: var(--navy); color: #fff; padding-block: clamp(.4rem, 1vw, 1rem) clamp(3rem, 2rem + 3vw, 5rem); }
+  .ah .crumbs, .ah .crumbs a:hover { color: #c8d2ff; }
+  .ah h1 { font-size: clamp(1.9rem, 1.35rem + 2.2vw, 3.1rem); margin-top: clamp(1.6rem, 1rem + 2.4vw, 3rem); hyphens: manual; }
+  .ah__sub { display: block; margin-top: .8rem; font-family: var(--font); font-size: .58em; font-weight: 500; letter-spacing: 0; line-height: 1.25; color: #c8d2ff; }
+  .ah .lead { margin-top: 1.5rem; max-width: none; color: #c8d2ff; }
+  .ah__meta { display: flex; gap: 0.9rem; align-items: center; margin-top: 2rem; font-size: var(--step--1); color: #c8d2ff; }
+  .ah__meta a { color: #fff; }
+  .ab { padding-top: clamp(1.8rem, 1rem + 2.5vw, 3.5rem); }
+  .ah__av { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: 0.9rem; }
+  .ah__av--lg { width: 64px; height: 64px; font-size: 1.2rem; }
+  .author { display: flex; gap: 1.25rem; align-items: flex-start; margin-top: 4rem; padding: 1.75rem; border-radius: var(--radius); background: var(--soft); }
   .author p + p { margin-top: 0.4rem; }
   .tldr ul { padding-left: 1.2rem; display: grid; gap: 0.35rem; }
 </style>

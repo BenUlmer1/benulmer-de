@@ -26,7 +26,7 @@ const others = gewerke.filter((x) => x.slug !== g.slug);
   problems={g.problems}
   solutionTitle="Eine Website, die für Ihren Betrieb mitarbeitet."
   solutions={g.solutions}
-  blocksTitle={`Was eine Website für ${g.name} <em class='s'>können muss</em>.`}
+  blocksTitle={`Was eine Website für <span style='white-space:${/^\S{1,14}$/.test(g.name) ? 'nowrap' : 'normal'}'>${g.name}</span> <em class='s'>können muss</em>.`}
   blocks={g.blocks}
   includes={[
     'Kick-off-Workshop in Ihrem Betrieb oder online',
@@ -86,13 +86,13 @@ const others = gewerke.filter((x) => x.slug !== g.slug);
 <style>
   .gw { display: grid; gap: 3rem; align-items: center; margin-bottom: 3rem; }
   @media (min-width: 950px) { .gw { grid-template-columns: 1.1fr 1fr; gap: 5rem; } }
-  .gw__ic { display: grid; place-items: center; aspect-ratio: 16 / 10; border-radius: calc(var(--radius) * 1.4); background: radial-gradient(circle at 60% 40%, var(--accent-soft), transparent 60%), var(--white); border: 1px solid var(--line); }
+  .gw__ic { display: grid; place-items: center; aspect-ratio: 16 / 10; border-radius: calc(var(--radius) * 1.4); background: radial-gradient(circle at 60% 40%, var(--accent-soft), transparent 60%), var(--white); }
   .gw__t td:first-child { font-weight: 560; }
   .gw__l { margin-top: 2.5rem; display: grid; gap: 1rem; }
   .gw__pills { display: flex; flex-wrap: wrap; gap: 0.6rem; }
   .gw__pills .pill { font-size: var(--step-0); padding: 0.6rem 1.1rem; }
   .gw__o { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
-  .gw__card { display: flex; align-items: center; gap: 0.9rem; padding: 1rem 1.2rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); text-decoration: none; font-weight: 560; transition: border-color .2s, transform .2s; }
-  .gw__card:hover { border-color: var(--ink); }
+  .gw__card { display: flex; align-items: center; gap: 0.9rem; padding: 1rem 1.2rem; border-radius: var(--radius); background: var(--white); text-decoration: none; font-weight: 600; transition: background .2s, color .2s; }
+  .gw__card:hover { background: var(--accent); color: #fff; } .gw__card:hover .arrow { color: #fff; }
   .gw__card .arrow { margin-left: auto; color: var(--accent); }
 </style>

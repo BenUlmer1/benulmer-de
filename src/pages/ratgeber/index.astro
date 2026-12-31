@@ -6,7 +6,7 @@ const crumbs = [{ name: 'Ratgeber', path: '/ratgeber/' }];
 ---
 <Base title="Ratgeber – Websites, die Kunden gewinnen" description="Praxiswissen für Handwerk und Mittelstand: Website-Kosten, Verkaufspsychologie, Anfragen steigern, SEO und Sichtbarkeit in KI-Suchen wie ChatGPT." crumbs={crumbs} pageType="CollectionPage">
   <PageHero eyebrow="Ratgeber" title="Wissen, das Ihre Website <em>besser</em> macht." lead="Antworten auf die häufigsten Fragen. Ohne Fachchinesisch." crumbs={crumbs} />
-  <section class="section" style="padding-top:0">
+  <section class="section">
     <div class="wrap grid grid--2">
       {articles.map((a) => (
         <a class="card" href={`/ratgeber/${a.slug}/`} data-reveal>
