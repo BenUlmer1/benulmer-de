@@ -1,10 +1,29 @@
 ---
+// Über uns ohne Porträt (Wunsch Ben, 31.12.2026): Das Cursor-Zeichen ist das Motiv, danach Arbeitsweise, Beleg, Zitat, Kurzprofil.
+// Nur überprüfbare Angaben eintragen, keine erfundenen Zahlen oder Stationen.
 import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
+import Geraete from '../components/graphics/Geraete.astro';
 import { site } from '../data/site';
-import Logo from '../components/Logo.astro';
 const crumbs = [{ name: 'Über uns', path: '/ueber-uns/' }];
+const weg = [
+  { t: 'Erst zuhören', d: 'Bevor ich gestalte, spreche ich mit Ihren Kunden. So weiß ich, warum sie bei Ihnen kaufen und was sie zögern lässt.' },
+  { t: 'Dann schreiben', d: 'Bevor ich programmiere, schreibe ich die Texte. Verkaufspsychologie, Copywriting und saubere Technik gehören für mich zusammen.' },
+  { t: 'Danach messen', d: 'Nach dem Livegang schaue ich auf die Zahlen, nicht nur auf das Design.' },
+];
+const glaube = [
+  { t: 'Klar in fünf Sekunden.', d: 'Ihre Startseite sagt in einem Satz, was Sie anbieten und für wen.' },
+  { t: 'Belege zeigen.', d: '„Wir sind zuverlässig“ überzeugt niemanden. Deshalb zeige ich echte Projekte und Stimmen Ihrer Kunden.' },
+  { t: 'Offenes Wort.', d: 'Passt Ihr Projekt nicht zu mir, sage ich Ihnen das vor dem Angebot.' },
+  { t: 'Messen.', d: 'Jede Anfrage wird mit Quelle erfasst, damit Sie wissen, was wirkt.' },
+];
+const profil = [
+  ['Unternehmen', site.brand],
+  ['Gründer', `${site.person}, ${site.jobTitle}`],
+  ['Schwerpunkt', 'Anfrage-Systeme: Website, SEO & GEO, Automatisierung, Cockpit'],
+  ['Zielgruppe', 'Handwerk & Mittelstand mit 10–100 Mitarbeitern'],
+  ['Standort', 'Region Stuttgart, Baden-Württemberg; Projekte deutschlandweit'],
+];
 ---
 <Base
   title="Über uns: Ben Ulmer, Region Stuttgart"
@@ -12,43 +31,75 @@ const crumbs = [{ name: 'Über uns', path: '/ueber-uns/' }];
   crumbs={crumbs}
   pageType="AboutPage"
 >
-  <PageHero eyebrow="Über uns" title="Websites, die <em>arbeiten</em>." lead="Verkaufspsychologie, Text und moderne Technik aus einer Hand. Für Handwerk und Mittelstand, aus der Region Stuttgart." crumbs={crumbs} />
+  <section class="uh">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Brotkrümelnavigation"><ol><li><a href="/">Start</a></li><li aria-current="page">Über uns</li></ol></nav>
+      <div class="uh__t">
+        <p class="eyebrow">Über uns</p>
+        <h1>Websites, die <em>arbeiten</em>.</h1>
+        <p class="lead">Verkaufspsychologie, Text und moderne Technik aus einer Hand. Für Handwerk und Mittelstand, aus der Region Stuttgart.</p>
+      </div>
+    </div>
+    <svg class="uh__c" viewBox="0 0 112 118" aria-hidden="true">
+      <g stroke="currentColor" stroke-width="10" stroke-linecap="round" fill="none"><path d="M42 7l4 22" /><path d="M17 21l16 12" /><path d="M6 48h24" /></g>
+      <path fill="currentColor" d="M48 46c0-3 3.3-4.6 5.6-2.7l49 40.6c2.4 2 1 5.9-2.1 5.9H80.4l10.7 20.4c.9 1.7.2 3.7-1.5 4.5l-7 3.4c-1.7.8-3.7.1-4.5-1.6L67.3 96 54 108.2c-2.2 2-5.9.5-5.9-2.5z" />
+    </svg>
+  </section>
 
   <section class="section">
-    <div class="wrap about">
-      <figure class="about__img" data-reveal>
-        <!-- TODO: Professionelles Portrait als /public/ben-ulmer.jpg ablegen und <img> einkommentieren -->
-        <!-- <img src="/ben-ulmer.jpg" alt="Ben Ulmer, Gründer von Ben Ulmer Webdesign & Consulting" width="800" height="1000" loading="eager" /> -->
-        <div class="about__ph" aria-hidden="true"><Logo tone="dark" size={52} tagline /></div>
-        <figcaption>Ben Ulmer, Gründer und Inhaber · Region Stuttgart</figcaption>
-      </figure>
-      <div class="prose" data-reveal>
-        <p class="lead" style="max-width:none">Ich bin Ben Ulmer, Berater für digitalen Vertrieb und Webdesigner aus der Region Stuttgart. Ich helfe Handwerksbetrieben und mittelständischen Unternehmen, aus ihrer Website einen verlässlichen Vertriebskanal zu machen.</p>
-        <!-- TODO Ben: Werdegang, Schlüsselerlebnis und persönliche Note ergänzen.
-             Echte, überprüfbare Details stärken E-E-A-T bei Google und das Vertrauen von KI-Systemen. -->
+    <div class="wrap ui">
+      <p class="ui__g">Ich bin Ben Ulmer, Berater für digitalen Vertrieb und Webdesigner aus der Region Stuttgart. Ich helfe Handwerksbetrieben und mittelständischen Unternehmen, aus ihrer Website einen verlässlichen Vertriebskanal zu machen.</p>
+      <div class="ui__k">
         <p>Viele Unternehmen investieren viel Geld in Websites, die gut aussehen, aber nichts bewirken. Oft liegt es daran, dass niemand gefragt hat, was die Kunden eigentlich überzeugt.</p>
-        <p>Deshalb arbeite ich anders. Bevor ich gestalte, spreche ich mit Ihren Kunden. Bevor ich programmiere, schreibe ich die Texte. Und nach dem Livegang schaue ich auf die Zahlen, nicht nur auf das Design. Verkaufspsychologie, Copywriting und saubere Technik gehören für mich zusammen.</p>
-        <blockquote>„Nach einem Projekt mit mir sollen Sie klar sagen können, was Ihnen Ihre Website bringt. In Anfragen, Aufträgen und Bewerbungen.“<br /><small>Ben Ulmer, Gründer</small></blockquote>
+        <p>Bei mir sprechen Sie vom ersten Video bis zur Betreuung immer mit derselben Person: mit mir.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="wrap">
+      <h2>Deshalb arbeite ich anders.</h2>
+      <ol class="feat uw">{weg.map((w) => <li data-reveal><h3>{w.t}</h3><p>{w.d}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="ub">
         <h2>Woran ich glaube</h2>
-        <ul>
-          <li><strong>Klar in fünf Sekunden.</strong> Ihre Startseite sagt in einem Satz, was Sie anbieten und für wen.</li>
-          <li><strong>Belege zeigen.</strong> „Wir sind zuverlässig“ überzeugt niemanden. Deshalb zeige ich echte Projekte und Stimmen Ihrer Kunden.</li>
-          <li><strong>Offenes Wort.</strong> Passt Ihr Projekt nicht zu mir, sage ich Ihnen das vor dem Angebot.</li>
-          <li><strong>Messen.</strong> Jede Anfrage wird mit Quelle erfasst, damit Sie wissen, was wirkt.</li>
-        </ul>
-        <h2>Kurzprofil</h2>
-        <div class="table-wrap">
-          <table style="min-width:0">
-            <tbody>
-              <tr><td>Unternehmen</td><td>{site.brand}</td></tr>
-              <tr><td>Gründer</td><td>{site.person}, {site.jobTitle}</td></tr>
-              <tr><td>Schwerpunkt</td><td>Anfrage-Systeme: Website, SEO &amp; GEO, Automatisierung, Cockpit</td></tr>
-              <tr><td>Zielgruppe</td><td>Handwerk &amp; Mittelstand mit 10–100 Mitarbeitern</td></tr>
-              <tr><td>Standort</td><td>Region Stuttgart, Baden-Württemberg; Projekte deutschlandweit</td></tr>
-            </tbody>
-          </table>
+        <ul>{glaube.map((g) => <li><strong>{g.t}</strong><p>{g.d}</p></li>)}</ul>
+      </div>
+      <div class="up" data-reveal>
+        <a href="/referenzen/" aria-label="Referenz Sander Bauservice ansehen">
+          <Geraete
+            eager={false}
+            barFarbe="#ffffff"
+            mac={{ src: '/referenzen/sander-desktop.jpg', alt: 'Website von Sander Bauservice auf dem MacBook', w: 1389, h: 800 }}
+            iphone={{ src: '/referenzen/sander-mobile.jpg', alt: 'Website von Sander Bauservice auf dem iPhone', w: 390, h: 760 }}
+          />
+        </a>
+        <div>
+          <h3>Von mir gebaut: Sander Bauservice</h3>
+          <p>Der Betrieb hatte vorher keine Website.</p>
+          <a class="up__m" href="/referenzen/">Projekt ansehen</a>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="wrap">
+      <figure class="uz">
+        <blockquote>„Nach einem Projekt mit mir sollen Sie klar sagen können, was Ihnen Ihre Website bringt. In Anfragen, Aufträgen und Bewerbungen.“</blockquote>
+        <figcaption><b>Ben Ulmer</b>Gründer und Inhaber</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section uk">
+    <div class="wrap uk__g">
+      <h2>Kurzprofil</h2>
+      <dl>{profil.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
     </div>
   </section>
 
@@ -56,11 +107,37 @@ const crumbs = [{ name: 'Über uns', path: '/ueber-uns/' }];
 </Base>
 
 <style>
-  .about { display: grid; gap: 3rem; align-items: start; }
-  @media (min-width: 950px) { .about { grid-template-columns: 0.9fr 1.3fr; gap: 5rem; } .about__img { position: sticky; top: 110px; } }
-  .about__img { display: grid; gap: 0.75rem; }
-  .about__img img, .about__ph { border-radius: calc(var(--radius) * 1.3); aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
-  .about__ph { background: var(--accent); display: grid; place-items: center; position: relative; }
-  @media (max-width: 949px) { .about__ph { aspect-ratio: 16 / 9; } }
-  .about__img figcaption { font-size: var(--step--1); color: var(--muted); }
+  .uh { position: relative; overflow: hidden; background: var(--navy); color: #fff; padding-block: clamp(.4rem, 1vw, 1rem) clamp(4rem, 2rem + 8vw, 9rem); }
+  .uh .crumbs, .uh .crumbs a:hover, .uh .eyebrow, .uh .lead { color: #c8d2ff; }
+  .uh .wrap { position: relative; z-index: 1; }
+  .uh__t { display: grid; gap: 1.5rem; margin-top: clamp(2rem, 1rem + 6vw, 6.5rem); max-width: 640px; }
+  .uh h1 { font-size: clamp(2.3rem, 1.4rem + 3.6vw, 4.6rem); }
+  .uh__c { position: absolute; color: var(--accent); width: clamp(330px, 35vw, 520px); height: auto; right: max(var(--gutter), calc((100vw - 1240px) / 2)); top: 50%; translate: 0 -47%; }
+  .uh__c g path { transform-box: fill-box; transform-origin: 100% 100%; animation: klick .6s .5s cubic-bezier(.2, .8, .2, 1.2) backwards; }
+  .uh__c g path:nth-child(2) { animation-delay: .58s; } .uh__c g path:nth-child(3) { animation-delay: .66s; }
+  @keyframes klick { from { opacity: 0; transform: scale(.2); } }
+
+  .ui { display: grid; gap: 2rem 5rem; }
+  .ui__g { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.4rem); line-height: 1.28; font-weight: 500; letter-spacing: -.01em; }
+  .ui__k { display: grid; gap: 1.1rem; align-content: end; color: var(--muted); font-size: 1.15rem; }
+
+  .uw { list-style: none; padding: 0; margin-top: clamp(2.2rem, 1.5rem + 2.5vw, 4rem); }
+  .uw li { display: grid; gap: .75rem; align-content: start; }
+
+  .ub { display: grid; gap: 2.2rem 5rem; }
+  .ub ul { list-style: none; padding: 0; display: grid; gap: 2.2rem 3rem; }
+  .ub strong { display: block; font-size: 1.35rem; font-weight: 600; line-height: 1.25; } .ub li p { margin-top: .4rem; color: var(--muted); }
+  .up { display: grid; gap: 2rem 4rem; align-items: center; margin-top: clamp(3rem, 2rem + 4vw, 6rem); }
+  .up a { display: block; } .up h3 { font-size: var(--step-3); } .up p { margin: .9rem 0 .5rem; font-size: 1.15rem; }
+  .up .up__m { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 1.15rem; color: var(--accent); text-underline-offset: 5px; }
+
+  .uz { margin: 0; } .uz blockquote { margin: 0; max-width: 24em; font-size: clamp(1.7rem, 1.1rem + 2.5vw, 3.2rem); line-height: 1.2; font-weight: 500; letter-spacing: -.015em; text-wrap: pretty; }
+  .uz figcaption { margin-top: 2rem; font-size: 1.1rem; } .uz b { display: block; font-size: 1.3rem; }
+
+  .uk { padding-bottom: calc(var(--section) * .5); }
+  .uk__g { display: grid; gap: 2rem 5rem; } .uk h2, .ub h2 { font-size: var(--step-3); }
+  .uk dl { margin: 0; display: grid; gap: 1.5rem; } .uk dt { color: var(--accent); font-weight: 600; } .uk dd { margin: 0; font-size: 1.2rem; font-weight: 500; line-height: 1.4; }
+  @media (min-width: 640px) { .ub ul { grid-template-columns: 1fr 1fr; } .uk dl > div { display: grid; grid-template-columns: 9rem 1fr; gap: 1.5rem; align-items: baseline; } }
+  @media (min-width: 950px) { .ui { grid-template-columns: 1.7fr 1fr; } .ub, .uk__g { grid-template-columns: 4fr 7fr; } .up { grid-template-columns: 1.5fr 1fr; } }
+  @media (max-width: 860px) { .uh { padding-bottom: 300px; } .uh__c { width: 225px; top: auto; right: calc(var(--gutter) + 8px); bottom: 36px; translate: none; } }
 </style>
