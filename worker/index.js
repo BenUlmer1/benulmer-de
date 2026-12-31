@@ -17,6 +17,25 @@ function withHeaders(res) {
   return r;
 }
 
+// Safari (iPhone, Mac) spielt Videos nur ab, wenn der Server Teilabrufe (Range) beantwortet.
+async function serveVideo(request, env) {
+  const full = await env.ASSETS.fetch(new Request(request.url, { method: 'GET' }));
+  if (full.status !== 200) return withHeaders(full);
+  const headers = new Headers(full.headers);
+  headers.set('Accept-Ranges', 'bytes');
+  headers.set('Cache-Control', 'public, max-age=604800');
+  const m = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get('range') || '');
+  if (!m || (!m[1] && !m[2])) return withHeaders(new Response(request.method === 'HEAD' ? null : full.body, { status: 200, headers }));
+  const buf = await full.arrayBuffer();
+  const size = buf.byteLength;
+  const from = m[1] ? Number(m[1]) : Math.max(0, size - Number(m[2]));
+  const to = m[1] && m[2] ? Math.min(Number(m[2]), size - 1) : size - 1;
+  if (from > to || from >= size) return withHeaders(new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${size}` } }));
+  headers.set('Content-Range', `bytes ${from}-${to}/${size}`);
+  headers.set('Content-Length', String(to - from + 1));
+  return withHeaders(new Response(request.method === 'HEAD' ? null : buf.slice(from, to + 1), { status: 206, headers }));
+}
+
 const isPage = (p) => p.endsWith('/') || !/\.[a-z0-9]{1,5}$/i.test(p) || p.endsWith('.html');
 
 export default {
@@ -41,6 +60,7 @@ export default {
         },
       });
     }
+    if (url.pathname.endsWith('.mp4') && (request.method === 'GET' || request.method === 'HEAD')) return serveVideo(request, env);
     const res = withHeaders(await env.ASSETS.fetch(request));
     const intern = /(?:^|;\s*)bu_intern=1/.test(request.headers.get('cookie') || '');
     if (request.method === 'GET' && res.status === 200 && isPage(url.pathname) && !intern && url.hostname.endsWith('benulmer-webdesign.de')) {

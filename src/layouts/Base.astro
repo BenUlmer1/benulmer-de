@@ -13,8 +13,10 @@ interface Props {
   noindex?: boolean;
   ogType?: 'website' | 'article';
   pageType?: string;
+  /** Startseite im neuen Look: eigener Kopf und Fuß über die Slots „header“ und „footer“ */
+  home?: boolean;
 }
-const { title, description, crumbs = [], schema = [], noindex = false, ogType = 'website', pageType = 'WebPage' } = Astro.props;
+const { title, description, crumbs = [], schema = [], noindex = false, ogType = 'website', pageType = 'WebPage', home = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const fullTitle = Astro.url.pathname === '/' ? title : `${title} | ${site.brandShort}`;
 
@@ -54,7 +56,7 @@ const showCta = !['/kontakt/', '/danke/', '/impressum/', '/datenschutz/'].includ
   <meta name="author" content={site.person} />
   <meta name="theme-color" content="#0f172a" />
 
-  <link rel="preload" href="/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={home ? '/fonts/special-gothic-expanded-one.woff2' : '/fonts/inter-tight.woff2'} as="font" type="font/woff2" crossorigin />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="alternate" type="text/plain" title="LLM-Zusammenfassung" href="/llms.txt" />
@@ -86,13 +88,13 @@ const showCta = !['/kontakt/', '/danke/', '/impressum/', '/datenschutz/'].includ
 </head>
 <body>
   <a class="skip" href="#main">Zum Inhalt springen</a>
-  <Header />
+  {home ? <slot name="header" /> : <Header />}
   <main id="main">
     <slot />
   </main>
-  <Footer />
+  {home ? <slot name="footer" /> : <Footer />}
   <ConsentBanner />
-  {showCta && <MobileCta />}
+  {showCta && <MobileCta label={home ? 'Website kostenlos prüfen lassen' : undefined} />}
   <script>
     // Sanftes Einblenden beim Scrollen (progressive enhancement, ohne Bibliothek)
     // Was schon zu sehen ist, wird nie versteckt. Einblenden beginnt, sobald ein Element den Bildschirm berührt.

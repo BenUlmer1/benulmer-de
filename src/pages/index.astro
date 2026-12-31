@@ -1,242 +1,300 @@
 ---
-// Startseite. Roter Faden: Was bekomme ich? → Wie funktioniert das? → Wer hat das schon? → Was kostet es? → Wie geht es los?
+// Startseite (Neugestaltung 31.12.2026). Roter Faden: Was bringt es mir? → Wer hat das schon? → Wie funktioniert das? → Was bekomme ich? → Wie geht es los?
+// Eigener Kopf und Fuß im neuen Look. Alle Klassen beginnen mit „n-“, damit nichts mit global.css kollidiert.
 import Base from '../layouts/Base.astro';
-import Faq from '../components/Faq.astro';
-import CtaBand from '../components/CtaBand.astro';
-import Loesung from '../components/graphics/Loesung.astro';
-import { gewerke } from '../data/gewerke';
 import { faqSchema } from '../data/schema';
 
 const faqs = [
-  { q: 'Was kostet das Anfrage-System?', a: 'Websites und Kundenportale starten bei 3.000 €, das komplette Anfrage-System bei 5.000 €. Der genaue Preis richtet sich nach Umfang, Seitenanzahl, Automatisierungen und Funktionen. Nach dem kostenlosen Video-Check und einem kurzen Gespräch erhalten Sie ein schriftliches Angebot mit klarem Umfang.' },
+  { q: 'Was kostet das Anfrage-System?', a: 'Der Preis richtet sich nach Umfang, Seitenanzahl, Automatisierungen und Funktionen. Nach dem kostenlosen Video-Check und einem kurzen Gespräch erhalten Sie ein schriftliches Angebot mit klarem Umfang.' },
   { q: 'Für welche Unternehmen arbeiten Sie?', a: 'Ich arbeite für Unternehmen mit etwa 10 bis 100 Mitarbeitern, die von Kundenanfragen leben, besonders Handwerks- und Baubetriebe (SHK, Elektro, Dach, Maler, Schreiner, Bau), technische Betriebe und regionale Dienstleister. Mein Sitz ist in der Region Stuttgart, Projekte betreue ich deutschlandweit.' },
   { q: 'Können Sie garantieren, dass meine Website mehr Anfragen bringt?', a: 'Nein, und bei jedem Anbieter, der das verspricht, sollten Sie vorsichtig sein. Wie viele Anfragen kommen, hängt auch von Ihrem Markt, Ihrem Angebot und Ihrer Region ab. Was ich zusage: eine Website, die konsequent auf Anfragen ausgelegt ist, ein klar vereinbartes Ziel und Messung ab dem ersten Tag. So sehen wir, was wirkt, und ich kann gezielt nachbessern.' },
   { q: 'Wird die Website auch bei Google und in KI-Suchen wie ChatGPT gefunden?', a: 'Jede Website wird technisch für Suchmaschinen (SEO) und für KI-Suchsysteme wie ChatGPT, Perplexity und Google AI Overviews (GEO) aufgebaut: strukturierte Daten nach Schema.org, schnelle Ladezeiten, klare Antworten auf echte Kundenfragen, eine llms.txt-Datei und saubere lokale Signale. Das schafft die Voraussetzungen, gefunden und genannt zu werden. Platzierungen selbst kann niemand seriös zusagen.' },
 ];
-const shortName: Record<string, string> = { shk: 'SHK', elektriker: 'Elektro', dachdecker: 'Dach', maler: 'Maler', schreiner: 'Schreiner', bau: 'Bau', fliesenleger: 'Fliesen', zimmerei: 'Zimmerei', 'garten-und-landschaftsbau': 'GaLaBau', metallbau: 'Metallbau' };
-const weg = [
-  { t: 'Gefunden', p: 'Google und ChatGPT zeigen andere Betriebe.', s: 'Eigene Seiten für jede Leistung und Region.' },
-  { t: 'Überzeugt', p: 'Besucher sehen keinen Grund, gerade Sie zu fragen.', s: 'Projekte, Bewertungen und klare Antworten.' },
-  { t: 'Angefragt', p: 'Anfragen kommen verstreut und bleiben liegen.', s: 'Alles vorsortiert in Ihrem Postfach.' },
-  { t: 'Im Griff', p: 'Nachfassen und Termine fressen Zeit.', s: 'Automationen übernehmen, das Cockpit zeigt den Stand.' },
-];
-const refs = [
-  { id: 'sander', name: 'Sander Bauservice', branche: 'Sanierung & Ausbau', img: '/referenzen/sander-desktop.jpg', mob: '/referenzen/sander-mobile.jpg', d: 'Viele Gewerke, jetzt auf einen Blick klar.' },
-  { id: 'sima', name: 'SIMA Solutions', branche: 'Industrie · Spindeltechnik', img: '/referenzen/sima-desktop.jpg', mob: '/referenzen/sima-mobile.jpg', d: 'Komplexe Technik, jetzt einfach erklärt.' },
-];
-const preise = [
-  { t: 'Das Anfrage-System', p: 'ab 5.000 €', href: '/leistungen/anfrage-system/', d: 'Website, Anfragen und Überblick in einem.', l: ['Verkaufspsychologische Website', 'SEO und GEO', 'Anfragen direkt ins Postfach', 'Cockpit mit Quelle und Status'], main: true },
-  { d: 'Klar aufgebaut, für Google und das Handy gemacht.', t: 'Website', p: 'ab 3.000 €', href: '/leistungen/verkaufspsychologische-website/' },
-  { d: 'Status, Dokumente und Unterschrift an einem Ort.', t: 'Kundenportal', p: 'ab 3.000 €', href: '/leistungen/kundenportal/', },
-  { d: 'Nachfassen, Termine und Rechnungen laufen von selbst.', t: 'Automationen', p: 'individuell', href: '/leistungen/automationen/' },
-];
 ---
 <Base
+  home
   title="Websites mit System für den Mittelstand | Ben Ulmer Webdesign"
-  description="Verkaufspsychologische Websites mit SEO & GEO, Anfragen direkt ins Postfach und Cockpit. Für Betriebe mit 10–100 Mitarbeitern. Ab 3.000 €, Region Stuttgart."
+  description="Websites, die Ihrem Betrieb Anfragen bringen: mit SEO & GEO, Anfragen direkt ins Postfach und Cockpit. Für Handwerk und Mittelstand, Region Stuttgart."
   schema={[faqSchema(faqs)]}
 >
-  <section class="hero">
-    <div class="wrap hero__grid">
-      <div class="hero__copy">
-        <p class="eyebrow">Webdesign mit System · Region Stuttgart</p>
-        <h1>Passende Anfragen. <br /><em class="s">Weniger</em> Büroarbeit.</h1>
-        <p class="lead">Website, Kundenportal und Automationen für Handwerk und Mittelstand. Aus einer Hand.</p>
-        <div class="hero__cta">
-          <a href="/kontakt/" class="btn btn--accent">Kostenlosen Video-Check holen <span class="arrow" aria-hidden="true">→</span></a>
-          <p>Ihr persönliches Video kommt in höchstens 2 Werktagen.</p>
-        </div>
-      </div>
-      <Loesung />
-    </div>
-  </section>
+<div slot="header" class="n-bu" style="color: #0B1136; font-family: 'Special Gothic','Helvetica Neue',Arial,sans-serif; font-size: 18px; line-height: 1.5; background: #0B1136; color: #ffffff"><div class="n-wrap">
+<header style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 0">
+<a href="/" aria-label="Ben Ulmer, Startseite" style="display: flex; align-items: center; gap: 12px; text-decoration: none; min-height: 44px">
+<svg viewBox="0 0 112 118" width="38" height="40" aria-hidden="true"><g stroke="#ffffff" stroke-width="10" stroke-linecap="round" fill="none"><path d="M42 7l4 22"></path><path d="M17 21l16 12"></path><path d="M6 48h24"></path></g><path d="M48 46c0-3 3.3-4.6 5.6-2.7l49 40.6c2.4 2 1 5.9-2.1 5.9H80.4l10.7 20.4c.9 1.7.2 3.7-1.5 4.5l-7 3.4c-1.7.8-3.7.1-4.5-1.6L67.3 96 54 108.2c-2.2 2-5.9.5-5.9-2.5z" fill="#ffffff"></path></svg>
+<span style="font-size: 23px; font-weight: 700; letter-spacing: -0.02em">Ben Ulmer.</span></a>
+<nav class="n-nav" aria-label="Hauptmenü" style="font-size: 17px; font-weight: 500">
+<a href="#leistungen" style="text-decoration: none; margin-right: 32px">Leistungen</a><a href="#projekte" style="text-decoration: none; margin-right: 32px">Projekte</a><a href="/methode/" style="text-decoration: none; margin-right: 32px">Methode</a><a href="/ratgeber/" style="text-decoration: none; margin-right: 32px">Ratgeber</a><a href="/ueber-uns/" style="text-decoration: none; margin-right: 32px">Über mich</a><a class="n-hbtn" href="/kontakt/" style="display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 14px; background: #2337FF; color: #ffffff; font-weight: 600; text-decoration: none">Website prüfen lassen</a>
+</nav>
+<details class="n-menu">
+<summary aria-label="Menü"><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><path d="M0 2h22M0 12h22" stroke="currentColor" stroke-width="2.5"></path></svg></summary>
+<nav class="n-drop" aria-label="Menü">
+<a href="#leistungen">Leistungen</a><a href="#projekte">Projekte</a><a href="/methode/">Methode</a><a href="/ratgeber/">Ratgeber</a><a href="/ueber-uns/">Über mich</a><a href="/kontakt/">Kontakt</a>
+<a class="n-btn" href="/kontakt/" style="background: #ffffff; color: #0B1136">Website kostenlos prüfen lassen</a>
+</nav>
+</details>
+</header>
+</div></div>
+<div class="n-bu" style="color: #0B1136; font-family: 'Special Gothic','Helvetica Neue',Arial,sans-serif; font-size: 18px; line-height: 1.5; background: #EEF1FB; overflow: hidden">
+<section class="n-hero" style="background: #0B1136; color: #ffffff; padding-bottom: 96px">
+<div class="n-wrap">
 
-  <section class="section white" id="system">
-    <div class="wrap weg">
-      <div class="weg__head stack">
-        <h2>So wird aus einem Besucher eine <em class="s">Anfrage</em>.</h2>
-        <p class="lead">Aufträge gehen selten an der Arbeit verloren, sondern auf dem Weg dorthin.</p>
-        <p class="weg__more"><a href="/leistungen/anfrage-system/" class="textlink">Das Anfrage-System im Detail →</a></p>
-      </div>
-      <div>
-        <ol class="weg__list" data-weg>
-          {weg.map((w, i) => (
-            <li>
-              <span class="weg__n">{i + 1}</span>
-              <h3>{w.t}</h3>
-              <p class="weg__p"><span class="sr-only">Heute oft: </span>{w.p}</p>
-              <p class="weg__s"><span class="sr-only">Mit System: </span>{w.s}</p>
-            </li>
-          ))}
-        </ol>
-        <details class="more">
-          <summary>Wie Sie bei Google und in KI-Suchen sichtbar werden</summary>
-          <div>
-            <p>Kunden suchen sehr konkret. Google und KI zeigen die Seite, die genau darauf antwortet. Darum bekommt jede wichtige Leistung, jeder Ort und jede Kundenfrage eine eigene Seite.</p>
-            <ul class="checks">
-              <li><b>SEO:</b> eigene Seiten für Leistungen und Orte</li>
-              <li><b>GEO:</b> klare Antworten, die KI-Systeme zitieren</li>
-              <li><b>Lokal:</b> Google-Profil und Bewertungen</li>
-            </ul>
-            <p><a href="/ratgeber/geo-sichtbar-in-chatgpt-und-ki-suche/" class="textlink">Wie GEO funktioniert →</a></p>
-          </div>
-        </details>
-      </div>
-    </div>
-  </section>
 
-  <section class="section" id="projekte">
-    <div class="wrap">
-      <div class="hd"><h2>Echte Betriebe, echte <em class="s">Lösungen</em>.</h2></div>
-      <div class="grid grid--2">
-        {refs.map((r) => (
-          <a class="refc" href={`/referenzen/#${r.id}`} data-reveal>
-            <span class="refc__img">
-              <img src={r.img} alt={`Website von ${r.name}`} loading="lazy" width="1440" height="900" />
-              <img class="refc__m" src={r.mob} alt="" loading="lazy" width="390" height="844" />
-            </span>
-            <span class="refc__b">{r.branche}</span>
-            <h3>{r.name}</h3>
-            <p>{r.d}</p>
-            <span class="refc__a">Projekt ansehen →</span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
+<div class="n-top">
+<div>
+<h1 class="n-t" style="line-height: 1.04; white-space: nowrap">Websites, die <br>Ihrem Betrieb <br>Anfragen bringen.</h1>
+<p style="margin: 24px 0 0; font-size: 21px; line-height: 1.45; color: #C8D2FF">Für Handwerk und Mittelstand. Ihr Kunde stellt online zusammen, was er möchte. Sie bekommen die fertige Anfrage mit Telefonnummer direkt aufs Handy.</p>
+<a class="n-btn n-cta" href="/kontakt/" style="margin-top: 32px">Website kostenlos prüfen lassen</a>
+<p style="margin: 14px 0 0; font-size: 17px; line-height: 1.45; color: #ffffff">Sie bekommen ein persönliches Video von mir. Darin zeige ich Ihnen, was auf Ihrer Website Anfragen kostet.</p>
+<ul class="n-pts"><li><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6l5 5L15 1" fill="none" stroke="#ffffff" stroke-width="2.5"></path></svg>Kostenlos</li><li><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6l5 5L15 1" fill="none" stroke="#ffffff" stroke-width="2.5"></path></svg>In höchstens 2 Werktagen</li><li><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6l5 5L15 1" fill="none" stroke="#ffffff" stroke-width="2.5"></path></svg>Direkt von mir, Ben Ulmer</li></ul>
+<figure class="n-hq"><div><blockquote style="margin: 0; font-size: 19px; line-height: 1.4; font-weight: 500">„Jetzt sieht jeder sofort, was ich mache und wo ich arbeite.“</blockquote><figcaption style="margin-top: 6px; font-size: 16px; color: #C8D2FF">Michael Sander, Sander Bauservice</figcaption></div></figure>
+</div>
+<div class="n-stage" role="group" aria-label="Video: So wird aus einem Besucher eine Anfrage, gezeigt an einer Demo für den Gartenbau">
+<div class="n-say"><b data-on="true">Ein Besucher kommt auf Ihre Website</b><b data-on="false">Er plant seinen Garten in 3D</b><b data-on="false">Er sieht sofort seinen Richtpreis</b><b data-on="false">Er schickt Ihnen seine Anfrage</b><b data-on="false">Sie landet direkt in Ihrem CRM</b><b data-on="false">Mit Entwurf, Budget und Telefonnummer</b><b data-on="false">Die erste Antwort geht automatisch raus</b></div>
+<div class="n-iph"><div class="n-glass" data-glass>
+<div class="n-stat"><span>9:41</span><svg width="48" height="12" viewBox="0 0 48 12" aria-hidden="true"><path d="M1 8h2v3H1zM5 6h2v5H5zM9 3.500h2V11H9zM13 1h2v10h-2z" fill="#0B0C12"></path><rect x="22.500" y="1" width="21" height="10" rx="3" fill="none" stroke="#0B0C12" stroke-width="1.200"></rect><rect x="24.500" y="3" width="15" height="6" rx="1.500" fill="#0B0C12"></rect><path d="M45.500 4.500v3" stroke="#0B0C12" stroke-width="1.500"></path></svg></div>
+<video src="/start-video/anfrage-system.mp4" poster="/start-video/poster.webp" muted loop playsinline preload="none" width="600" height="1068" aria-label="Demo-Website eines Gartenbauers auf dem Handy"></video>
+<div class="n-home"><i></i></div>
+<div class="n-isle"></div>
+</div></div>
+<button class="n-ctl" type="button" data-ctl><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z" fill="currentColor"></path></svg><span>Abspielen</span></button>
+<p style="margin: 0; font-size: 15px; line-height: 1.4; color: #C8D2FF; text-align: center; text-wrap: balance">Demo von mir für den Gartenbau. Funktioniert genauso für Ihr Gewerk.</p>
+</div>
+</div>
+</div>
+</section>
 
-  <section class="section white" id="preise">
-    <div class="wrap">
-      <div class="hd"><h2>Leistungen und <em class="s">Preise</em>.</h2><p class="lead">Den genauen Preis nennt Ihr schriftliches Angebot.</p></div>
-      <div class="pr">
-        {preise.map((p) => (
-          <a class:list={['pr__c', { 'pr__c--main': p.main }]} href={p.href} data-reveal>
-            <h3>{p.t}</h3>
-            <strong class="pr__p">{p.p}</strong>
-            {p.d && <p>{p.d}</p>}
-            {p.l && <ul class="checks">{p.l.map((x) => <li>{x}</li>)}</ul>}
-            <span class="pr__a">{p.main ? 'Was enthalten ist →' : '→'}</span>
-          </a>
-        ))}
-      </div>
-      <p class="pr__x">Außerdem: <a href="/leistungen/meta-ads/">Meta Ads &amp; Lead-Kampagnen</a> und <a href="/webdesign-stuttgart/">Webdesign in Stuttgart</a></p>
-      <div class="tr">
-        <p><a href="/webdesign-handwerker/">Websites für Ihr Gewerk</a></p>
-        <ul>{gewerke.map((g) => <li><a href={`/webdesign-handwerker/${g.slug}/`} title={`Webdesign für ${g.name}`}>{shortName[g.slug] ?? g.name}</a></li>)}</ul>
-      </div>
-    </div>
-  </section>
+<section id="projekte" class="n-sec">
+<div class="n-wrap">
+<h2 class="n-t n-h2" style="max-width: 1120px">Sander Bauservice hatte vorher keine Website. Jetzt diese.</h2>
+<div style="position: relative; margin-top: 48px">
+<img src="/referenzen/sander-desktop.jpg" alt="Website von Sander Bauservice auf dem Computer" width="1389" height="800" loading="lazy" style="display: block; width: 100%; aspect-ratio: 1389 / 800; border-radius: 20px">
+<img class="n-phone" src="/referenzen/sander-mobile.jpg" alt="Website von Sander Bauservice auf dem Handy" width="390" height="760" loading="lazy">
+</div>
+<figure class="n-voice">
+<blockquote style="margin: 0; font-size: clamp(26px, 3.1vw, 44px); line-height: 1.24; font-weight: 500; letter-spacing: -0.01em; text-wrap: pretty">„Ich hatte vorher gar keine Website. Ben hat sich um alles gekümmert. Jetzt sieht jeder sofort, was ich mache und wo ich arbeite.“</blockquote>
+<figcaption style="font-size: 18px">
+<img src="/referenzen/sander-logo.png" alt="Logo von Sander Bauservice" loading="lazy" style="display: block; width: 200px; height: 66px; object-fit: contain; object-position: left; margin-bottom: 20px; mix-blend-mode: multiply">
+<b style="display: block; font-size: 21px">Michael Sander</b><span style="color: #36406B">Sander Bauservice, Schwäbisch Hall</span><br>
+<a class="n-more" href="/referenzen/#sander" style="color: #2337FF">Projekt ansehen</a>
+</figcaption>
+</figure>
+</div>
+</section>
 
-  <section class="section dark" id="ablauf">
-    <div class="wrap abl">
-      <div class="stack">
-        <h2>So geht es <em class="s">los</em>.</h2>
-        <p class="lead">Sie sprechen immer direkt mit mir, Ben Ulmer.</p>
-        <a href="/kontakt/" class="btn btn--accent">Kostenlosen Video-Check holen <span class="arrow" aria-hidden="true">→</span></a>
-      </div>
-      <ol class="abl__l">
-        <li><b>1</b><div><h3>Sie bekommen Ihr Video</h3><p>Fünf kurze Fragen, höchstens 2 Werktage.</p></div></li>
-        <li><b>2</b><div><h3>Wir telefonieren 15 Minuten</h3><p>Nur wenn Sie möchten.</p></div></li>
-        <li><b>3</b><div><h3>Sie erhalten ein Angebot</h3><p>Schriftlich, mit Umfang, Preis und Zeitplan.</p></div></li>
-      </ol>
-    </div>
-  </section>
+<section class="n-sec" style="background: #2337FF; color: #ffffff">
+<div class="n-wrap">
+<h2 class="n-t n-h2" style="max-width: 900px">So wird aus einem Besucher eine Anfrage</h2>
+<div class="n-way">
+<div><h3 class="n-t">Gefunden</h3><p>Eigene Seiten für jede Leistung und Region, klar aufgebaut für Google und ChatGPT.</p></div>
+<div><h3 class="n-t">Überzeugt</h3><p>Ihre Projekte, Bewertungen und Antworten auf die Fragen Ihrer Kunden.</p></div>
+<div><h3 class="n-t">Angefragt</h3><p>Jede Anfrage kommt vorsortiert in Ihr Postfach, mit allen Angaben.</p></div>
+<div><h3 class="n-t">Im Griff</h3><p>Nachfassen läuft automatisch. Im Cockpit sehen Sie jeden Stand.</p></div>
+</div>
+</div>
+</section>
 
-  <section class="section white">
-    <div class="wrap faqg">
-      <div class="stack">
-        <h2>Häufige Fragen</h2>
-        <p class="muted">Weitere Antworten finden Sie im <a href="/faq/">FAQ</a> und in der <a href="/methode/">Methode</a>.</p>
-      </div>
-      <Faq faqs={faqs} />
-    </div>
-  </section>
+<section id="leistungen" class="n-sec">
+<div class="n-wrap">
+<h2 class="n-t n-h2">Was ich für Sie baue</h2>
+<div class="n-main">
+<div class="n-txt">
+<h3 class="n-t" style="font-size: clamp(28px, 3vw, 42px); line-height: 1.05">Das Anfrage-System</h3>
+<p style="margin: 18px 0 0; font-size: 21px; line-height: 1.45; color: #36406B">Website, Anfragen und Überblick in einem.</p>
+<ul class="n-ticks"><li><svg width="22" height="16" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6l5 5L15 1" fill="none" stroke="#2337FF" stroke-width="2.4"></path></svg>Verkaufspsychologische Website</li><li><svg width="22" height="16" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6l5 5L15 1" fill="none" stroke="#2337FF" stroke-width="2.4"></path></svg>SEO und GEO</li><li><svg width="22" height="16" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6l5 5L15 1" fill="none" stroke="#2337FF" stroke-width="2.4"></path></svg>Anfragen direkt ins Postfach</li><li><svg width="22" height="16" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6l5 5L15 1" fill="none" stroke="#2337FF" stroke-width="2.4"></path></svg>Cockpit mit Quelle und Status</li></ul>
+<a class="n-btn" href="/leistungen/anfrage-system/" style="display: inline-flex; background: #2337FF; color: #ffffff">Anfrage-System ansehen</a>
+</div>
+<div class="n-duo">
+<div class="n-iph"><div class="n-glass" style="background: #FBFBFD"><div class="n-stat"><span>9:41</span><svg width="48" height="12" viewBox="0 0 48 12" aria-hidden="true"><path d="M1 8h2v3H1zM5 6h2v5H5zM9 3.500h2V11H9zM13 1h2v10h-2z" fill="#0B0C12"></path><rect x="22.500" y="1" width="21" height="10" rx="3" fill="none" stroke="#0B0C12" stroke-width="1.200"></rect><rect x="24.500" y="3" width="15" height="6" rx="1.500" fill="#0B0C12"></rect><path d="M45.500 4.500v3" stroke="#0B0C12" stroke-width="1.500"></path></svg></div><img src="/start-video/planer.webp" alt="Website: Der Besucher plant seinen Garten in 3D" width="750" height="1334" loading="lazy"><div class="n-home"><i></i></div><div class="n-isle"></div></div></div>
+<div class="n-iph"><div class="n-glass" style="background: #F4F4F0"><div class="n-stat"><span>9:41</span><svg width="48" height="12" viewBox="0 0 48 12" aria-hidden="true"><path d="M1 8h2v3H1zM5 6h2v5H5zM9 3.500h2V11H9zM13 1h2v10h-2z" fill="#0B0C12"></path><rect x="22.500" y="1" width="21" height="10" rx="3" fill="none" stroke="#0B0C12" stroke-width="1.200"></rect><rect x="24.500" y="3" width="15" height="6" rx="1.500" fill="#0B0C12"></rect><path d="M45.500 4.500v3" stroke="#0B0C12" stroke-width="1.500"></path></svg></div><img src="/start-video/cockpit.webp" alt="Cockpit: Die neue Anfrage ist eingegangen" width="750" height="1334" loading="lazy"><div class="n-home"><i></i></div><div class="n-isle"></div></div></div>
+</div>
+</div>
+<div class="n-solo">
+<a href="/leistungen/verkaufspsychologische-website/"><h3 class="n-t">Website</h3><p>Klar aufgebaut, für Google und das Handy gemacht.</p><span class="n-more" style="color: #2337FF">Mehr zur Website</span></a>
+<a href="/leistungen/kundenportal/"><h3 class="n-t">Kundenportal</h3><p>Status, Dokumente und Unterschrift an einem Ort.</p><span class="n-more" style="color: #2337FF">Mehr zum Kundenportal</span></a>
+<a href="/leistungen/automationen/"><h3 class="n-t">Automationen</h3><p>Nachfassen, Termine und Rechnungen laufen von selbst.</p><span class="n-more" style="color: #2337FF">Mehr zu Automationen</span></a>
+</div>
+<div class="n-trades" style="margin-top: 112px">
+<h3 class="n-t" style="font-size: 28px; line-height: 1.1"><a href="/webdesign-handwerker/" style="text-decoration: none">Websites für Ihr Gewerk</a></h3>
+<ul class="n-chips"><li><a href="/webdesign-handwerker/shk/">SHK</a></li><li><a href="/webdesign-handwerker/elektriker/">Elektro</a></li><li><a href="/webdesign-handwerker/dachdecker/">Dach</a></li><li><a href="/webdesign-handwerker/maler/">Maler</a></li><li><a href="/webdesign-handwerker/schreiner/">Schreiner</a></li><li><a href="/webdesign-handwerker/bau/">Bau</a></li><li><a href="/webdesign-handwerker/fliesenleger/">Fliesen</a></li><li><a href="/webdesign-handwerker/zimmerei/">Zimmerei</a></li><li><a href="/webdesign-handwerker/garten-und-landschaftsbau/">GaLaBau</a></li><li><a href="/webdesign-handwerker/metallbau/">Metallbau</a></li></ul>
+<p style="margin: 28px 0 0; color: #36406B">Außerdem: <a href="/leistungen/meta-ads/">Meta Ads &amp; Lead-Kampagnen</a> und <a href="/webdesign-stuttgart/">Webdesign in Stuttgart</a>.</p>
+</div>
+</div>
+</section>
 
-  <CtaBand />
+<section class="n-sec" style="background: #C8D2FF">
+<div class="n-wrap">
+<h2 class="n-t n-h2">So geht es los</h2>
+<p style="margin: 20px 0 0; font-size: 21px">Sie sprechen immer direkt mit mir, Ben Ulmer.</p>
+<ol class="n-three" style="padding: 0; list-style: none">
+<li><span class="n-t" style="display: block; font-size: 72px; line-height: 1; color: #2337FF">1</span><h3 style="margin: 20px 0 6px; font-size: 24px; line-height: 1.25; font-weight: 600">Sie bekommen Ihr Video</h3><p style="margin: 0">Sie beantworten fünf kurze Fragen. In höchstens 2 Werktagen ist das Video da.</p></li>
+<li><span class="n-t" style="display: block; font-size: 72px; line-height: 1; color: #2337FF">2</span><h3 style="margin: 20px 0 6px; font-size: 24px; line-height: 1.25; font-weight: 600">Wir telefonieren 15 Minuten</h3><p style="margin: 0">Nur wenn Sie möchten.</p></li>
+<li><span class="n-t" style="display: block; font-size: 72px; line-height: 1; color: #2337FF">3</span><h3 style="margin: 20px 0 6px; font-size: 24px; line-height: 1.25; font-weight: 600">Sie erhalten ein Angebot</h3><p style="margin: 0">Schriftlich, mit Umfang, Preis und Zeitplan.</p></li>
+</ol>
+</div>
+</section>
+
+<section class="n-sec">
+<div class="n-wrap">
+<div class="n-faq">
+<div><h2 class="n-t n-h2" style="font-size: clamp(31px, 3.4vw, 48px)">Häufige Fragen</h2>
+<p style="margin: 20px 0 0; color: #36406B">Weitere Antworten finden Sie im <a href="/faq/">FAQ</a> und in der <a href="/methode/">Methode</a>.</p></div>
+<div class="n-qa">
+{faqs.map((f) => <details><summary><h3>{f.q}</h3><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1v18M1 10h18" stroke="#2337FF" stroke-width="2.5"></path></svg></summary><p style="margin: 0 0 24px; max-width: 640px; color: #36406B">{f.a}</p></details>)}
+<details><summary><h3>Wie Sie bei Google und in KI-Suchen sichtbar werden</h3><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1v18M1 10h18" stroke="#2337FF" stroke-width="2.5"></path></svg></summary><div style="margin: 0 0 24px; max-width: 640px; color: #36406B"><p style="margin: 0 0 16px">Kunden suchen sehr konkret. Google und KI zeigen die Seite, die genau darauf antwortet. Darum bekommt jede wichtige Leistung, jeder Ort und jede Kundenfrage eine eigene Seite.</p><ul style="margin: 0 0 12px; padding-left: 20px"><li><b>SEO:</b> eigene Seiten für Leistungen und Orte</li><li><b>GEO:</b> klare Antworten, die KI-Systeme zitieren</li><li><b>Lokal:</b> Google-Profil und Bewertungen</li></ul><a class="n-more" href="/ratgeber/geo-sichtbar-in-chatgpt-und-ki-suche/" style="color: #2337FF">Wie GEO funktioniert</a></div></details>
+</div>
+</div>
+<div class="n-last n-gap" data-hide-mc style="margin-top: 112px">
+<div style="flex: 1 1 520px; min-width: 0">
+<h2 class="n-t" style="font-size: clamp(29px, 3.4vw, 48px); line-height: 1.06">Schicken Sie mir Ihre Website. Zurück kommt ein Video.</h2>
+<p style="margin: 20px 0 0; font-size: 21px; line-height: 1.45; color: #C8D2FF; max-width: 520px">Darin sehen Sie, was ich ändern würde und warum. Kostenlos, in höchstens 2 Werktagen.</p>
+</div>
+<a class="n-btn" href="/kontakt/" style="background: #ffffff; color: #0B1136">Website kostenlos prüfen lassen</a>
+</div>
+</div>
+</section>
+</div>
+<div slot="footer" class="n-bu" style="color: #0B1136; font-family: 'Special Gothic','Helvetica Neue',Arial,sans-serif; font-size: 18px; line-height: 1.5; ">
+<footer data-hide-mc style="background: #0B1136; color: #ffffff; padding: 88px 0 32px">
+<div class="n-wrap">
+<div class="n-foot" style="font-size: 16px">
+<div class="n-wide">
+<div style="display: flex; align-items: center; gap: 12px"><svg viewBox="0 0 112 118" width="38" height="40" aria-hidden="true"><g stroke="#ffffff" stroke-width="10" stroke-linecap="round" fill="none"><path d="M42 7l4 22"></path><path d="M17 21l16 12"></path><path d="M6 48h24"></path></g><path d="M48 46c0-3 3.3-4.6 5.6-2.7l49 40.6c2.4 2 1 5.9-2.1 5.9H80.4l10.7 20.4c.9 1.7.2 3.7-1.5 4.5l-7 3.4c-1.7.8-3.7.1-4.5-1.6L67.3 96 54 108.2c-2.2 2-5.9.5-5.9-2.5z" fill="#ffffff"></path></svg><span style="font-size: 23px; font-weight: 700; letter-spacing: -0.02em">Ben Ulmer.</span></div>
+<p style="margin: 24px 0 0; color: #C8D2FF; max-width: 300px">Websites mit System für Handwerk und Mittelstand: Website, SEO und GEO, Anfragen ins Postfach, Kundenportale und Automationen. Aus der Region Stuttgart, für Unternehmen in ganz Deutschland.</p>
+</div>
+<nav aria-label="Leistungen"><p style="margin: 0 0 10px; color: #C8D2FF">Leistungen</p><a href="/leistungen/anfrage-system/">Das Anfrage-System</a><a href="/leistungen/verkaufspsychologische-website/">Verkaufspsychologische Website</a><a href="/webdesign-handwerker/">Für Handwerksbetriebe</a><a href="/leistungen/kundenportal/">Kundenportale</a><a href="/leistungen/automationen/">Automationen</a><a href="/leistungen/meta-ads/">Meta Ads &amp; Lead-Kampagnen</a><a href="/webdesign-stuttgart/">Webdesign Stuttgart</a></nav>
+<nav aria-label="Gewerke"><p style="margin: 0 0 10px; color: #C8D2FF">Gewerke</p><a href="/webdesign-handwerker/shk/">SHK-Betriebe</a><a href="/webdesign-handwerker/elektriker/">Elektriker</a><a href="/webdesign-handwerker/dachdecker/">Dachdecker</a><a href="/webdesign-handwerker/maler/">Maler &amp; Stuckateure</a><a href="/webdesign-handwerker/schreiner/">Schreiner &amp; Tischler</a><a href="/webdesign-handwerker/bau/">Bauunternehmen</a><a href="/webdesign-handwerker/fliesenleger/">Fliesenleger</a><a href="/webdesign-handwerker/zimmerei/">Zimmereien</a><a href="/webdesign-handwerker/garten-und-landschaftsbau/">Garten- und Landschaftsbau</a><a href="/webdesign-handwerker/metallbau/">Metallbauer</a></nav>
+<nav aria-label="Unternehmen"><p style="margin: 0 0 10px; color: #C8D2FF">Unternehmen</p><a href="/methode/">Methode</a><a href="/referenzen/">Referenzen</a><a href="/ueber-uns/">Über uns</a><a href="/ratgeber/">Ratgeber</a><a href="/faq/">FAQ</a></nav>
+<div style="overflow-wrap: anywhere"><p style="margin: 0 0 10px; color: #C8D2FF">Kontakt</p><p style="margin: 0; padding: 5px 0">Ben Ulmer Webdesign &amp; Consulting<br>Region Stuttgart</p><a href="tel:+4915780947130">+49 1578 0947130</a><a href="mailto:kontakt@benulmer-webdesign.de">kontakt@<wbr>benulmer-webdesign.de</a></div>
+</div>
+<div class="n-legal"><span style="color: #C8D2FF">© 2026 Ben Ulmer Webdesign &amp; Consulting</span><span style="display: flex; flex-wrap: wrap; gap: 8px 24px"><a href="/impressum/" style="text-decoration: none">Impressum</a><a href="/datenschutz/#einwilligung" data-consent-open style="text-decoration: none">Cookie-Einstellungen</a><a href="/datenschutz/" style="text-decoration: none">Datenschutz</a><a href="/llms.txt" style="text-decoration: none">llms.txt</a></span></div>
+</div>
+</footer>
+</div>
 </Base>
 
 <script>
-  // Linie neben den vier Stationen wächst beim Scrollen mit. Ohne Skript ist sie einfach vollständig.
-  const w = document.querySelector<HTMLElement>('[data-weg]');
-  if (w) {
-    const items = Array.from(w.children) as HTMLElement[];
+  // Video im Handy: Sätze darüber wechseln passend zur Stelle im Video. Läuft nur, solange es zu sehen ist.
+  const v = document.querySelector<HTMLVideoElement>('.n-glass video');
+  const ctl = document.querySelector<HTMLButtonElement>('[data-ctl]');
+  if (v && ctl) {
+    const marks = [0, 2.59, 13.86, 19.79, 25.07, 28.86, 33.71];
+    const says = Array.from(document.querySelectorAll<HTMLElement>('.n-say b'));
+    const glass = document.querySelector<HTMLElement>('[data-glass]')!;
+    const label = ctl.querySelector('span')!;
+    const icon = ctl.querySelector('path')!;
+    let stopped = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let seen = false;
+    const start = () => { v.muted = true; v.play().catch(() => {}); };
     const upd = () => {
-      const r = w.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, (innerHeight * 0.62 - r.top) / r.height));
-      w.style.setProperty('--p', String(p));
-      items.forEach((li) => li.classList.toggle('on', li.offsetTop <= p * r.height + 4));
+      let cap = 0;
+      marks.forEach((m, i) => { if (v.currentTime >= m) cap = i; });
+      says.forEach((b, i) => { b.dataset.on = String(i === cap); });
+      glass.style.background = cap >= 4 ? '#F4F4F0' : '#FBFBFD';
+      label.textContent = v.paused ? 'Abspielen' : 'Pause';
+      icon.setAttribute('d', v.paused ? 'M2 1l11 6-11 6z' : 'M2 1h4v12H2zM8 1h4v12H8z');
     };
-    w.classList.add('live'); upd();
-    addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd);
+    ['timeupdate', 'play', 'pause', 'seeked'].forEach((n) => v.addEventListener(n, upd));
+    ctl.addEventListener('click', () => { stopped = !v.paused; if (stopped) v.pause(); else start(); });
+    new IntersectionObserver((e) => {
+      seen = e[e.length - 1].isIntersecting;
+      if (seen && !stopped) start(); else if (!seen && !v.paused) v.pause();
+    }, { threshold: 0.25 }).observe(v);
+  }
+  // Handy-Menü schließt nach dem Antippen, bei Klick daneben und mit Escape
+  const menu = document.querySelector<HTMLDetailsElement>('.n-menu');
+  if (menu) {
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { menu.open = false; }));
+    document.addEventListener('click', (e) => { if (!menu.contains(e.target as Node)) menu.open = false; });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') menu.open = false; });
   }
 </script>
 
-<style>
-  .hero { padding-block: clamp(1.6rem, .6rem + 4vw, 5.5rem) clamp(2.75rem, 1.5rem + 5vw, 6rem); }
-  .hero__grid { display: grid; gap: 2.25rem; align-items: center; }
-  @media (min-width: 1000px) { .hero__grid { grid-template-columns: 1fr 1fr; gap: 4.5rem; } }
-  @media (max-width: 640px) { .hero .eyebrow { font-size: .74rem; letter-spacing: .05em; } }
-  .hero__copy { display: grid; gap: 1.15rem; }
-  .hero h1 { font-size: clamp(2.2rem, 10.2vw, 2.7rem); }
-  @media (min-width: 640px) { .hero h1 { font-size: clamp(2.7rem, 1.2rem + 3.1vw, 4rem); } }
-  .hero__cta { display: grid; gap: .8rem; justify-items: start; margin-top: .35rem; }
-  .hero__cta p { font-size: .95rem; line-height: 1.5; color: var(--muted); max-width: 44ch; }
-  @media (max-width: 640px) { .hero__cta { justify-items: stretch; } .hero__cta .btn, .abl .btn { width: 100%; min-height: 56px; } }
+<style is:global>
+/* global.css setzt border-box für alles; der Entwurf rechnet ohne */
+.n-bu,.n-bu :not(button){box-sizing:content-box}
+@font-face{font-family:'Special Gothic Expanded One';src:url('/fonts/special-gothic-expanded-one.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Special Gothic';src:url('/fonts/special-gothic.woff2') format('woff2');font-weight:400 700;font-display:swap}
+.n-bu :focus-visible{outline:3px solid #4A5BFF;outline-offset:3px}
+.n-bu .n-wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+.n-bu .n-t{font-family:"Special Gothic Expanded One","Arial Black",sans-serif;font-weight:400;letter-spacing:-.015em;margin:0;text-wrap:balance}
+.n-bu .n-h2{font-size:clamp(31px,4vw,56px);line-height:1.05}
+.n-bu .n-sec{padding:112px 0}
+.n-bu .n-btn{display:flex;align-items:center;justify-content:center;min-height:60px;padding:0 32px;border-radius:14px;font-size:19px;font-weight:600;text-decoration:none;box-sizing:border-box}
+.n-bu .n-more{display:inline-flex;align-items:center;min-height:44px;font-size:19px;font-weight:600;text-underline-offset:5px}
+.n-bu .n-top{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:56px;align-items:center;padding-top:36px}
+.n-bu h1{font-size:clamp(44px,4.4vw,64px)}
+.n-bu .n-cta{background:#fff;color:#0B1136;max-width:460px}
+.n-bu .n-pts{display:flex;flex-wrap:wrap;gap:8px 24px;margin:20px 0 0;padding:0;list-style:none;font-size:16px;color:#C8D2FF}
+.n-bu .n-pts li{display:flex;align-items:center;gap:8px}
+.n-bu .n-stage{display:flex;flex-direction:column;align-items:center}
+.n-bu .n-say{display:grid;align-items:end;width:100%;height:62px;margin-bottom:22px;text-align:center}
+.n-bu .n-say b{grid-area:1/1;font-size:23px;line-height:1.3;font-weight:600;text-wrap:balance;opacity:0;transition:opacity .3s}
+.n-bu .n-say b[data-on=true]{opacity:1;transition-delay:.15s}
+.n-bu .n-iph{position:relative;width:282px;box-sizing:border-box;padding:9px;border-radius:50px;background:#05060F;box-shadow:0 0 0 2px #8E94AD,0 0 0 4px #2B2F45,0 30px 70px rgba(2,4,24,.6)}
+.n-bu .n-iph:before,.n-bu .n-iph:after{content:"";position:absolute;width:4px;background:#8E94AD;border-radius:2px}
+.n-bu .n-iph:before{left:-7px;top:118px;height:44px;box-shadow:0 56px 0 #8E94AD}.n-bu .n-iph:after{right:-7px;top:138px;height:70px}
+.n-bu .n-glass{position:relative;border-radius:41px;overflow:hidden;color:#0B0C12;transition:background .3s}
+.n-bu .n-stat{height:46px;padding:0 22px 0 28px;display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:700}
+.n-bu .n-isle{position:absolute;left:50%;top:11px;width:78px;height:24px;margin-left:-39px;border-radius:12px;background:#05060F}
+.n-bu .n-glass video{display:block;width:100%;aspect-ratio:600/1068;object-fit:cover;clip-path:inset(1px round 25px)}
+.n-bu .n-home{height:22px;display:grid;place-items:center}.n-bu .n-home i{width:96px;height:4px;border-radius:2px;background:#0B0C12}
+.n-bu .n-ctl{display:flex;align-items:center;gap:8px;min-height:44px;margin-top:14px;padding:0 12px;border:0;background:none;color:#C8D2FF;font:inherit;font-size:15px;cursor:pointer}.n-bu .n-ctl:hover{color:#fff}
+.n-bu .n-hq{display:flex;gap:20px;align-items:center;margin:32px 0 0;padding-top:24px;border-top:1px solid #2A3470}
+.n-bu .n-voice{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:40px 72px;align-items:end;margin:104px 0 0}
+.n-bu .n-phone{position:absolute;right:40px;bottom:-56px;width:210px;border-radius:26px;border:7px solid #0B1136;box-sizing:border-box}
+.n-bu .cap{display:flex;justify-content:space-between;align-items:baseline;gap:16px 48px;flex-wrap:wrap;margin-top:32px;max-width:900px}
+.n-bu .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:center}
+.n-bu .n-way{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px 40px;margin-top:64px}
+.n-bu .n-way h3{font-size:clamp(25px,2.1vw,30px);line-height:1.1;margin-bottom:14px}.n-bu .n-way p{margin:0;font-size:19px;line-height:1.45}
+.n-bu .n-main{display:grid;grid-template-columns:minmax(0,1fr) 500px;gap:40px;margin-top:48px;border-radius:28px;background:#fff;overflow:hidden}
+.n-bu .n-main .n-txt{padding:64px 0 64px 64px}
+.n-bu .n-ticks{display:grid;gap:14px;margin:32px 0 36px;padding:0;list-style:none;font-size:20px;font-weight:500}
+.n-bu .n-ticks li{display:flex;gap:14px;align-items:center}
+.n-bu .n-duo{position:relative;min-height:520px}
+.n-bu .n-duo .n-iph{position:absolute;top:64px;left:0;box-shadow:0 0 0 2px #8E94AD,0 0 0 4px #2B2F45,0 24px 50px rgba(11,17,54,.28);transform:scale(.88);transform-origin:0 0}
+.n-bu .n-duo .n-iph+.n-iph{left:218px;top:132px}
+.n-bu .n-duo img{display:block;width:100%;aspect-ratio:750/1334;clip-path:inset(1px round 25px)}
+.n-bu .n-solo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:72px}
+.n-bu .n-solo a{text-decoration:none}.n-bu .n-solo h3{font-size:28px;line-height:1.1}.n-bu .n-solo p{margin:12px 0 6px;font-size:19px;line-height:1.45;color:#36406B}
+.n-bu .n-solo a:hover h3{color:#2337FF}.n-bu .n-solo .n-more{text-decoration:underline}
+.n-bu .n-chips{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0;padding:0;list-style:none}
+.n-bu .n-chips a{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:26px;background:#C8D2FF;font-size:19px;font-weight:600;text-decoration:none;transition:background .2s,color .2s}
+.n-bu .n-chips a:hover{background:#2337FF;color:#fff}
+.n-bu .n-qa details{border-radius:18px;background:#fff;padding:0 28px;margin-bottom:12px}
+.n-bu .n-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;margin-top:64px}
+.n-bu .n-faq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:40px 64px}
+.n-bu summary{display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:44px;padding:18px 0;font-size:21px;line-height:1.3;font-weight:600;cursor:pointer;list-style:none}
+.n-bu summary::-webkit-details-marker{display:none}
+.n-bu summary svg{flex:none;transition:transform .25s}.n-bu details[open] summary svg{transform:rotate(45deg)}
+.n-bu .n-last{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;padding:64px;border-radius:28px;background:#0B1136;color:#fff}
+.n-bu .n-foot{display:grid;grid-template-columns:1.7fr 1.2fr 1.2fr .8fr 1.3fr;gap:48px 32px}
+.n-bu .n-foot a{display:block;text-decoration:none;padding:5px 0}.n-bu .n-foot a:hover,.n-bu .n-legal a:hover{text-decoration:underline}
+.n-bu .n-legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 28px;margin-top:64px;padding-top:24px;border-top:1px solid #2A3470;font-size:15px}
+.n-bu .n-menu{display:none}
+@media(max-width:1180px){.n-bu h1{font-size:clamp(26px,8.5vw,54px)}.n-bu .n-top{grid-template-columns:minmax(0,1fr)}.n-bu .n-stage{width:100%}}
+@media(max-width:1000px){.n-bu .n-nav{display:none!important}.n-bu .n-menu{display:grid}.n-bu .two,.n-bu .n-faq,.n-bu .n-voice{grid-template-columns:minmax(0,1fr)}.n-bu .n-foot{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1180px){.n-bu .n-way{grid-template-columns:repeat(2,minmax(0,1fr))}.n-bu .n-main{grid-template-columns:minmax(0,1fr);gap:0}.n-bu .n-main .n-txt{padding:48px 48px 0}.n-bu .n-duo{width:500px;margin:0 auto}}
+@media(max-width:700px){.n-bu .n-wrap{padding:0 20px}.n-bu .n-sec{padding:52px 0}.n-bu .n-hero{padding-bottom:64px!important}.n-bu .n-hbtn{display:none!important}.n-bu footer{padding-top:52px!important}.n-bu .sys{margin-top:32px!important;padding:28px 0 32px!important}.n-bu .n-trades{margin-top:52px!important}.n-bu .n-way,.n-bu .n-solo,.n-bu .n-three{grid-template-columns:minmax(0,1fr)}.n-bu .n-three{gap:32px;margin-top:40px}
+.n-bu .n-top{gap:44px;padding-top:12px}.n-bu h1{margin-top:0!important}.n-bu .n-pts{flex-direction:column}
+.n-bu .n-say{height:58px;margin-bottom:20px}.n-bu .n-say b{font-size:21px}.n-bu .n-iph{width:262px}
+.n-bu .n-hq{align-items:flex-start}.n-bu .n-voice{margin-top:64px;gap:24px}
+.n-bu .n-phone{width:112px;right:16px;border-width:4px;border-radius:16px;bottom:-40px}.n-bu .cap{margin-top:60px}.n-bu .n-last{padding:36px 24px;border-radius:20px}.n-bu .n-last .n-btn{width:100%;padding:0 12px}.n-bu .n-way{gap:28px;margin-top:36px}.n-bu .n-way h3{font-size:27px;margin-bottom:8px}.n-bu .n-main{margin-top:28px;border-radius:20px}.n-bu .n-main .n-txt{padding:32px 24px 0}.n-bu .n-main .n-btn{width:100%;padding:0 12px}.n-bu .n-ticks{font-size:18px;margin:24px 0 28px}.n-bu .n-duo{width:302px;min-height:0;height:318px}.n-bu .n-duo .n-iph{width:282px;top:36px;transform:scale(.62)}.n-bu .n-duo .n-iph+.n-iph{left:126px;top:72px}.n-bu .n-solo{gap:32px;margin-top:44px}.n-bu .n-solo h3{font-size:25px}.n-bu .n-solo p{font-size:18px;margin-top:8px}.n-bu .n-chips{gap:8px;margin-top:18px}.n-bu .n-chips a{min-height:46px;padding:0 17px;font-size:17px}.n-bu .n-qa details{padding:0 18px;margin-bottom:8px}.n-bu .n-qa summary{padding:13px 0}.n-bu .n-foot{gap:28px 20px}.n-bu .n-foot a{padding:3px 0}.n-bu .n-gap{margin-top:72px!important}.n-bu .two{gap:24px}.n-bu .n-way p{font-size:18px}.n-bu .n-three li{display:grid;grid-template-columns:56px minmax(0,1fr)}.n-bu .n-three li .n-t{font-size:44px!important;grid-row:1/3}.n-bu .n-three h3{margin-top:4px!important}.n-bu .n-three p{grid-column:2}.n-bu .n-wide{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.n-bu *{transition:none!important;animation:none!important}}
 
-  .hd { display: grid; gap: 1rem; margin-bottom: clamp(1.75rem, 1rem + 3vw, 3.5rem); max-width: 760px; }
-
-  .weg { display: grid; gap: 2.25rem; }
-  @media (min-width: 950px) { .weg { grid-template-columns: 1fr 1.15fr; gap: 5rem; } .weg__head { position: sticky; top: 120px; align-self: start; } }
-  .weg__list { list-style: none; padding: 0; position: relative; display: grid; gap: 1.9rem; --p: 1; }
-  .weg__list::before, .weg__list::after { content: ''; position: absolute; left: 17px; top: 6px; bottom: 30px; width: 2px; background: var(--line); }
-  .weg__list::after { background: var(--accent); transform-origin: top; transform: scaleY(var(--p)); }
-  .weg__list li { position: relative; padding-left: 3.4rem; }
-  .weg__n { position: absolute; z-index: 1; left: 0; top: 0; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: var(--accent); color: #fff; box-shadow: 0 0 0 5px var(--white); transition: background .3s, color .3s; }
-  .live li:not(.on) .weg__n { background: var(--accent-soft); color: var(--accent); }
-  .weg__list h3 { font-size: 1.4rem; line-height: 36px; }
-  .weg__p { color: var(--muted); }
-  .weg__s { margin-top: .35rem; font-weight: 560; color: var(--ink); }
-  .more { margin-top: 2rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
-  .more summary { cursor: pointer; list-style: none; padding: 1.05rem 3rem 1.05rem 1.2rem; font-weight: 600; position: relative; line-height: 1.35; }
-  .more summary::-webkit-details-marker { display: none; }
-  .more summary::after { content: '+'; position: absolute; right: 1.2rem; top: 50%; translate: 0 -50%; font-size: 1.5rem; font-weight: 400; color: var(--accent); }
-  .more[open] summary::after { content: '–'; }
-  .more > div { padding: 0 1.2rem 1.3rem; display: grid; gap: 1rem; color: var(--ink-2); }
-
-  .refc { display: grid; gap: .45rem; align-content: start; text-decoration: none; }
-  .refc__img { position: relative; display: block; margin-bottom: .8rem; padding-bottom: 1.25rem; }
-  .refc__img img:first-child { width: 100%; aspect-ratio: 1389 / 800; object-fit: cover; object-position: left top; border-radius: var(--radius); border: 1px solid var(--line); }
-  .refc__m { position: absolute; right: 14px; bottom: 0; width: 21%; aspect-ratio: 9 / 18; object-fit: cover; object-position: top; border-radius: 12px; border: 4px solid var(--navy); background: var(--navy); }
-  .refc__b { font-size: .92rem; color: var(--muted); }
-  .refc p { color: var(--ink-2); max-width: 46ch; }
-  .refc__a, .pr__a { font-weight: 600; color: var(--accent); margin-top: .2rem; }
-  .refc:hover h3 { color: var(--accent); }
-
-  .pr { display: grid; gap: 1rem; }
-  @media (min-width: 900px) { .pr { grid-template-columns: 1fr 1.1fr; grid-template-rows: repeat(3, 1fr); gap: 1rem 1.25rem; } .pr__c--main { grid-row: 1 / -1; } }
-  .pr__c:not(.pr__c--main) { display: grid; grid-template-columns: 1fr auto; gap: .5rem 1rem; align-content: center; align-items: center; position: relative; }
-  .pr__c:not(.pr__c--main) > p { grid-column: 1 / -1; grid-row: 2; } .pr__c:not(.pr__c--main) .pr__p { font-size: 1.2rem; letter-spacing: -.02em; } .pr__c:not(.pr__c--main) .pr__a { display: none; }
-  .pr__c { display: flex; flex-direction: column; gap: .6rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: calc(var(--radius) * 1.3); background: var(--paper); text-decoration: none; }
-  .pr__c h3 { font-size: 1.45rem; letter-spacing: -.025em; color: var(--ink); } .pr__c--main h3 { color: #fff; font-size: clamp(1.6rem, 1.3rem + .9vw, 2.1rem); } .pr__c > p { color: var(--muted); }
-  .pr__c:hover { border-color: var(--accent); }
-  .pr__p { font-size: 2rem; letter-spacing: -.04em; line-height: 1.1; }
-  .pr__a { padding-top: .5rem; }
-  .pr__c--main { background: var(--navy); border-color: var(--navy); color: #fff; } .pr__c--main > p { color: var(--on-dark-muted); } .pr__c--main .pr__a { color: #b7c5ff; }
-  .pr__c--main .checks { margin-top: .3rem; gap: .5rem; }
-  .pr__x { margin-top: 1.4rem; color: var(--muted); } .pr__x a { color: var(--ink); font-weight: 560; }
-  .tr { margin-top: 1.6rem; padding-top: 1.4rem; border-top: 1px solid var(--line); display: grid; gap: .9rem; }
-  .tr p a { font-weight: 600; } .tr ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
-  .tr li a { display: block; padding: .5rem .9rem; border-radius: 99px; background: var(--paper); border: 1px solid var(--line); text-decoration: none; font-size: .95rem; font-weight: 520; }
-  .tr li a:hover { border-color: var(--accent); color: var(--accent); }
-
-  .abl { display: grid; gap: 2.25rem; }
-  @media (min-width: 950px) { .abl { grid-template-columns: 1fr 1.15fr; gap: 5rem; align-items: center; } }
-  .abl .btn { margin-top: 1.6rem; }
-  .abl__l { list-style: none; padding: 0; display: grid; }
-  .abl__l li { display: grid; grid-template-columns: 2.6rem 1fr; gap: .8rem; padding: 1.25rem 0; border-top: 1px solid var(--line-dark); }
-  .abl__l li:last-child { border-bottom: 1px solid var(--line-dark); }
-  .abl__l b { font: italic 400 2rem/1 var(--serif); color: var(--accent-2); } .abl__l h3 { font-size: 1.25rem; } .abl__l p { color: var(--on-dark-muted); margin-top: .35rem; }
-
-  .faqg { display: grid; gap: 1.75rem; }
-  @media (min-width: 950px) { .faqg { grid-template-columns: 1fr 1.6fr; gap: 5rem; } }
+/* Kopf, Menü und Feinheiten der echten Seite */
+.n-bu .n-glass video,.n-bu .n-duo img{height:auto}
+.n-bu h3:not(.n-t){letter-spacing:0}
+.n-bu .n-qa h3{font:inherit;letter-spacing:0;margin:0}
+.n-bu .n-glass{background:#FBFBFD}
+.n-bu .n-say b[data-on=true]{opacity:1}
+.n-bu .n-menu{position:relative}
+.n-bu .n-menu>summary{width:48px;height:48px;min-height:0;padding:0;display:grid;place-content:center;box-sizing:border-box;border:1px solid #4A5BFF;border-radius:14px;cursor:pointer}
+.n-bu .n-menu[open]>summary{background:#2337FF;border-color:#2337FF}
+.n-bu .n-menu[open]>summary svg{transform:none}
+.n-bu .n-drop{position:absolute;z-index:20;right:0;top:60px;width:min(350px,calc(100vw - 40px));box-sizing:border-box;padding:16px 20px 20px;border-radius:20px;background:#18215A;box-shadow:0 24px 60px rgba(2,4,24,.6)}
+.n-bu .n-drop a{display:flex;align-items:center;min-height:52px;font-size:20px;font-weight:600;text-decoration:none}
+.n-bu .n-drop .n-btn{justify-content:center;font-size:18px;margin-top:12px;padding:0 12px}
+.mc .btn{background:#2337FF!important;color:#fff!important;border-radius:14px!important;font-family:'Special Gothic',Arial,sans-serif;font-weight:600}
+@media(min-width:1001px){.n-bu .n-menu{display:none}}
+@media(min-width:701px) and (max-width:1000px){.n-bu .n-solo h3{font-size:22px}}
 </style>

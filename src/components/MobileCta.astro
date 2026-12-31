@@ -1,8 +1,10 @@
 ---
 // Fester Knopf am unteren Rand (nur Handy). Erscheint, sobald der erste Knopf aus dem Bild ist,
 // und verschwindet bei Cookie-Hinweis, Abschluss-Aufruf und Footer.
+interface Props { label?: string }
+const { label = 'Kostenlosen Video-Check holen' } = Astro.props;
 ---
-<div class="mc" id="mc" aria-hidden="true" inert><a href="/kontakt/" class="btn btn--accent">Kostenlosen Video-Check holen <span class="arrow" aria-hidden="true">→</span></a></div>
+<div class="mc" id="mc" aria-hidden="true" inert><a href="/kontakt/" class="btn btn--accent">{label} <span class="arrow" aria-hidden="true">→</span></a></div>
 <script>
   const mc = document.getElementById('mc') as HTMLElement;
   const cb = document.getElementById('cb');
