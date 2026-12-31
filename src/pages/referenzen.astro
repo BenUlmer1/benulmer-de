@@ -1,119 +1,88 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
+import Geraete from '../components/graphics/Geraete.astro';
 
-// Echte Kundenprojekte. Bilder liegen in public/referenzen/.
-// Keine erfundenen Zahlen oder Ergebnisse eintragen.
-const cases = [
-  {
-    id: 'sander',
-    url: 'https://sander-bauservice.de',
-    host: 'sander-bauservice.de',
-    name: 'Sander Bauservice',
-    logo: '/referenzen/sander-logo.png',
-    desktop: '/referenzen/sander-desktop.jpg',
-    mobile: '/referenzen/sander-mobile.jpg',
-    branche: 'Bauhandwerk · Sanierung & Ausbau',
-    region: 'Schwäbisch Hall & Großraum Stuttgart',
-    intro: 'Sander Bauservice saniert, baut um und aus, mit über 15 Jahren handwerklicher Erfahrung und mehreren Gewerken aus einer Hand.',
-    aufgabe: 'Ein Betrieb mit breitem Leistungsspektrum braucht eine Website, die auf einen Blick zeigt, was er macht, wo er arbeitet und warum Bauherren mit einem zentralen Ansprechpartner besser fahren.',
-    umsetzung: [
-      'Klare Hauptbotschaft direkt im ersten Bildschirm, mit Bildern echter Baustellen',
-      'Vergleich „ohne und mit Koordination“, der den größten Vorteil des Betriebs greifbar macht',
-      'Einsatzgebiet mit Karte, damit Interessenten sofort sehen, ob sie im Gebiet liegen',
-      'Leistungen als übersichtliche Karten, Ablauf in drei Schritten',
-      'Echte Google-Bewertungen und FAQ, die typische Fragen vorab beantworten',
-      'Anfrageformular mit Leistungsauswahl, damit Anfragen gleich vorsortiert ankommen',
-    ],
-  },
-  {
-    id: 'sima',
-    url: 'https://sima-solutions.onepage.me',
-    host: 'sima-solutions.onepage.me',
-    name: 'SIMA Solutions',
-    logo: '/referenzen/sima-logo.png',
-    desktop: '/referenzen/sima-desktop.jpg',
-    mobile: '/referenzen/sima-mobile.jpg',
-    branche: 'Industrie · Spindeltechnik',
-    region: 'Zimmern ob Rottweil · Kunden deutschlandweit',
-    intro: 'SIMA Solutions repariert, überholt und modifiziert Motor-, Dreh-, Fräs- und Schleifspindeln, herstellerunabhängig und nach ISO 9001 zertifiziert.',
-    aufgabe: 'Ein hochspezialisiertes Thema, das Produktionsleiter und Instandhalter schnell erfassen müssen: Was wird repariert, wie zuverlässig, wie läuft es ab, und wie komme ich schnell zu einem Angebot?',
-    umsetzung: [
-      'Komplexe Technik in verständliche Leistungskarten übersetzt',
-      'Vertrauen durch Qualitätsnachweise wie die ISO-9001-Zertifizierung',
-      'Lagerbestand geprüfter Tauschspindeln als eigener Bereich, für schnelle Hilfe bei Ausfällen',
-      'Ablauf in vier Schritten von der Anfrage bis zur Rücklieferung',
-      'Stimmen aus Produktion und Instandhaltung, dazu FAQ zu Spindelarten und Vor-Ort-Service',
-      'Anfrage-Button an jeder wichtigen Stelle der Seite',
-    ],
-  },
+// Echte Kundenprojekte. Bilder liegen in public/referenzen/. Keine erfundenen Zahlen oder Ergebnisse eintragen.
+// SIMA Solutions ist auf Bens Wunsch seit 31.12.2026 vorerst nicht zu sehen (Bilder liegen noch in public/referenzen/, Texte in der Git-Historie).
+const umsetzung = [
+  'Klare Hauptbotschaft direkt im ersten Bildschirm, mit Bildern echter Baustellen',
+  'Vergleich „ohne und mit Koordination“, der den größten Vorteil des Betriebs greifbar macht',
+  'Einsatzgebiet mit Karte, damit Interessenten sofort sehen, ob sie im Gebiet liegen',
+  'Leistungen als übersichtliche Karten, Ablauf in drei Schritten',
+  'Echte Google-Bewertungen und FAQ, die typische Fragen vorab beantworten',
+  'Anfrageformular mit Leistungsauswahl, damit Anfragen gleich vorsortiert ankommen',
 ];
-
+const url = 'https://sander-bauservice.de';
 const crumbs = [{ name: 'Referenzen', path: '/referenzen/' }];
 ---
 <Base
-  title="Referenzen: Websites für Handwerk und Industrie"
-  description="Referenzen: die Websites für Sander Bauservice (Sanierung & Ausbau) und SIMA Solutions (Spindeltechnik). Aufgabe und Umsetzung."
+  title="Referenzen: Websites für Handwerk und Bau"
+  description="Referenz Sander Bauservice: Website für Sanierung und Ausbau in Schwäbisch Hall und im Großraum Stuttgart. Aufgabe, Umsetzung und Kundenstimme."
   crumbs={crumbs}
   pageType="CollectionPage"
 >
-  <PageHero eyebrow="Referenzen" title="Websites, die ich <em>gebaut</em> habe." lead="Zwei Betriebe, zwei Aufgaben: ein Bauhandwerker mit vielen Gewerken und ein Industriespezialist mit erklärungsbedürftiger Technik." crumbs={crumbs} />
-
-  {cases.map((c, i) => (
-    <section class={`section ref ${i % 2 ? 'soft' : ''}`} id={c.id}>
-      <div class={`wrap ref__grid ${i % 2 ? 'ref__grid--flip' : ''}`}>
-        <a class="ref__shot" href={c.url} target="_blank" rel="noopener" data-reveal aria-label={`Website von ${c.name} öffnen`}>
-          <div class="browser">
-            <div class="browser__bar"><span></span><span></span><span></span><em>{c.host}</em></div>
-            <img src={c.desktop} alt={`Startseite der Website von ${c.name}`} loading="lazy" />
-          </div>
-          <div class="phone"><img src={c.mobile} alt={`Mobile Ansicht der Website von ${c.name}`} loading="lazy" /></div>
-        </a>
-
-        <div class="ref__text stack" data-reveal>
-          <img class="ref__logo" src={c.logo} alt={`Logo ${c.name}`} loading="lazy" />
-          <p class="pill" style="align-self:flex-start">{c.branche}</p>
-          <h2>{c.name}</h2>
-          <p class="ref__region">{c.region}</p>
-          <p class="lead-s">{c.intro}</p>
-          <div>
-            <h3>Die Aufgabe</h3>
-            <p>{c.aufgabe}</p>
-          </div>
-          <div>
-            <h3>Die Umsetzung</h3>
-            <ul class="checks">{c.umsetzung.map((u) => <li>{u}</li>)}</ul>
-          </div>
-          <a class="btn btn--ghost" href={c.url} target="_blank" rel="noopener" style="align-self:flex-start">Website ansehen <span aria-hidden="true">↗</span></a>
-        </div>
+  <section class="rh" id="sander">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Brotkrümelnavigation"><ol><li><a href="/">Start</a></li><li aria-current="page">Referenzen</li></ol></nav>
+      <div class="rh__t">
+        <p class="eyebrow">Referenzen</p>
+        <h1>Sander Bauservice hatte vorher keine Website. Jetzt diese.</h1>
+        <a class="btn" href={url} target="_blank" rel="noopener">Website ansehen <span aria-hidden="true">↗</span></a>
       </div>
-    </section>
-  ))}
+    </div>
+  </section>
+  <div class="rg"><div class="wrap"><a href={url} target="_blank" rel="noopener" aria-label="Website von Sander Bauservice öffnen">
+    <Geraete
+      barFarbe="#ffffff"
+      mac={{ src: '/referenzen/sander-desktop.jpg', alt: 'Startseite der Website von Sander Bauservice', w: 1389, h: 800 }}
+      iphone={{ src: '/referenzen/sander-mobile.jpg', alt: 'Mobile Ansicht der Website von Sander Bauservice', w: 390, h: 760 }}
+    />
+  </a></div></div>
 
-  <CtaBand title="Ihr Betrieb als nächstes Projekt?" />
+  <section class="section">
+    <div class="wrap">
+      <figure class="rs" data-reveal>
+        <blockquote>„Ich hatte vorher gar keine Website. Ben hat sich um alles gekümmert. Jetzt sieht jeder sofort, was ich mache und wo ich arbeite.“</blockquote>
+        <figcaption>
+          <img src="/referenzen/sander-logo.png" alt="Logo Sander Bauservice" loading="lazy" />
+          <b>Michael Sander</b><span>Sander Bauservice, Schwäbisch Hall</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="wrap rt">
+      <div class="stack" data-reveal>
+        <h2>Die Aufgabe</h2>
+        <p>Sander Bauservice saniert, baut um und aus, mit über 15 Jahren handwerklicher Erfahrung und mehreren Gewerken aus einer Hand. Das Einsatzgebiet: Schwäbisch Hall und der Großraum Stuttgart.</p>
+        <p>Ein Betrieb mit breitem Leistungsspektrum braucht eine Website, die auf einen Blick zeigt, was er macht, wo er arbeitet und warum Bauherren mit einem zentralen Ansprechpartner besser fahren.</p>
+      </div>
+      <div class="stack" data-reveal>
+        <h2>Die Umsetzung</h2>
+        <ul class="checks">{umsetzung.map((u) => <li>{u}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="rc"><CtaBand title="Ihr Betrieb als nächstes Projekt?" /></div>
 </Base>
 
 <style>
-  .ref__grid { display: grid; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
-  @media (min-width: 1000px) {
-    .ref__grid { grid-template-columns: 1.15fr 1fr; }
-    .ref__grid--flip .ref__shot { order: 2; }
-  }
-  .ref__shot { position: relative; display: block; padding: 0 0 2.5rem 0; text-decoration: none; }
-  .browser { background: var(--white); border-radius: var(--radius); overflow: hidden; transition: transform .4s ease; }
-  
-  .browser__bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: var(--paper-2); border-bottom: 1px solid var(--line); }
-  .browser__bar span { width: 10px; height: 10px; border-radius: 50%; background: #c9d1e0; }
-  .browser__bar em { font-style: normal; font-size: .78rem; color: var(--muted); margin-left: 10px; background: var(--white); padding: 3px 12px; border-radius: 99px; }
-  .browser img { display: block; width: 100%; aspect-ratio: 1389 / 800; object-fit: cover; object-position: top; }
-  .phone { position: absolute; right: -0.5rem; bottom: 0; width: 26%; min-width: 110px; border: 6px solid #0b1136; border-radius: 22px; overflow: hidden; background: #0b1136; box-shadow: 0 25px 50px -20px rgba(10,20,48,.5); }
-  .ref__grid--flip .phone { right: auto; left: -0.5rem; }
-  .phone img { display: block; width: 100%; aspect-ratio: 9 / 19; object-fit: cover; object-position: top; }
-  .ref__logo { height: 48px; width: auto; max-width: 220px; object-fit: contain; object-position: left; }
-  .ref__text h2 { font-size: var(--step-3); margin: 0; }
-  .ref__text > * + * { margin-top: 1.5rem; }
-  .ref__text h3 { font-size: var(--step-0); font-family: var(--font); font-weight: 600; font-size: 1.25rem; letter-spacing: 0; margin-bottom: .4rem; }
-  .ref__region { color: var(--muted); margin-top: .5rem !important; } .soft .pill { background: var(--white); }
-  .lead-s { font-size: var(--step-1); line-height: 1.5; }
+  .rh { background: var(--navy); color: #fff; padding-block: clamp(.4rem, 1vw, 1rem) clamp(9rem, 26vw, 24rem); }
+  .rh .crumbs, .rh .crumbs a:hover, .rh .eyebrow { color: #c8d2ff; }
+  .rh__t { display: grid; justify-items: center; gap: 1.6rem; margin-top: clamp(1.8rem, 1rem + 3vw, 3.5rem); text-align: center; }
+  .rh h1 { max-width: 20ch; }
+  @media (max-width: 640px) { .rh h1 { font-size: 1.8rem; } }
+  .rh .btn { --bg: #fff; --fg: var(--ink); padding-inline: 2rem; } .rh .btn:hover { --bg: #dfe5ff; }
+  .rg { position: relative; margin-top: calc(-1 * clamp(7rem, 23vw, 21rem)); }
+  .rg a { display: block; max-width: 1040px; margin-inline: auto; }
+  .rs { margin: 0; display: grid; gap: 2rem 4.5rem; align-items: end; }
+  .rs blockquote { margin: 0; font-size: clamp(1.6rem, 1.1rem + 1.8vw, 2.7rem); line-height: 1.24; font-weight: 500; letter-spacing: -.01em; text-wrap: pretty; }
+  .rs figcaption { display: grid; } .rs img { width: 200px; height: 66px; object-fit: contain; object-position: left; margin-bottom: 1.1rem; mix-blend-mode: multiply; }
+  .rs b { font-size: 1.3rem; } .rs figcaption span { color: var(--muted); }
+  .rt { display: grid; gap: 3rem 5rem; } .rt h2 { font-size: var(--step-3); } .rt .checks { margin-top: 1.6rem; }
+  .rc { padding-top: calc(var(--section) * .4); }
+  @media (min-width: 950px) { .rs { grid-template-columns: 1fr 260px; } .rt { grid-template-columns: 1fr 1.15fr; } }
 </style>

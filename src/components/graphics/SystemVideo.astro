@@ -1,0 +1,51 @@
+---
+// Gleiches Video wie im Kopf der Startseite: iPhone, dazu ein Satz passend zur Stelle im Video.
+const says = ['Ein Besucher kommt auf Ihre Website', 'Er plant seinen Garten in 3D', 'Er sieht sofort seinen Richtpreis', 'Er schickt Ihnen seine Anfrage', 'Sie landet direkt in Ihrem CRM', 'Mit Entwurf, Budget und Telefonnummer', 'Die erste Antwort geht automatisch raus'];
+---
+<div class="sv" data-sv role="group" aria-label="Video: So wird aus einem Besucher eine Anfrage, gezeigt an einer Demo für den Gartenbau">
+  <div class="sv__say">{says.map((s, i) => <b data-on={String(i === 0)}>{s}</b>)}</div>
+  <div class="sv__ip"><div class="sv__gl">
+    <div class="sv__st"><span>9:41</span><svg viewBox="0 0 48 12" aria-hidden="true"><path d="M1 8h2v3H1zM5 6h2v5H5zM9 3.5h2V11H9zM13 1h2v10h-2z" fill="currentColor" /><rect x="22.5" y="1" width="21" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.2" /><rect x="24.5" y="3" width="15" height="6" rx="1.5" fill="currentColor" /><path d="M45.5 4.5v3" stroke="currentColor" stroke-width="1.5" /></svg></div>
+    <video src="/start-video/anfrage-system.mp4" poster="/start-video/poster.webp" muted loop playsinline preload="none" width="600" height="1068" aria-label="Demo-Website eines Gartenbauers auf dem Handy"></video>
+    <div class="sv__hm"><i></i></div><div class="sv__is"></div>
+  </div></div>
+  <button class="sv__ctl" type="button"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z" fill="currentColor" /></svg><span>Abspielen</span></button>
+  <p>Demo von mir für den Gartenbau. Funktioniert genauso für Ihren Betrieb.</p>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-sv]').forEach((root) => {
+    const v = root.querySelector('video')!, ctl = root.querySelector('button')!, glass = root.querySelector<HTMLElement>('.sv__gl')!;
+    const says = [...root.querySelectorAll<HTMLElement>('.sv__say b')], label = ctl.querySelector('span')!, icon = ctl.querySelector('path')!;
+    const marks = [0, 2.59, 13.86, 19.79, 25.07, 28.86, 33.71];
+    let stopped = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const start = () => { v.muted = true; v.play().catch(() => {}); };
+    const upd = () => {
+      let cap = 0; marks.forEach((m, i) => { if (v.currentTime >= m) cap = i; });
+      says.forEach((b, i) => { b.dataset.on = String(i === cap); });
+      glass.style.background = cap >= 4 ? '#F4F4F0' : '#FBFBFD';
+      label.textContent = v.paused ? 'Abspielen' : 'Pause';
+      icon.setAttribute('d', v.paused ? 'M2 1l11 6-11 6z' : 'M2 1h4v12H2zM8 1h4v12H8z');
+    };
+    ['timeupdate', 'play', 'pause', 'seeked'].forEach((n) => v.addEventListener(n, upd));
+    ctl.addEventListener('click', () => { stopped = !v.paused; if (stopped) v.pause(); else start(); });
+    new IntersectionObserver((e) => { const seen = e[e.length - 1].isIntersecting; if (seen && !stopped) start(); else if (!seen && !v.paused) v.pause(); }, { threshold: 0.25 }).observe(v);
+  });
+</script>
+<style>
+  .sv { display: flex; flex-direction: column; align-items: center; }
+  .sv__say { display: grid; align-items: end; width: 100%; min-height: 60px; margin-bottom: 22px; text-align: center; }
+  .sv__say b { grid-area: 1 / 1; font-size: clamp(21px, 1.6vw, 23px); line-height: 1.3; font-weight: 600; text-wrap: balance; opacity: 0; transition: opacity .3s; }
+  .sv__say b[data-on='true'] { opacity: 1; transition-delay: .15s; }
+  .sv__ip { position: relative; width: 282px; padding: 9px; border-radius: 50px; background: #05060f; box-shadow: 0 0 0 2px #8e94ad, 0 0 0 4px #2b2f45, 0 30px 70px rgba(2, 4, 24, .6); }
+  .sv__ip::before, .sv__ip::after { content: ''; position: absolute; width: 4px; background: #8e94ad; border-radius: 2px; }
+  .sv__ip::before { left: -7px; top: 118px; height: 44px; box-shadow: 0 56px 0 #8e94ad; } .sv__ip::after { right: -7px; top: 138px; height: 70px; }
+  .sv__gl { position: relative; border-radius: 41px; overflow: hidden; color: #0b0c12; background: #fbfbfd; transition: background .3s; }
+  .sv__st { height: 46px; padding: 0 22px 0 28px; display: flex; align-items: center; justify-content: space-between; font-size: 14px; font-weight: 700; } .sv__st svg { width: 48px; }
+  .sv video { display: block; width: 100%; height: auto; aspect-ratio: 600 / 1068; object-fit: cover; clip-path: inset(1px round 25px); }
+  .sv__hm { height: 22px; display: grid; place-items: center; } .sv__hm i { width: 96px; height: 4px; border-radius: 2px; background: #0b0c12; }
+  .sv__is { position: absolute; left: 50%; top: 11px; width: 78px; height: 24px; margin-left: -39px; border-radius: 12px; background: #05060f; }
+  .sv__ctl { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 14px; padding: 0 12px; border: 0; background: none; color: #c8d2ff; font-size: 15px; cursor: pointer; } .sv__ctl:hover { color: #fff; }
+  .sv p { font-size: 15px; line-height: 1.4; color: #c8d2ff; text-align: center; text-wrap: balance; }
+  @media (max-width: 700px) { .sv__ip { width: 262px; } }
+  @media (prefers-reduced-motion: reduce) { .sv * { transition: none !important; } }
+</style>

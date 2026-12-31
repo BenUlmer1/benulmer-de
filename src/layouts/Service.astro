@@ -118,7 +118,7 @@ const preis = p.preis && !p.preis.includes('€') ? p.preis : null;
   .kg { padding-top: clamp(1.5rem, 1rem + 2vw, 3rem); }
   .kg .tldr { font-size: clamp(1.12rem, 1.05rem + .35vw, 1.3rem); }
   .ps { display: grid; gap: 2rem; align-items: start; }
-  .ps h2 { font-size: clamp(1.8rem, 1.2rem + 2vw, 2.9rem); }
+  .ps h2 { font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.5rem); hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 16 6 6; }
   @media (min-width: 900px) { .ps { grid-template-columns: 1fr 1.1fr; gap: 4rem; } }
   .ps > *, .inc > * { min-width: 0; }
   @media (max-width: 420px) { .ps h2 { font-size: 1.55rem; } }

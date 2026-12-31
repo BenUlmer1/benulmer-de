@@ -6,7 +6,6 @@ import { site } from '../data/site';
 const crumbs = [{ name: 'Kontakt', path: '/kontakt/' }];
 const refs = [
   { id: 'sander', name: 'Sander Bauservice', d: 'Viele Gewerke, auf einen Blick klar.' },
-  { id: 'sima', name: 'SIMA Solutions', d: 'Komplexe Technik, einfach erklärt.' },
 ];
 const tel = site.phone.replace(/\s/g, '');
 ---
@@ -38,7 +37,6 @@ const tel = site.phone.replace(/\s/g, '');
 
   <section class="kr">
     <div class="wrap">
-      <h2>Echte Betriebe, echte <em class="s">Lösungen</em>.</h2>
       <div class="kr__grid">
         {refs.map((r) => (
           <a href={`/referenzen/#${r.id}`}>
@@ -46,6 +44,11 @@ const tel = site.phone.replace(/\s/g, '');
             <b>{r.name}</b><span>{r.d}</span>
           </a>
         ))}
+        <figure>
+          <h2>Echter Betrieb, echte <em class="s">Lösung</em>.</h2>
+          <blockquote>„Ich hatte vorher gar keine Website. Ben hat sich um alles gekümmert. Jetzt sieht jeder sofort, was ich mache und wo ich arbeite.“</blockquote>
+          <figcaption>Michael Sander, Sander Bauservice</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -81,7 +84,8 @@ const tel = site.phone.replace(/\s/g, '');
   .ka__d a:hover { color: var(--accent); } .ka__d svg { flex: none; color: var(--accent); }
 
   .kr { padding-block: clamp(1.6rem, 1rem + 2.2vw, 3.2rem); }
-  .kr__grid { display: grid; gap: 2.4rem; margin-top: 2rem; }
+  .kr__grid { display: grid; gap: 2.4rem 4rem; align-items: center; }
+  .kr figure { margin: 0; } .kr blockquote { margin: 1.3rem 0 0; font-size: clamp(1.2rem, 1.05rem + .6vw, 1.5rem); line-height: 1.35; font-weight: 500; } .kr figcaption { margin-top: .9rem; color: var(--muted); }
   .kr__grid a { display: grid; text-decoration: none; line-height: 1.4; }
   .kr__i { position: relative; display: block; margin-bottom: 1.5rem; padding-right: 4%; }
   .kr__i img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; border-radius: var(--radius); }
@@ -98,7 +102,7 @@ const tel = site.phone.replace(/\s/g, '');
   .kf details[open] summary::after { content: '–'; }
   .kf details p { padding: 0 2.5rem 1.2rem 0; color: var(--muted); max-width: 60ch; }
 
-  @media (min-width: 700px) { .kr__grid { grid-template-columns: 1fr 1fr; } .ka__d { grid-template-columns: auto auto auto; justify-content: center; align-items: center; gap: 1rem; } }
+  @media (min-width: 700px) { .kr__grid { grid-template-columns: 1.15fr 1fr; } .ka__d { grid-template-columns: auto auto auto; justify-content: center; align-items: center; gap: 1rem; } }
   @media (min-width: 760px) { .kt__intro { text-align: center; justify-items: center; } }
   @media (min-width: 1000px) {
     .kf__grid { grid-template-columns: 1fr 1.6fr; gap: 5rem; }

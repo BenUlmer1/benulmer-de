@@ -1,6 +1,6 @@
 ---
 import Service from '../layouts/Service.astro';
-import SiteMock from '../components/graphics/SiteMock.astro';
+import Geraete from '../components/graphics/Geraete.astro';
 import TradeIcon from '../components/graphics/TradeIcon.astro';
 import { gewerke } from '../data/gewerke';
 ---
@@ -63,7 +63,7 @@ import { gewerke } from '../data/gewerke';
   ]}
   cta={{ title: 'Wo verliert Ihre Website Aufträge?', text: 'Ich sehe mir Ihre Website an und schicke Ihnen ein persönliches Video: wo Sie heute Aufträge und Bewerber verlieren und was ich zuerst ändern würde. Kostenlos, in höchstens 2 Werktagen.' }}
 >
-  <SiteMock slot="visual" trade="Ihr Handwerksbetrieb" items={['Wärmepumpe', 'Badsanierung', 'Heizungstausch', 'Kundendienst']} />
+  <Geraete slot="visual" text="Demo von mir für den Gartenbau. Funktioniert genauso für Ihr Gewerk." />
   <section class="section">
     <div class="wrap">
       <div class="head" data-reveal>

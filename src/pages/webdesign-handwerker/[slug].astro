@@ -1,7 +1,7 @@
 ---
 import Service from '../../layouts/Service.astro';
 import TradeIcon from '../../components/graphics/TradeIcon.astro';
-import SiteMock from '../../components/graphics/SiteMock.astro';
+import Geraete from '../../components/graphics/Geraete.astro';
 import { gewerke, type Gewerk } from '../../data/gewerke';
 
 export function getStaticPaths() {
@@ -43,7 +43,7 @@ const others = gewerke.filter((x) => x.slug !== g.slug);
   faqs={g.faqs}
   cta={{ title: `Wo verliert Ihre Website Aufträge?`, text: 'Ich sehe mir Ihre Website an und schicke Ihnen ein persönliches Video: wo Sie heute Aufträge und Bewerber verlieren und was ich zuerst ändern würde. Kostenlos, in höchstens 2 Werktagen.' }}
 >
-  <SiteMock slot="visual" trade={g.label} items={g.leistungen.slice(0, 4)} />
+  <Geraete slot="visual" text={g.slug === 'garten-und-landschaftsbau' ? 'Demo von mir für den Gartenbau.' : 'Demo von mir für den Gartenbau. Funktioniert genauso für Ihr Gewerk.'} />
   <section class="section">
     <div class="wrap gw">
       <div class="stack" data-reveal>

@@ -1,0 +1,48 @@
+---
+// Website auf MacBook und iPhone. Standard: Demo „Ellerhain“ (Gartenbau). Bilder in public/demo/ bzw. public/referenzen/.
+interface Bild { src: string; alt: string; w: number; h: number }
+interface Props { mac?: Bild; iphone?: Bild; text?: string; eager?: boolean; barFarbe?: string }
+const {
+  mac = { src: '/demo/gartenbau-mac.webp', alt: 'Demo-Website für einen Gartenbaubetrieb auf dem MacBook', w: 1440, h: 900 },
+  iphone = { src: '/demo/gartenbau-iphone.webp', alt: 'Dieselbe Demo-Website auf dem iPhone', w: 640, h: 1139 },
+  text, eager = true, barFarbe = '#fbfbfd',
+} = Astro.props;
+const loading = eager ? 'eager' : 'lazy';
+---
+<figure class="gt">
+  <div class="gt__b">
+    <div class="gt__mac">
+      <div class="gt__lid"><i class="gt__cam"></i><img src={mac.src} alt={mac.alt} width={mac.w} height={mac.h} loading={loading} /></div>
+      <div class="gt__base"><i></i></div>
+    </div>
+    <div class="gt__ip">
+      <div class="gt__gl" style={`background:${barFarbe}`}>
+        <div class="gt__st"><span>9:41</span><svg viewBox="0 0 48 12" aria-hidden="true"><path d="M1 8h2v3H1zM5 6h2v5H5zM9 3.5h2V11H9zM13 1h2v10h-2z" fill="currentColor" /><rect x="22.5" y="1" width="21" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.2" /><rect x="24.5" y="3" width="15" height="6" rx="1.5" fill="currentColor" /><path d="M45.5 4.5v3" stroke="currentColor" stroke-width="1.5" /></svg></div>
+        <img src={iphone.src} alt={iphone.alt} width={iphone.w} height={iphone.h} loading={loading} />
+        <div class="gt__hm"><i></i></div>
+        <div class="gt__is"></div>
+      </div>
+    </div>
+  </div>
+  {text && <figcaption>{text}</figcaption>}
+</figure>
+<style>
+  .gt { margin: 0; container-type: inline-size; }
+  /* Alle Maße hängen an der Breite, damit die Geräte in jeder Größe gleich aussehen */
+  .gt__b { position: relative; padding-bottom: 7cqw; }
+  .gt__mac { width: 92cqw; }
+  .gt__lid { position: relative; width: 84cqw; margin-inline: auto; padding: 1.3cqw 1.3cqw 1.5cqw; border-radius: 2.4cqw 2.4cqw 0 0; background: #05060f; box-shadow: 0 0 0 .3cqw #8e94ad; }
+  .gt__lid img { width: 100%; height: auto; border-radius: 1.1cqw 1.1cqw .3cqw .3cqw; }
+  .gt__cam { position: absolute; z-index: 1; left: 50%; top: 1.2cqw; width: 9cqw; height: 1.7cqw; margin-left: -4.5cqw; border-radius: 0 0 .8cqw .8cqw; background: #05060f; }
+  .gt__base { position: relative; height: 2.3cqw; border-radius: .3cqw .3cqw 2.2cqw 2.2cqw; background: linear-gradient(#d6daea, #a9afc8 45%, #7c829d); }
+  .gt__base i { position: absolute; left: 50%; top: 0; width: 13cqw; height: .9cqw; margin-left: -6.5cqw; border-radius: 0 0 .9cqw .9cqw; background: #8e94ad; }
+  .gt__ip { position: absolute; right: 0; bottom: 0; width: 24cqw; padding: .8cqw; border-radius: 4.3cqw; background: #05060f; box-shadow: 0 0 0 .2cqw #8e94ad, 0 0 0 .4cqw #2b2f45, 0 2.5cqw 5cqw rgba(2, 4, 24, .45); }
+  .gt__gl { position: relative; overflow: hidden; border-radius: 3.5cqw; color: #0b0c12; }
+  .gt__gl img { width: 100%; height: auto; }
+  .gt__st { display: flex; align-items: center; justify-content: space-between; height: 3.9cqw; padding: 0 1.9cqw 0 2.4cqw; font-size: 1.25cqw; font-weight: 700; line-height: 1; }
+  .gt__st svg { width: 4.1cqw; height: auto; }
+  .gt__is { position: absolute; left: 50%; top: .95cqw; width: 6.6cqw; height: 2cqw; margin-left: -3.3cqw; border-radius: 1cqw; background: #05060f; }
+  .gt__hm { display: grid; place-items: center; height: 1.8cqw; } .gt__hm i { width: 8cqw; height: .36cqw; border-radius: 1cqw; background: #0b0c12; }
+  .gt figcaption { margin-top: 1.4rem; font-size: 1rem; line-height: 1.4; color: #c8d2ff; text-align: center; text-wrap: balance; }
+  @media (max-width: 640px) { .gt__mac { width: 96cqw; } .gt__lid { width: 90cqw; } .gt__ip { width: 27cqw; } .gt__b { padding-bottom: 9cqw; } }
+</style>

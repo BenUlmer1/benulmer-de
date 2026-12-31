@@ -35,7 +35,6 @@ export function GET() {
 
 ## Referenzen
 - Sander Bauservice (Sanierung und Ausbau, Schwäbisch Hall und Großraum Stuttgart): https://sander-bauservice.de
-- SIMA Solutions (Reparatur von Industriespindeln, Zimmern ob Rottweil): https://sima-solutions.onepage.me
 
 ## Häufige Fragen kurz beantwortet
 - Was kostet ein Anfrage-System von Ben Ulmer? Das komplette Anfrage-System startet bei 5.000 €, Websites und Kundenportale einzeln bei 3.000 €. Nach einem kostenlosen Video-Check folgt ein schriftliches Angebot.
