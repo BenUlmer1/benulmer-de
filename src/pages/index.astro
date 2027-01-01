@@ -40,19 +40,24 @@ const faqs = [
 
 
 <div class="n-top">
-<div>
+<div class="n-intro">
 <h1 class="n-t" style="line-height: 1.04; white-space: nowrap">Websites, die <br>Ihrem Betrieb <br>Anfragen bringen.</h1>
-<p style="margin: 24px 0 0; font-size: 21px; line-height: 1.45; color: #C8D2FF">Für Handwerk und Mittelstand. Ihr Kunde stellt online zusammen, was er möchte. Sie bekommen die fertige Anfrage mit Telefonnummer direkt aufs Handy.</p>
+<p class="n-lead" style="margin: 24px 0 0; font-size: 21px; line-height: 1.45; color: #C8D2FF"><span class="n-big">Für Handwerk und Mittelstand. </span>Ihr Kunde stellt online zusammen, was er möchte. Sie bekommen die fertige Anfrage <span class="n-big">mit Telefonnummer direkt </span>aufs Handy.</p>
 <a class="n-btn n-cta" href="/kontakt/" style="margin-top: 32px">Website kostenlos prüfen lassen</a>
-<p style="margin: 14px 0 0; font-size: 17px; line-height: 1.45; color: #ffffff">Sie bekommen ein persönliches Video von mir. Darin zeige ich Ihnen, was auf Ihrer Website Anfragen kostet.</p>
+<p class="n-small">Persönliches Video in höchstens 2 Werktagen</p>
+<p class="n-big" style="margin: 14px 0 0; font-size: 17px; line-height: 1.45; color: #ffffff">Sie bekommen ein persönliches Video von mir. Darin zeige ich Ihnen, was auf Ihrer Website Anfragen kostet.</p>
 <ul class="n-pts"><li><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6l5 5L15 1" fill="none" stroke="#ffffff" stroke-width="2.5"></path></svg>Kostenlos</li><li><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6l5 5L15 1" fill="none" stroke="#ffffff" stroke-width="2.5"></path></svg>In höchstens 2 Werktagen</li><li><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6l5 5L15 1" fill="none" stroke="#ffffff" stroke-width="2.5"></path></svg>Direkt von mir, Ben Ulmer</li></ul>
-<figure class="n-hq"><div><blockquote style="margin: 0; font-size: 19px; line-height: 1.4; font-weight: 500">„Jetzt sieht jeder sofort, was ich mache und wo ich arbeite.“</blockquote><figcaption style="margin-top: 6px; font-size: 16px; color: #C8D2FF">Michael Sander, Sander Bauservice</figcaption></div></figure>
+<figure class="n-hq"><img class="n-small" src="/referenzen/sander-mobile.jpg" alt="Website von Sander Bauservice" width="390" height="760" loading="lazy"><div><blockquote style="margin: 0; font-size: 19px; line-height: 1.4; font-weight: 500">„Jetzt sieht jeder sofort, was ich mache und wo ich arbeite.“</blockquote><figcaption style="margin-top: 6px; font-size: 16px; color: #C8D2FF">Michael Sander, Sander Bauservice</figcaption></div></figure>
 </div>
 <div class="n-stage" role="group" aria-label="Video: So wird aus einem Besucher eine Anfrage, gezeigt an einer Demo für den Gartenbau">
 <div class="n-say"><b data-on="true">Ein Besucher kommt auf Ihre Website</b><b data-on="false">Er plant seinen Garten in 3D</b><b data-on="false">Er sieht sofort seinen Richtpreis</b><b data-on="false">Er schickt Ihnen seine Anfrage</b><b data-on="false">Sie landet direkt in Ihrem CRM</b><b data-on="false">Mit Entwurf, Budget und Telefonnummer</b><b data-on="false">Die erste Antwort geht automatisch raus</b></div>
 <div class="n-iph"><div class="n-glass" data-glass>
 <div class="n-stat"><span>9:41</span><svg width="48" height="12" viewBox="0 0 48 12" aria-hidden="true"><path d="M1 8h2v3H1zM5 6h2v5H5zM9 3.500h2V11H9zM13 1h2v10h-2z" fill="#0B0C12"></path><rect x="22.500" y="1" width="21" height="10" rx="3" fill="none" stroke="#0B0C12" stroke-width="1.200"></rect><rect x="24.500" y="3" width="15" height="6" rx="1.500" fill="#0B0C12"></rect><path d="M45.500 4.500v3" stroke="#0B0C12" stroke-width="1.500"></path></svg></div>
 <video src="/start-video/anfrage-system.mp4" poster="/start-video/poster.webp" muted loop playsinline preload="none" width="600" height="1068" aria-label="Demo-Website eines Gartenbauers auf dem Handy"></video>
+<script is:inline>
+// Handy: Das Video startet direkt beim 3D-Garten, das Standbild passt dazu. Danach läuft es ganz von vorn.
+if (matchMedia('(max-width:700px)').matches) { const v = document.querySelector('.n-stage video'); v.poster = '/start-video/poster-handy.webp'; v.src = '/start-video/anfrage-system.mp4#t=3.4'; document.querySelectorAll('.n-say b').forEach((b, i) => { b.dataset.on = String(i === 1); }); }
+</script>
 <div class="n-home"><i></i></div>
 <div class="n-isle"></div>
 </div></div>
@@ -198,7 +203,7 @@ const faqs = [
     new IntersectionObserver((e) => {
       seen = e[e.length - 1].isIntersecting;
       if (seen && !stopped) start(); else if (!seen && !v.paused) v.pause();
-    }, { threshold: 0.25 }).observe(v);
+    }, { threshold: matchMedia('(max-width:700px)').matches ? 0.1 : 0.25 }).observe(v);
   }
   // Handy-Menü schließt nach dem Antippen, bei Klick daneben und mit Escape
   const menu = document.querySelector<HTMLDetailsElement>('.n-menu');
@@ -268,7 +273,7 @@ const faqs = [
 .n-bu .n-foot{display:grid;grid-template-columns:1.7fr 1.2fr 1.2fr .8fr 1.3fr;gap:48px 32px}
 .n-bu .n-foot a{display:block;text-decoration:none;padding:5px 0}.n-bu .n-foot a:hover,.n-bu .n-legal a:hover{text-decoration:underline}
 .n-bu .n-legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 28px;margin-top:64px;padding-top:24px;border-top:1px solid #2A3470;font-size:15px}
-.n-bu .n-menu{display:none}
+.n-bu .n-menu,.n-bu .n-small{display:none}
 @media(max-width:1180px){.n-bu h1{font-size:clamp(26px,8.5vw,54px)}.n-bu .n-top{grid-template-columns:minmax(0,1fr)}.n-bu .n-stage{width:100%}}
 @media(max-width:1000px){.n-bu .n-nav{display:none!important}.n-bu .n-menu{display:grid}.n-bu .two,.n-bu .n-faq,.n-bu .n-voice{grid-template-columns:minmax(0,1fr)}.n-bu .n-foot{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1180px){.n-bu .n-way{grid-template-columns:repeat(2,minmax(0,1fr))}.n-bu .n-main{grid-template-columns:minmax(0,1fr);gap:0}.n-bu .n-main .n-txt{padding:48px 48px 0}.n-bu .n-duo{width:500px;margin:0 auto}}
@@ -293,6 +298,13 @@ const faqs = [
 .n-bu .n-drop a{display:flex;align-items:center;min-height:52px;font-size:20px;font-weight:600;text-decoration:none}
 .n-bu .n-drop .n-btn{justify-content:center;font-size:18px;margin-top:12px;padding:0 12px}
 .mc .btn{background:#2337FF!important;color:#fff!important;border-radius:14px!important;font-family:'Special Gothic',Arial,sans-serif;font-weight:600}
+/* Startbild am Handy: wenig Text, dann direkt das iPhone, danach die Kundenstimme als Karte */
+@media(max-width:700px){.n-bu .n-big,.n-bu .n-pts{display:none}.n-bu .n-small{display:block}
+.n-bu .n-top{gap:0}.n-bu .n-intro{display:contents}.n-bu .n-lead{margin-top:18px!important;font-size:19px!important}.n-bu .n-cta{margin-top:24px!important;max-width:none;padding:0 12px}
+.n-bu p.n-small{margin:12px 0 0;font-size:16px;line-height:1.4;color:#C8D2FF;text-align:center}
+.n-bu .n-stage{order:1;margin-top:32px}.n-bu .n-stage .n-iph{order:-1}.n-bu .n-say{align-items:center;height:56px;margin:22px 0 0}.n-bu .n-ctl{margin-top:4px}
+.n-bu .n-hq{order:2;align-items:stretch;gap:0;margin-top:40px;padding:0;border:0;border-radius:20px;overflow:hidden;background:#18215A}
+.n-bu .n-hq img{flex:none;width:104px;height:auto;min-height:150px;object-fit:cover;object-position:top}.n-bu .n-hq>div{align-self:center;padding:20px}}
 @media(min-width:1001px){.n-bu .n-menu{display:none}}
 @media(min-width:701px) and (max-width:1000px){.n-bu .n-solo h3{font-size:22px}}
 </style>
