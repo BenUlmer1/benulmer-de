@@ -47,7 +47,7 @@ const faqs = [
 <p class="n-small">Persönliches Video in höchstens 2 Werktagen</p>
 <p class="n-big" style="margin: 14px 0 0; font-size: 17px; line-height: 1.45; color: #ffffff">Sie bekommen ein persönliches Video von mir. Darin zeige ich Ihnen, was auf Ihrer Website Anfragen kostet.</p>
 <ul class="n-pts"><li><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6l5 5L15 1" fill="none" stroke="#ffffff" stroke-width="2.5"></path></svg>Kostenlos</li><li><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6l5 5L15 1" fill="none" stroke="#ffffff" stroke-width="2.5"></path></svg>In höchstens 2 Werktagen</li><li><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6l5 5L15 1" fill="none" stroke="#ffffff" stroke-width="2.5"></path></svg>Direkt von mir, Ben Ulmer</li></ul>
-<figure class="n-hq"><img class="n-small" src="/referenzen/sander-mobile.jpg" alt="Website von Sander Bauservice" width="390" height="760" loading="lazy"><div><blockquote style="margin: 0; font-size: 19px; line-height: 1.4; font-weight: 500">„Jetzt sieht jeder sofort, was ich mache und wo ich arbeite.“</blockquote><figcaption style="margin-top: 6px; font-size: 16px; color: #C8D2FF">Michael Sander, Sander Bauservice</figcaption></div></figure>
+<figure class="n-hq"><div><svg class="n-stars" role="img" aria-label="5 von 5 Sternen" width="116" height="20" viewBox="0 0 116 20" fill="#FFC53D"><path transform="translate(0)" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"></path><path transform="translate(24)" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"></path><path transform="translate(48)" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"></path><path transform="translate(72)" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"></path><path transform="translate(96)" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L10 14.9l-5.2 2.8 1-5.9L1.5 7.7l5.9-.8z"></path></svg><blockquote style="margin: 0; font-size: 19px; line-height: 1.4; font-weight: 500">„Jetzt sieht jeder sofort, was ich mache und wo ich arbeite.“</blockquote><figcaption style="margin-top: 6px; font-size: 16px; color: #C8D2FF">Michael Sander, Sander Bauservice</figcaption></div></figure>
 </div>
 <div class="n-stage" role="group" aria-label="Video: So wird aus einem Besucher eine Anfrage, gezeigt an einer Demo für den Gartenbau">
 <div class="n-say"><b data-on="true">Ein Besucher kommt auf Ihre Website</b><b data-on="false">Er plant seinen Garten in 3D</b><b data-on="false">Er sieht sofort seinen Richtpreis</b><b data-on="false">Er schickt Ihnen seine Anfrage</b><b data-on="false">Sie landet direkt in Ihrem CRM</b><b data-on="false">Mit Entwurf, Budget und Telefonnummer</b><b data-on="false">Die erste Antwort geht automatisch raus</b></div>
@@ -242,6 +242,7 @@ if (matchMedia('(max-width:700px)').matches) { const v = document.querySelector(
 .n-bu .n-glass video{display:block;width:100%;aspect-ratio:600/1068;object-fit:cover;clip-path:inset(1px round 25px)}
 .n-bu .n-home{height:22px;display:grid;place-items:center}.n-bu .n-home i{width:96px;height:4px;border-radius:2px;background:#0B0C12}
 .n-bu .n-ctl{display:flex;align-items:center;gap:8px;min-height:44px;margin-top:14px;padding:0 12px;border:0;background:none;color:#C8D2FF;font:inherit;font-size:15px;cursor:pointer}.n-bu .n-ctl:hover{color:#fff}
+.n-bu .n-stars{display:block;margin-bottom:12px}
 .n-bu .n-hq{display:flex;gap:20px;align-items:center;margin:32px 0 0;padding-top:24px;border-top:1px solid #2A3470}
 .n-bu .n-voice{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:40px 72px;align-items:end;margin:104px 0 0}
 .n-bu .n-phone{position:absolute;right:40px;bottom:-56px;width:210px;border-radius:26px;border:7px solid #0B1136;box-sizing:border-box}
@@ -303,8 +304,7 @@ if (matchMedia('(max-width:700px)').matches) { const v = document.querySelector(
 .n-bu .n-top{gap:0}.n-bu .n-intro{display:contents}.n-bu .n-lead{margin-top:18px!important;font-size:19px!important}.n-bu .n-cta{margin-top:24px!important;max-width:none;padding:0 12px}
 .n-bu p.n-small{margin:12px 0 0;font-size:16px;line-height:1.4;color:#C8D2FF;text-align:center}
 .n-bu .n-stage{order:1;margin-top:32px}.n-bu .n-stage .n-iph{order:-1}.n-bu .n-say{align-items:center;height:56px;margin:22px 0 0}.n-bu .n-ctl{margin-top:4px}
-.n-bu .n-hq{order:2;align-items:stretch;gap:0;margin-top:40px;padding:0;border:0;border-radius:20px;overflow:hidden;background:#18215A}
-.n-bu .n-hq img{flex:none;width:104px;height:auto;min-height:150px;object-fit:cover;object-position:top}.n-bu .n-hq>div{align-self:center;padding:20px}}
+.n-bu .n-hq{order:2;margin-top:40px;padding:24px;border:0;border-radius:20px;background:#18215A}}
 @media(min-width:1001px){.n-bu .n-menu{display:none}}
 @media(min-width:701px) and (max-width:1000px){.n-bu .n-solo h3{font-size:22px}}
 </style>
